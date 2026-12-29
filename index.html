@@ -480,6 +480,9 @@ details[open] summary{color:var(--gold-pale)}
 .copy-btn-sm{padding:4px 11px;font-size:11px}
 .foot-kakao{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:13px;color:var(--ivory-50)}
 .foot-kakao b{font-family:var(--mono);font-weight:500;color:var(--gold-pale);letter-spacing:.02em}
+.kc-link{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--gold-hi);border-bottom:1px solid var(--line);
+  padding:4px 2px;white-space:nowrap;transition:color .3s,border-color .3s}
+.kc-link:hover{color:var(--gold-pale);border-color:var(--gold-hi)}
 
 /* ---------- footer ---------- */
 footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
@@ -499,13 +502,16 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
 
 /* ---------- mobile sticky CTA ---------- */
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:48;display:none;
-  padding:26px 14px calc(12px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(8,14,27,0),rgba(8,14,27,.92) 42%);
+  padding:22px 14px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(8,14,27,0),rgba(8,14,27,.94) 40%);
   transform:translateY(115%);transition:transform .55s var(--ease);pointer-events:none}
 .mobile-bar.on{transform:none;pointer-events:auto}
-.mobile-bar a{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:8px;
-  background:linear-gradient(180deg,#D9B76E,#B48C45);color:#0A1224;font-weight:700;font-size:15.5px;
+.mobile-bar .mb-inner{display:flex;gap:8px}
+.mobile-bar a{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:8px;
+  font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent}
+.mobile-bar .mb-gold{flex:1.15;background:linear-gradient(180deg,#D9B76E,#B48C45);color:#0A1224;
   box-shadow:0 18px 40px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.mobile-bar .mb-ghost{flex:.85;border:1px solid var(--gold-hi);color:var(--ivory);background:rgba(10,18,36,.9);font-size:14px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
@@ -1329,12 +1335,14 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
       <div class="cta-btn-row" data-reveal data-delay="3">
         <a class="btn btn-gold btn-lg" href="https://tally.so/r/VpV0al" data-link="consult" target="_blank" rel="noopener">상담 받고 $100 선물 <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost btn-lg" href="#" data-link="ib" target="_blank" rel="noopener" hidden>직접 계좌 개설 <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-lg" href="#" data-link="openChat" target="_blank" rel="noopener" hidden>오픈채팅 문의 <span class="ar" aria-hidden="true">→</span></a>
       </div>
       <p class="cta-micro" data-reveal data-delay="4">1:1 무료 상담 · 직접 계좌 개설 가능 · 부담 없이 문의만 하셔도 됩니다.</p>
       <div class="kakao-card" data-reveal data-delay="4" data-kakao hidden>
         <span class="kc-k">KAKAO TALK · 1:1</span>
         <span class="kc-id">카카오톡 ID <b data-kakao-val></b></span>
         <button type="button" class="copy-btn" data-copy="kakaoId" aria-label="카카오톡 아이디 복사">복사</button>
+        <a class="kc-link" href="#" data-link="openChat" target="_blank" rel="noopener" hidden>오픈채팅 바로가기 →</a>
       </div>
       <p class="cta-warn" data-reveal data-delay="4">매매 리딩·수익 보장 없음 · 원금 손실 유의</p>
     </div>
@@ -1362,6 +1370,7 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
           <li><a href="https://mimirida.tistory.com" data-link="tistory" target="_blank" rel="noopener">티스토리 블로그</a></li>
           <li><a href="https://tally.so/r/VpV0al" data-link="consult" target="_blank" rel="noopener">무료 상담 신청</a></li>
           <li><a href="#" data-link="ib" target="_blank" rel="noopener" hidden>직접 계좌 개설</a></li>
+          <li><a href="#" data-link="openChat" target="_blank" rel="noopener" hidden>오픈채팅 문의</a></li>
           <li class="foot-kakao" data-kakao hidden>카카오톡 ID · <b data-kakao-val></b> <button type="button" class="copy-btn copy-btn-sm" data-copy="kakaoId" aria-label="카카오톡 아이디 복사">복사</button></li>
         </ul>
       </div>
@@ -1385,7 +1394,10 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
 </footer>
 
 <div class="mobile-bar" id="mobileBar" aria-hidden="false">
-  <a href="https://tally.so/r/VpV0al" data-link="consult" target="_blank" rel="noopener">상담 받고 $100 선물 <span aria-hidden="true">→</span></a>
+  <div class="mb-inner">
+    <a class="mb-gold" href="https://tally.so/r/VpV0al" data-link="consult" target="_blank" rel="noopener">무료 상담 →</a>
+    <a class="mb-ghost" href="#" data-link="openChat" target="_blank" rel="noopener" hidden>오픈채팅</a>
+  </div>
 </div>
 
 <script>
@@ -1394,12 +1406,14 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
    - consult  : 상담 신청 폼 (Tally) — 모든 '상담' 버튼이 이 링크를 씁니다.
    - ib       : 컬쳐캐피탈 IB 직접 가입 링크 — 상단·히어로·하단 CTA·푸터의 '계좌 개설' 버튼에 연결됩니다.
                 비워 두면 '계좌 개설' 버튼은 자동으로 숨겨집니다.
-   - kakaoId  : 받으면 여기에 넣으세요. 푸터에 '카카오톡 ID' 가 자동으로 나타납니다. (빈 값이면 숨김)
+   - openChat : 카카오톡 오픈채팅 링크 — 하단 CTA·푸터·모바일 하단 바의 '오픈채팅' 버튼에 연결됩니다.
+   - kakaoId  : 카카오톡 ID — 하단 CTA·푸터에 복사 버튼과 함께 표시됩니다. (빈 값이면 숨김)
    - naverBlog, tistory : 브리핑이 올라가는 블로그
    ============================================================ */
 const LINKS = {
   consult: "https://tally.so/r/VpV0al",
   ib: "https://comt5.culturecapitalllc.com/register/ib-client/0ed955a3-56d4-463d-b559-80b11dfbe102?branchUuid=d1555c50-a0a3-45b8-86bc-b8a5468fc7aa",
+  openChat: "https://open.kakao.com/o/sJNsilYi",
   kakaoId: "cclmr",
   naverBlog: "https://m.blog.naver.com/cclmr_",
   tistory: "https://mimirida.tistory.com"
@@ -1412,8 +1426,8 @@ const LINKS = {
     var url = LINKS[key];
     if (url) {
       a.href = url;
-      if (key === 'ib') a.hidden = false;
-    } else if (key === 'ib') {
+      if (key === 'ib' || key === 'openChat') a.hidden = false;
+    } else if (key === 'ib' || key === 'openChat') {
       a.hidden = true;
     }
   });
