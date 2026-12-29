@@ -224,18 +224,17 @@ button{font:inherit}
 .chart .pulse-dot{fill:#E2C88E}
 @keyframes pulse{0%{transform:scale(.4);opacity:.9}70%{transform:scale(2.1);opacity:0}100%{transform:scale(2.1);opacity:0}}
 
-.brief-card{position:absolute;left:-26px;bottom:-24px;width:min(296px,74%);padding:20px 22px 18px;
-  background:rgba(9,17,33,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:4px;
-  box-shadow:0 34px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(246,241,230,.06)}
-.bc-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--gold-hi)}
-.bc-time{font-family:var(--display);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.02em;color:var(--ivory);margin:12px 0 10px}
-.bc-label{font-family:var(--kr-display);font-weight:500;font-size:19px;line-height:1.35;color:var(--ivory)}
-.bc-sub{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--ivory-50)}
-.bc-rule{height:1px;background:var(--line-soft);margin:16px 0 12px}
-.bc-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:12px;color:var(--ivory-72)}
-.bc-rows li{display:flex;align-items:baseline;gap:12px}
-.bc-k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--gold-hi);min-width:58px;flex:none}
+.brief-strip{margin-top:10px;border-top:1px solid var(--line);padding:18px 12px 20px;
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 30px;align-items:center;
+  background:linear-gradient(180deg,rgba(9,17,33,.35),rgba(9,17,33,.78))}
+.bs-top{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--gold-hi)}
+.bs-big{font-family:var(--display);font-weight:400;font-size:56px;line-height:1;letter-spacing:-.02em;color:var(--ivory);margin:8px 0 6px}
+.bs-label{font-family:var(--kr-display);font-weight:500;font-size:16px;line-height:1.35;color:var(--ivory);white-space:nowrap}
+.bs-rows{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:12.5px;color:var(--ivory-72)}
+.bs-rows li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.bs-rows li:last-child{border-bottom:0;padding-bottom:0}
+.bs-rows li:first-child{padding-top:0}
+.bc-k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--gold-hi);min-width:62px;flex:none}
 
 /* ---------- 01 problems ---------- */
 .pains{background:linear-gradient(180deg,#0C1529 0%,#0A1326 100%)}
@@ -400,8 +399,7 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
   .head{gap:16px}
   .head-cta{margin-left:auto}
   .hero-grid{grid-template-columns:1fr}
-  .hero-visual{margin-top:26px;padding-bottom:26px}
-  .brief-card{left:14px;bottom:-14px}
+  .hero-visual{margin-top:26px;padding-bottom:0}
   .pain-grid{grid-template-columns:1fr;border-top:0}
   .pain{border-top:1px solid var(--line);padding:26px 4px 22px}
   .pain + .pain{border-left:0}
@@ -439,8 +437,9 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
   .hero-en::before{width:26px}
   .hero-cta{flex-direction:column;align-items:stretch}
   .hero-cta .btn{width:100%}
-  .brief-card{position:relative;left:auto;bottom:auto;width:auto;margin:-30px 10px 0;padding:18px 18px 16px}
-  .bc-time{font-size:54px}
+  .brief-strip{grid-template-columns:1fr;gap:14px;padding:16px 10px 18px}
+  .bs-big{font-size:46px}
+  .bs-label{white-space:normal}
   .visual-frame{padding:12px 4px 0}
   .vf-caption{padding:0 8px 8px}
   .sec-title{letter-spacing:-.03em}
@@ -731,13 +730,13 @@ footer{background:#070C17;border-top:1px solid var(--line);padding:56px 0 40px}
 </svg>
           </div>
         </div>
-        <aside class="brief-card" aria-label="모닝 브리핑 시간표">
-          <div class="bc-top"><span>MORNING BRIEF</span><span>KST</span></div>
-          <div class="bc-time">08:00</div>
-          <div class="bc-label">나스닥 선물 모닝 브리핑</div>
-          <p class="bc-sub">잠든 사이의 해외 시장을, 장이 열리기 전에 한 장으로.</p>
-          <div class="bc-rule"></div>
-          <ul class="bc-rows">
+        <aside class="brief-strip" aria-label="모닝 브리핑 시간표">
+          <div class="bs-main">
+            <div class="bs-top">MORNING BRIEF · KST</div>
+            <div class="bs-big">08:00</div>
+            <div class="bs-label">나스닥 선물 모닝 브리핑</div>
+          </div>
+          <ul class="bs-rows">
             <li><span class="bc-k">MON</span><span>주간 키워드 브리핑</span></li>
             <li><span class="bc-k">TUE–FRI</span><span>나스닥 선물 모닝 브리핑</span></li>
             <li><span class="bc-k">16:30</span><span>국내 장 마감 정리</span></li>
