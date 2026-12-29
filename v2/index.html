@@ -1660,7 +1660,6 @@ const LINKS = {
       });
     }, { threshold: 0.45 });
     counters.forEach(function (el) {
-      if (!reduce) fmt(el, 0);
       cio.observe(el);
     });
   }
