@@ -884,7 +884,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
+    gap: 8px;
+    min-height: 52px;
     padding: 11px 12px;
     border-radius: var(--radius-sm);
     background: #FFFFFF;
@@ -894,13 +895,34 @@
     font-size: 14px;
     font-weight: 800;
     text-align: center;
+    transition: transform 0.12s ease, background 0.12s ease;
   }
-  .c-btn.accent {
+  .c-btn .c-ico {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    display: block;
+  }
+  .c-btn.kakao {
+    background: #FEE500;
+    border-color: #EBD200;
+    color: #191919;
+  }
+  .c-btn.kakao:active { background: #F0D800; }
+  .c-btn.naver {
+    background: #03C75A;
+    border-color: #02B150;
+    color: #FFFFFF;
+  }
+  .c-btn.naver:active { background: #02B150; }
+  .c-btn.form-full {
+    grid-column: 1 / -1;
     background: #17191D;
     border-color: #17191D;
-    color: #F2EFE9;
+    color: #FFFFFF;
   }
-  .c-btn:active { background: #EAE2D7; }
+  .c-btn.form-full:active { background: #2B2F37; }
+  .c-btn:active { transform: scale(0.985); }
 
   .disc {
     margin: 18px 0 0;
@@ -1347,10 +1369,21 @@
       <h2 class="support-title">조금이라도 헷갈리면 바로 물어보세요</h2>
       <p class="support-desc">화면 사진만 찍어 보내 주셔도 어느 버튼을 누르시면 되는지 쉽게 짚어 드려요.</p>
       <div class="contact-grid">
-        <a class="c-btn accent" href="https://open.kakao.com/o/sJNsilYi" target="_blank" rel="noopener">오픈채팅</a>
-        <a class="c-btn" href="https://talk.naver.com/profile/wt17z3h" target="_blank" rel="noopener">네이버 톡톡</a>
-        <a class="c-btn" href="https://pf.kakao.com/_wximkX" target="_blank" rel="noopener">카톡 채널</a>
-        <a class="c-btn" href="https://tally.so/r/VpV0al" target="_blank" rel="noopener">상담 신청 폼</a>
+        <a class="c-btn kakao" href="https://open.kakao.com/o/sJNsilYi" target="_blank" rel="noopener">
+          <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#191919" d="M12 3.5C6.8 3.5 2.5 6.8 2.5 10.9c0 2.6 1.7 4.9 4.3 6.2-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.3.2-.1 2.6-1.8 3.6-2.5.6.1 1.3.1 2 .1 5.2 0 9.5-3.3 9.5-7.4S17.2 3.5 12 3.5z"/>
+          </svg>
+          <span>오픈채팅</span>
+        </a>
+        <a class="c-btn naver" href="https://talk.naver.com/profile/wt17z3h" target="_blank" rel="noopener">
+          <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FFFFFF" d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.3 1.3 4.3 3.4 5.7-.2.8-.8 2.4-.9 2.7-.1.4.2.5.5.3.3-.2 2.4-1.6 3.2-2.1.9.2 1.8.3 2.8.3 5 0 9-3.2 9-7.2S17 3.5 12 3.5zm-2.6 8.6H7.9V9.1h1.5v3zm3.6 0h-1.3l-1.2-1.8v1.8H9.2V9.1h1.3l1.2 1.8V9.1H13v3zm3.2 0h-2.3V9.1h1.5v1.8h.8v1.2z"/>
+          </svg>
+          <span>네이버 톡톡</span>
+        </a>
+        <a class="c-btn form-full" href="https://tally.so/r/VpV0al" target="_blank" rel="noopener">
+          <span>상담 신청 폼 작성하기 →</span>
+        </a>
       </div>
       <p class="disc">해외선물 거래는 원금 손실 가능성이 있습니다. 본 안내서는 계정 개설·플랫폼 이용 편의를 위한 참고 자료이며 투자 권유가 아닙니다.</p>
     </footer>
