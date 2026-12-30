@@ -1024,7 +1024,7 @@
       </ul>
 
       <div class="note-box">
-        <strong>중간에 막히셨나요?</strong> 현재 화면을 캡처해 맨 아래 <strong>카카오톡 채널</strong>로 보내 주시면 보고 바로 알려 드릴게요.
+        <strong>중간에 막히셨나요?</strong> 현재 화면을 캡처해 맨 아래 <strong>오픈채팅이나 네이버 톡톡</strong>으로 보내 주시면 보고 바로 알려 드릴게요.
       </div>
     </section>
 
@@ -1205,7 +1205,7 @@
         </div>
 
         <div class="calc-foot">
-          <p class="calc-note">※ 기본값 <strong>1,332원</strong>(2026.12.30 기준 참고 환율)이며, 실제 결제창 환율과 조금 다를 수 있어요. 위 환율 숫자를 눌러 직접 고쳐 계산하실 수도 있어요.</p>
+          <p class="calc-note" id="calcNote">※ 참고 환율을 불러오는 중이에요… (기본값 <strong>1,332원</strong> · 실제 결제창 환율과 몇 원 차이 날 수 있어요. 위 숫자를 직접 고치실 수도 있어요.)</p>
           <button type="button" class="copy-usd-btn" id="copyUsdBtn">달러 숫자 전체 선택</button>
         </div>
       </div>
@@ -1617,6 +1617,35 @@
       }
     });
   }
+
+  // Auto-fetch reference USD/KRW rate (web version only) + recheck every 3 minutes
+  var userEditedRate = false;
+  rateInput.addEventListener("input", function () { userEditedRate = true; });
+  function fetchLiveRate() {
+    var noteEl = document.getElementById("calcNote");
+    if (!noteEl) return;
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var krw = d && d.rates && Number(d.rates.KRW);
+        if (!krw || !isFinite(krw)) throw new Error("no rate");
+        var rounded = Math.round(krw * 10) / 10;
+        if (!userEditedRate) {
+          rateInput.value = String(rounded);
+          if (lastEdited === "usd") recalcFromUsd();
+          else recalcFromKrw();
+        }
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        noteEl.innerHTML = "※ 자동 참고 환율 <strong>" + rounded.toLocaleString("ko-KR") + "원</strong> (" + hh + ":" + mm + " 확인 · 3분마다 재확인). 무료 기준 일 1회 갱신이라 <strong>실제 결제창 환율과 몇 원 차이</strong> 날 수 있어요. 위 숫자를 직접 고치실 수도 있어요.";
+      })
+      .catch(function () {
+        noteEl.innerHTML = "※ 기본 참고 환율 <strong>1,332원</strong> 사용 중 (실제 결제창 환율과 조금 다를 수 있어요. 위 숫자를 직접 고치실 수도 있어요.)";
+      });
+  }
+  fetchLiveRate();
+  setInterval(fetchLiveRate, 180000);
 
   renderDeck();
   recalcFromKrw();
