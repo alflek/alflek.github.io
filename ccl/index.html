@@ -1,0 +1,2830 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>CCL Market Desk</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #EAEFF5;
+    --surface-3: #DDE5EE;
+    --line: #E2E8F0;
+    --forest: #0F172A;
+    --moss: #1D4ED8;
+    --sage: #CBD5E1;
+    --sage-soft: #EFF6FF;
+    --sage-deep: #F1F5F9;
+    --text: #0F172A;
+    --text-2: #334155;
+    --muted: #64748B;
+    --up: #059669;
+    --up-bg: #ECFDF5;
+    --down: #DC2626;
+    --down-bg: #FEF2F2;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #0F172A;
+    color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+  }
+  .hero-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+  }
+  .hero-txt { min-width: 0; flex: 1; }
+  .hero-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: rgba(226, 232, 240, 0.85);
+  }
+  .hero-date {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(29, 78, 216, 0.35);
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Top 4 Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 14px;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.8px;
+    font-weight: 800;
+    min-height: 44px;
+    padding: 8px 2px;
+    border-radius: 11px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s, color .15s, box-shadow .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .tab-btn.active {
+    background: var(--moss);
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.26);
+  }
+  /* Weekly history date strip */
+  .hist-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hist-chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 34px;
+  }
+  .hist-chip.active {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF;
+  }
+  /* Korea closing stock rows */
+  .kr-stock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .kr-stock-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .kr-stock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .kr-stock-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .kr-stock-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-left: 5px;
+    font-weight: 600;
+  }
+  .kr-chg {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .kr-chg.up { background: #ECFDF5; color: #059669; }
+  .kr-chg.down { background: #FEF2F2; color: #DC2626; }
+  .kr-chg.limit { background: #DC2626; color: #FFFFFF; }
+  .kr-reason {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  /* Subtle bridge CTA card & 3-perk strip */
+  .bridge-card {
+    margin-top: 16px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: #0F172A;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  }
+  .bridge-txt { min-width: 0; }
+  .bridge-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+  .bridge-sub {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: rgba(226, 232, 240, 0.82);
+    line-height: 1.35;
+  }
+  .bridge-btn {
+    appearance: none;
+    border: 0;
+    background: #1D4ED8;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 40px;
+  }
+  .perk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin: 0 0 12px;
+  }
+  .perk-card {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    min-width: 0;
+  }
+  .perk-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1D4ED8;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .perk-lbl {
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .panel { display: none; margin-top: 16px; min-width: 0; }
+  .panel.active { display: block; }
+
+  /* Section header */
+  .section-head { margin-bottom: 14px; }
+  .section-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+  }
+  .section-desc {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* Market Brief */
+  .brief-banner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .brief-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .stance-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .updated-txt {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .brief-headline {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    white-space: pre-line;
+  }
+  .brief-summary {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  .kw-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .kw-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .sub-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--moss);
+    margin: 18px 0 8px;
+  }
+  .sub-label span.hint {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ticker-board {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .ticker-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 86px;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #EEF2F6;
+  }
+  .ticker-row:last-child { border-bottom: 0; }
+  .ticker-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ticker-val {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticker-chg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticker-chg.up { background: #ECFDF5; color: #059669; }
+  .ticker-chg.down { background: #FEF2F2; color: #DC2626; }
+  .ticker-chg.amber { background: #FFFBEB; color: #D97706; }
+  .ticker-chg.neutral { background: #F1F5F9; color: #475569; }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3.5px solid #94A3B8;
+    border-radius: 14px;
+    padding: 12px 13px;
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .metric-card.up {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+    border-top-color: #059669;
+  }
+  .metric-card.down {
+    background: #FEF2F2;
+    border-color: #FECACA;
+    border-top-color: #DC2626;
+  }
+  .metric-card.amber {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    border-top-color: #D97706;
+  }
+  .metric-card.neutral {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    border-top-color: #64748B;
+  }
+  .metric-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .metric-val {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0F172A;
+  }
+  .metric-card.up .metric-val { color: #065F46; }
+  .metric-card.down .metric-val { color: #991B1B; }
+  .metric-card.amber .metric-val { color: #92400E; }
+  .metric-chg {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .metric-chg.up { background: #059669; color: #FFFFFF; }
+  .metric-chg.down { background: #DC2626; color: #FFFFFF; }
+  .metric-chg.amber { background: #D97706; color: #FFFFFF; }
+  .metric-chg.neutral { background: #64748B; color: #FFFFFF; }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -2px 0 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .legend-item.up { color: #059669; }
+  .legend-item.down { color: #DC2626; }
+  .legend-item.neutral { color: #64748B; }
+  .legend-item.amber { color: #B45309; }
+
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .news-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .news-top {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+  .news-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .news-tag.down { background: var(--down-bg); color: var(--down); }
+  .news-tag.up { background: var(--up-bg); color: var(--up); }
+  .news-tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .news-tag.neutral { background: var(--sage-soft); color: var(--forest); }
+  .news-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest);
+    line-height: 1.35;
+  }
+  .news-desc {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .playbook-box {
+    margin-top: 14px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .playbook-row {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #CBD5E1;
+    font-size: 13.5px;
+  }
+  .playbook-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .playbook-row:first-child { padding-top: 0; }
+  .playbook-k {
+    flex-shrink: 0;
+    width: 78px;
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--forest);
+    text-align: center;
+    padding: 3px 6px;
+    border-radius: 7px;
+    align-self: flex-start;
+  }
+  .playbook-k.is-up {
+    color: #DC2626;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+  }
+  .playbook-k.is-down {
+    color: #2563EB;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+  }
+  .playbook-v { color: var(--text-2); min-width: 0; }
+
+  /* Calendar */
+  .cal-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .cal-period {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--moss);
+  }
+  .pill-toggle {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .pill-btn.active {
+    background: var(--moss);
+    color: #FFFFFF;
+  }
+
+  .cal-day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    margin-bottom: 11px;
+    overflow: hidden;
+  }
+  .cal-day.today {
+    border: 2px solid var(--moss);
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.1);
+  }
+  .cal-day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--line);
+  }
+  .cal-day.today .cal-day-head {
+    background: #0F172A;
+    color: #FFFFFF;
+  }
+  .cal-day-title {
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+  .today-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #1D4ED8;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .cal-item {
+    display: flex;
+    gap: 10px;
+    padding: 11px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    align-items: flex-start;
+  }
+  .cal-item:last-child { border-bottom: 0; }
+  .cal-item.high { background: #FFFDFB; }
+  .cal-time {
+    width: 52px;
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--moss);
+    padding-top: 2px;
+  }
+  .cal-body { min-width: 0; flex: 1; }
+  .cal-badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .c-country {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--forest);
+  }
+  .c-imp {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .c-imp.high { background: var(--down-bg); color: var(--down); }
+  .c-imp.mid { background: var(--amber-bg); color: var(--amber); }
+  .c-imp.low { background: var(--surface-2); color: var(--muted); }
+  .cal-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--forest);
+    line-height: 1.35;
+  }
+  .cal-detail {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Sub-toggle inside Guide */
+  .sub-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+  }
+  .sub-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    min-height: 44px;
+    padding: 8px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .sub-btn.active {
+    background: var(--surface);
+    color: var(--moss);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Guide Buttons & Lists */
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 15px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 800;
+    transition: transform .08s, opacity .15s;
+  }
+  .btn-link:active { transform: scale(0.99); }
+  .btn-link.primary {
+    background: var(--forest);
+    color: #FFFFFF;
+  }
+  .btn-link.ghost {
+    background: var(--surface);
+    color: var(--forest);
+    border: 1.5px solid var(--sage);
+  }
+  .btn-link.secondary {
+    background: var(--sage-soft);
+    color: var(--forest);
+    border: 1.5px solid var(--sage);
+  }
+  .btn-arrow { flex-shrink: 0; font-size: 16px; }
+
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .store-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 58px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    text-decoration: none;
+    background: #EFF6FF;
+    border: 1.5px solid #2563EB;
+    color: #0F172A;
+    min-width: 0;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.12);
+    position: relative;
+  }
+  .store-btn:active {
+    background: #DBEAFE;
+    transform: scale(0.99);
+  }
+  .store-btn::after {
+    content: "↓";
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: 800;
+    color: #1D4ED8;
+  }
+  .store-btn .s-sub {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1D4ED8;
+    padding-right: 18px;
+  }
+  .store-btn .s-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 2px;
+    padding-right: 18px;
+  }
+
+  .card-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .block-title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--forest);
+  }
+  .block-desc {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+  }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--moss);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { min-width: 0; flex: 1; }
+  .step-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--moss);
+    margin-bottom: 2px;
+  }
+  .step-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--forest);
+    line-height: 1.35;
+  }
+  .step-desc {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .step-tip {
+    margin: 6px 0 0;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  /* Payda 3-step Flow */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .flow-card {
+    background: var(--surface);
+    border: 1.5px solid var(--sage);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .flow-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+  }
+  .flow-name { font-size: 13.5px; font-weight: 800; color: var(--forest); }
+  .flow-sub { font-size: 11.5px; color: var(--muted); }
+
+  /* Calculator */
+  .calc-card {
+    background: var(--surface);
+    border: 1.5px solid var(--sage);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .calc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .calc-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest);
+  }
+  .rate-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--moss);
+    background: var(--sage-soft);
+    padding: 4px 9px;
+    border-radius: 9px;
+    border: 1px solid var(--sage);
+  }
+  .rate-input {
+    width: 58px;
+    border: 0;
+    background: transparent;
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: right;
+    outline: none;
+    padding: 0;
+  }
+  .calc-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .field-box {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px;
+  }
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+  .field-input {
+    display: block;
+    width: 100%;
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--forest);
+    outline: none;
+    padding: 0;
+  }
+  .field-unit {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--moss);
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .preset-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .calc-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .calc-note {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    flex: 1;
+    min-width: 190px;
+    line-height: 1.45;
+  }
+  .copy-usd-btn {
+    appearance: none;
+    border: 1px solid var(--moss);
+    background: var(--sage-soft);
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  /* Screenshot Card Deck */
+  .deck-box {
+    background: var(--surface);
+    border: 1.5px solid var(--sage);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .deck-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .deck-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--forest);
+  }
+  .deck-count {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--moss);
+    background: var(--sage-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .deck-img-wrap {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    text-align: center;
+  }
+  .deck-img {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin: 0 auto;
+    background: #FFFFFF;
+  }
+  .deck-cap {
+    margin: 10px 0 2px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--forest);
+  }
+  .deck-sub {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .deck-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .deck-btn {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    min-height: 44px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .deck-btn.next {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #FFFFFF;
+  }
+  .deck-btn:disabled { opacity: 0.4; cursor: default; }
+  .deck-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    justify-content: center;
+  }
+  .deck-dot {
+    appearance: none;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .deck-dot.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #FFFFFF;
+  }
+  .deck-dot.warn {
+    border-color: #D97706;
+    color: #B45309;
+    background: var(--amber-bg);
+  }
+  .deck-dot.warn.active {
+    background: #D97706;
+    border-color: #D97706;
+    color: #FFFFFF;
+  }
+
+  /* Fold Summary */
+  .summary-fold {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .summary-fold summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 15px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F1F5F9;
+    min-height: 46px;
+  }
+  .summary-fold summary::-webkit-details-marker { display: none; }
+  .summary-fold summary::after {
+    content: "펼치기 ▾";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--moss);
+  }
+  .summary-fold[open] summary::after { content: "접기 ▴"; }
+  .summary-fold .step-list { padding: 12px; }
+
+  /* Prominent Q&A */
+  .faq-pop {
+    margin-top: 18px;
+    border: 2px solid #0F172A;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    background: #FFFFFF;
+  }
+  .faq-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 15px;
+    background: #0F172A;
+    color: #FFFFFF;
+  }
+  .hot-badge {
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .faq-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .faq-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .qa-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: 12px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+  }
+  .q-pill {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #1D4ED8;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-pill.alert { background: #DC2626; }
+  .qa-txt { min-width: 0; }
+  .faq-q {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.35;
+  }
+  .faq-a {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .note-box {
+    margin-top: 14px;
+    background: var(--sage-soft);
+    border: 1px solid var(--sage);
+    border-radius: 13px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  .support {
+    margin-top: 22px;
+    padding: 16px;
+    background: var(--sage-deep);
+    border: 1px solid var(--sage);
+    border-radius: 16px;
+  }
+  .support-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--forest);
+  }
+  .support-desc {
+    margin: 4px 0 12px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .c-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .c-ico { width: 19px; height: 19px; flex-shrink: 0; }
+  .c-btn.kakao { background: #FEE500; color: #191919; }
+  .c-btn.naver { background: #03C75A; color: #FFFFFF; }
+  .c-btn.form-full {
+    grid-column: 1 / -1;
+    background: #0F172A;
+    color: #FFFFFF;
+  }
+  .disc {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Zoom Modal */
+  .zoom-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 28, 25, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+  }
+  .zoom-modal.open { display: flex; }
+  .zoom-img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #FFFFFF;
+  }
+  .zoom-close {
+    margin-top: 14px;
+    appearance: none;
+    border: 0;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  /* Top status strip */
+  .top-strip {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ts-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .ts-k { font-size: 11.5px; font-weight: 800; color: var(--muted); flex-shrink: 0; }
+  .ts-v {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--forest);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ts-v.on { color: var(--up); }
+  .ts-v.off { color: var(--muted); }
+  .ts-v.hot { color: #DC2626; }
+
+  /* Info tab: glossary + calculator */
+  .term-list { display: flex; flex-direction: column; gap: 8px; }
+  .term-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 12px 14px;
+  }
+  .term-q {
+    margin: 0;
+    font-size: 13.8px;
+    font-weight: 800;
+    color: var(--forest);
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .term-q .t-en {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--moss);
+    flex-shrink: 0;
+  }
+  .term-a {
+    margin: 5px 0 0;
+    font-size: 12.8px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .term-a strong { color: var(--forest); }
+
+  .calc-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .calc-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .calc-lbl { font-size: 12.5px; font-weight: 800; color: var(--text-2); }
+  .calc-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .calc-select, .calc-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+  .calc-out {
+    margin-top: 4px;
+    background: #0F172A;
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .calc-out-main {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .calc-out-sub { margin: 4px 0 0; font-size: 12px; color: rgba(226,232,240,.85); }
+  .calc-note { margin: 10px 0 0; font-size: 11.8px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img class="hero-logo" src="logo.png" alt="컬쳐캐피탈 로고" />
+      <div class="hero-txt">
+        <h1 class="hero-title">CCL Market Desk</h1>
+        <p class="hero-sub">매일 아침 시황 · 경제 일정 · 이용 가이드</p>
+      </div>
+      <span class="hero-date" id="heroDate">12.30(수)</span>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="주요 메뉴">
+      <button type="button" class="tab-btn active" role="tab" data-tab="news" aria-selected="true">투데이 시황</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="korea" aria-selected="false">국내 마감</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="calendar" aria-selected="false">경제 캘린더</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="guide" aria-selected="false">이용가이드</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="info" aria-selected="false">기초 정보</button>
+    </nav>
+
+    <div class="top-strip" id="topStrip" aria-label="시장 상태와 환율">
+      <div class="ts-item">
+        <span class="ts-k">시장</span>
+        <span class="ts-v" id="tsMarket">확인 중</span>
+      </div>
+      <div class="ts-item">
+        <span class="ts-k">USD/KRW</span>
+        <span class="ts-v" id="tsFx">―</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: 투데이 시황 -->
+    <section class="panel active" id="panel-news" role="tabpanel">
+      <div class="hist-strip" id="newsHistStrip" aria-label="주간 시황 이력 (최근 7일)"></div>
+      <div class="brief-banner">
+        <div class="brief-meta">
+          <span class="stance-pill" id="newsStance">고금리·AI 규제 경계</span>
+          <span class="updated-txt" id="newsUpdated">2026.12.30 08:00 KST 기준</span>
+        </div>
+        <h2 class="brief-headline" id="newsHeadline"></h2>
+        <p class="brief-summary" id="newsSummary"></p>
+        <div class="kw-row" id="newsKeywords"></div>
+      </div>
+
+      <div class="sub-label">
+        <span>핵심 4대 지수</span>
+        <span class="hint">간밤 뉴욕 마감 기준</span>
+      </div>
+      <div class="legend-row" aria-label="등락 표시 안내">
+        <span class="legend-item up">▲ 상승</span>
+        <span class="legend-item down">▼ 하락</span>
+        <span class="legend-item neutral">▬ 보합</span>
+        <span class="legend-item amber">● 금리·변동성 상승</span>
+      </div>
+      <div class="metrics-grid" id="metricsGrid"></div>
+
+      <div class="sub-label" id="tickerLabel">
+        <span>원자재 · 금리 · 변동성</span>
+        <span class="hint">한눈에 보기</span>
+      </div>
+      <div class="ticker-board" id="tickerBoard"></div>
+
+      <div class="sub-label">
+        <span>오늘 핵심 뉴스 정리</span>
+        <span class="hint" id="newsCount">5건</span>
+      </div>
+      <div class="news-list" id="newsList"></div>
+
+      <div class="playbook-box" id="playbookBox"></div>
+      <div class="bridge-card">
+        <div class="bridge-txt">
+          <p class="bridge-title">처음이시라면 · 3분 시작 안내</p>
+          <p class="bridge-sub">전용 혜택 가입부터 MT5 설치 · 입출금까지 한 번에</p>
+        </div>
+        <button type="button" class="bridge-btn" data-go-guide="1">이용가이드 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: 국내 마감 브리핑 -->
+    <section class="panel" id="panel-korea" role="tabpanel">
+      <div class="hist-strip" id="koreaHistStrip" aria-label="주간 국내 마감 이력 (최근 7일)"></div>
+      <div class="brief-banner">
+        <div class="brief-meta">
+          <span class="stance-pill" id="krDateBadge">국내 정규장 마감</span>
+          <span class="updated-txt" id="krUpdated"></span>
+        </div>
+        <h2 class="brief-headline" id="krHeadline"></h2>
+        <p class="brief-summary" id="krSummary"></p>
+      </div>
+
+      <div class="sub-label">
+        <span>마감 지수 · 수급</span>
+        <span class="hint">KRX 정규장 기준</span>
+      </div>
+      <div class="metrics-grid" id="krIndicesGrid"></div>
+
+      <div class="sub-label">
+        <span>상한가 주요 종목</span>
+        <span class="hint" id="krUpperCount"></span>
+      </div>
+      <div class="kr-stock-list" id="krUpperList"></div>
+
+      <div class="sub-label">
+        <span>대장주 · 특징주</span>
+        <span class="hint" id="krLeaderCount"></span>
+      </div>
+      <div class="kr-stock-list" id="krLeaderList"></div>
+      <div class="bridge-card">
+        <div class="bridge-txt">
+          <p class="bridge-title">해외선물도 함께 보고 계신가요?</p>
+          <p class="bridge-sub">0.01계약 소액 시작 · MT5 · 입출금 가이드</p>
+        </div>
+        <button type="button" class="bridge-btn" data-go-guide="1">이용가이드 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: 이번주 경제 캘린더 -->
+    <section class="panel" id="panel-calendar" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title">이번주 경제 캘린더</h2>
+        <p class="section-desc">모든 시각은 <strong>한국시간(KST)</strong> 기준입니다. 변동성이 큰 발표 전후로 포지션 관리를 챙겨 보세요.</p>
+      </div>
+
+      <div class="cal-filter-row">
+        <span class="cal-period" id="calPeriod">2026.12.28(월) ~ 2027.01.01(금)</span>
+        <div class="pill-toggle" role="group" aria-label="중요도 필터">
+          <button type="button" class="pill-btn active" data-cal-filter="all">전체</button>
+          <button type="button" class="pill-btn" data-cal-filter="high">핵심만</button>
+        </div>
+      </div>
+
+      <div id="calendarDays"></div>
+
+      <div class="note-box">
+        <strong>참고:</strong> 발표 시각·예상치는 집계 기관에 따라 조금씩 다를 수 있습니다. 이번 주는 신정(1/1) 휴장으로 글로벌 주요 증시가 대부분 쉽니다.
+      </div>
+    </section>
+
+    <!-- TAB 3: 컬쳐캐피탈 가이드 -->
+    <section class="panel" id="panel-guide" role="tabpanel">
+      <div class="sub-toggle" role="group" aria-label="가이드 선택">
+        <button type="button" class="sub-btn active" data-guide="setup">① 회원가입 · MT5 설치</button>
+        <button type="button" class="sub-btn" data-guide="payda">② 페이다 설치 · 입출금</button>
+      </div>
+
+      <!-- GUIDE 1: 회원가입 + MT5 설치 -->
+      <div id="guide-setup">
+        <div class="card-block">
+          <h2 class="block-title">컬쳐캐피탈 회원가입</h2>
+          <p class="block-desc">아래 전용 링크로 가입하셔야 혜택과 1:1 안내를 함께 받으실 수 있어요.</p>
+          <div class="perk-grid" aria-label="전용 가입 핵심 안내">
+            <div class="perk-card">
+              <div class="perk-val">0.01계약</div>
+              <div class="perk-lbl">소액 시작</div>
+            </div>
+            <div class="perk-card">
+              <div class="perk-val">약 $18</div>
+              <div class="perk-lbl">스프레드</div>
+            </div>
+            <div class="perk-card">
+              <div class="perk-val">0원</div>
+              <div class="perk-lbl">입금 수수료</div>
+            </div>
+          </div>
+          <div class="action-stack" style="margin-bottom:12px;">
+            <a class="btn-link primary" href="https://comt5.culturecapitalllc.com/register/ib-client/0ed955a3-56d4-463d-b559-80b11dfbe102?branchUuid=d1555c50-a0a3-45b8-86bc-b8a5468fc7aa" target="_blank" rel="noopener">
+              <span>컬쳐캐피탈 회원가입 열기</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a class="btn-link ghost" href="https://comt5.culturecapitalllc.com/login" target="_blank" rel="noopener">
+              <span>이미 가입했다면 · 로그인 페이지 열기</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">위 전용 가입 버튼으로 접속</div>
+                <p class="step-desc">검색으로 들어가지 말고 꼭 위 <strong>회원가입 열기</strong> 버튼으로 진행해 주세요.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">기본 정보 입력 및 이메일 인증</div>
+                <p class="step-desc">이름·이메일·비밀번호를 입력하고, 메일함의 <strong>인증 메일</strong>을 눌러 확인합니다.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">본인 인증 및 거래 계좌 개설</div>
+                <p class="step-desc">클라이언트 오피스 안내에 따라 본인 인증과 거래 계좌 개설을 마칩니다.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">MT5 로그인 번호·비밀번호 따로 저장</div>
+                <p class="step-desc">아래 MT5 설치 후 로그인에 필요하니 메일이나 화면에 뜬 번호를 저장해 두세요.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-block">
+          <h2 class="block-title">MT5 설치 및 로그인</h2>
+          <p class="block-desc">휴대폰은 스토어에서 <strong>MetaTrader 5</strong> 앱을 받으시고, PC는 공식 홈페이지에서 받으시면 서버가 자동 설정돼요.</p>
+
+          <div class="sub-toggle" role="group" aria-label="기기 선택" style="margin-bottom:12px;">
+            <button type="button" class="sub-btn active" data-device="mobile">휴대폰 (아이폰 · 갤럭시)</button>
+            <button type="button" class="sub-btn" data-device="pc">컴퓨터 (윈도우 · 맥)</button>
+          </div>
+
+          <div data-device-pane="mobile">
+            <div class="store-grid">
+              <a class="store-btn" href="https://apps.apple.com/kr/app/metatrader-5/id413251709" target="_blank" rel="noopener">
+                <span class="s-sub">아이폰 · iPad</span>
+                <span class="s-name">App Store · MetaTrader 5</span>
+              </a>
+              <a class="store-btn" href="https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5" target="_blank" rel="noopener">
+                <span class="s-sub">갤럭시 · Android</span>
+                <span class="s-name">Google Play · MetaTrader 5</span>
+              </a>
+            </div>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">영문 MetaTrader 5 앱 설치</div>
+                  <p class="step-desc">위 스토어 버튼을 누르면 공식 앱 설치 화면으로 바로 이동합니다.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">브로커 검색창에 Culture Capital 입력</div>
+                  <p class="step-desc">선택 후 ‘기존 계좌에 로그인하기’를 눌러 계좌번호·비밀번호를 입력하세요.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">시세 화면 숫자가 움직이면 완료!</div>
+                  <p class="step-desc">가격이 실시간으로 갱신되면 정상 로그인 완료입니다.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div data-device-pane="pc" style="display:none;">
+            <div class="action-stack" style="margin-bottom:12px;">
+              <a class="btn-link primary" href="https://www.culturecapitalllc.com" target="_blank" rel="noopener">
+                <span>공식 홈페이지 열기 (우측 상단 PC용 MT5)</span>
+                <span class="btn-arrow">→</span>
+              </a>
+            </div>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">공식 홈페이지 우측 상단에서 설치 파일 받기</div>
+                  <p class="step-desc">설치를 끝까지 진행하면 컬쳐캐피탈 서버가 자동으로 연결됩니다.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">상단 [파일] → [거래 계정 로그인]</div>
+                  <p class="step-desc">발급받은 MT5 계좌번호와 비밀번호를 입력해 접속합니다.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">오른쪽 맨 아래 초록불·연결 숫자 확인</div>
+                  <p class="step-desc">숫자가 뜨면 정상 로그인 완료예요.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUIDE 2: 페이다 설치 및 입출금 방법 -->
+      <div id="guide-payda" style="display:none;">
+        <div class="flow-grid" aria-label="입금 3단계 한눈에 보기">
+          <div class="flow-card">
+            <span class="flow-num">1</span>
+            <span class="flow-name">오피스 신청</span>
+            <span class="flow-sub">원하는 금액 접수</span>
+          </div>
+          <div class="flow-card">
+            <span class="flow-num">2</span>
+            <span class="flow-name">페이다 충전</span>
+            <span class="flow-sub">원화로 입금 결제</span>
+          </div>
+          <div class="flow-card">
+            <span class="flow-num">3</span>
+            <span class="flow-name">MT5로 전송</span>
+            <span class="flow-sub">잔액 확인 후 완료</span>
+          </div>
+        </div>
+
+        <div class="store-grid">
+          <a class="store-btn" href="https://apps.apple.com/kr/app/payda/id6504845920" target="_blank" rel="noopener">
+            <span class="s-sub">아이폰 · iPad</span>
+            <span class="s-name">페이다 App Store 설치</span>
+          </a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.nssys.payda" target="_blank" rel="noopener">
+            <span class="s-sub">갤럭시 · Android</span>
+            <span class="s-name">페이다 Google Play 설치</span>
+          </a>
+        </div>
+        <div class="action-stack">
+          <a class="btn-link ghost" href="https://m.pay-da.co.kr/Main/login" target="_blank" rel="noopener">
+            <span>PC · 모바일 웹에서 페이다 바로 열기</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- 환율 자동 계산기 -->
+        <div class="calc-card" aria-label="달러 원화 자동 환율 계산기">
+          <div class="calc-head">
+            <h3 class="calc-title">달러 ↔ 원화 계산기</h3>
+            <label class="rate-edit">
+              <span>1달러 =</span>
+              <input type="number" inputmode="decimal" class="rate-input" id="rateInput" value="1332" min="500" max="3000" step="1" aria-label="적용 환율" />
+              <span>원</span>
+            </label>
+          </div>
+          <div class="calc-fields">
+            <div class="field-box">
+              <div class="field-label"><span>원화 (입금할 돈)</span><span>직접 입력</span></div>
+              <div class="field-row">
+                <input type="text" inputmode="numeric" class="field-input" id="krwInput" value="1,000,000" aria-label="원화 금액" />
+                <span class="field-unit">원</span>
+              </div>
+            </div>
+            <div class="field-box">
+              <div class="field-label"><span>달러 (신청 금액)</span><span>자동 계산</span></div>
+              <div class="field-row">
+                <input type="text" inputmode="decimal" class="field-input" id="usdInput" value="750.75" aria-label="달러 금액" />
+                <span class="field-unit">USD</span>
+              </div>
+            </div>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-krw="500000">50만원</button>
+            <button type="button" class="preset-btn" data-krw="1000000">100만원</button>
+            <button type="button" class="preset-btn" data-krw="3000000">300만원</button>
+            <button type="button" class="preset-btn" data-usd="100">$100</button>
+            <button type="button" class="preset-btn" data-usd="500">$500</button>
+            <button type="button" class="preset-btn" data-usd="1000">$1,000</button>
+          </div>
+          <div class="calc-foot">
+            <p class="calc-note">※ 기본값 <strong>1,332원</strong>(2026.12.30 참고 환율). 위 환율 숫자를 눌러 직접 수정할 수 있어요.</p>
+            <button type="button" class="copy-usd-btn" id="copyUsdBtn">달러 숫자 전체 선택</button>
+          </div>
+        </div>
+
+        <div class="sub-toggle" role="group" aria-label="입출금 선택">
+          <button type="button" class="sub-btn active" data-pay="deposit">입금 → MT5 전송</button>
+          <button type="button" class="sub-btn" data-pay="withdraw">출금하기</button>
+        </div>
+
+        <!-- 입금 -->
+        <div data-pay-pane="deposit">
+          <div class="deck-box">
+            <div class="deck-head">
+              <h3 class="deck-title">실제 화면 카드로 따라 하기 (입금 10장)</h3>
+              <span class="deck-count" id="deckCount">1 / 10</span>
+            </div>
+            <div class="deck-img-wrap" id="deckImgWrap" role="button" tabindex="0" aria-label="사진 크게 보기">
+              <img class="deck-img" id="deckImg" src="payda/step1.png" alt="페이다 입금 1단계" />
+            </div>
+            <p class="deck-cap" id="deckCap"></p>
+            <p class="deck-sub" id="deckSub"></p>
+            <div class="deck-nav">
+              <button type="button" class="deck-btn" id="deckPrev" disabled>← 이전 화면</button>
+              <button type="button" class="deck-btn next" id="deckNext">다음 화면 →</button>
+            </div>
+            <div class="deck-dots" id="deckDots"></div>
+          </div>
+
+          <div class="action-stack">
+            <a class="btn-link primary" href="https://comt5.culturecapitalllc.com/login" target="_blank" rel="noopener">
+              <span>① 클라이언트 오피스 로그인하기</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a class="btn-link ghost" href="https://m.blog.naver.com/cclmr_/224480407580" target="_blank" rel="noopener">
+              <span>원본 네이버 블로그 글 보기</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+          <details class="summary-fold">
+            <summary>📄 글로 순서 요약 보기 (입금 1~9단계)</summary>
+            <ul class="step-list">
+              <li class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <span class="step-tag">입금 1~3단계</span>
+                  <div class="step-title">오피스 로그인 → [입금] → 첫 번째 PG사 → 달러 입력</div>
+                  <p class="step-desc">계산한 달러 금액을 넣고 <strong>DEPOSIT</strong> 버튼을 누릅니다.</p>
+                  <p class="step-tip">$300 이상 입금 시 추가 크레딧 지급</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <span class="step-tag">입금 4~5단계</span>
+                  <div class="step-title">[PAY NOW] → PG사 로그인 → [충전] 클릭</div>
+                  <p class="step-desc">간편결제 비밀번호 입력 후 공지를 확인하고 <strong>충전</strong>을 누릅니다.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <span class="step-tag">입금 6단계 · 신규 주의</span>
+                  <div class="step-title">원화 입력 + 간편계좌 [mt5] 작성 → [충전하기]</div>
+                  <p class="step-desc">환율 변동 대비 계산 금액보다 <strong>몇 천 원 여유 있게</strong> 넣는 걸 추천해요.</p>
+                  <p class="step-tip">입금 3회 미만 회원은 보이스피싱·타인명의 확인용 담당자 승인이 필요합니다.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <span class="step-tag">입금 7~8단계 · 중요!</span>
+                  <div class="step-title">[전송] 클릭 → 금액 수정 금지! → [주소확인] → [다음]</div>
+                  <p class="step-desc">자동 변환된 원화 금액은 <strong>절대 수정하지 마세요.</strong> mt5 옆 주소확인 → 초록 웃는 얼굴 확인 후 다음을 누릅니다.</p>
+                </div>
+              </li>
+              <li class="step-item">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <span class="step-tag">입금 9단계 · 완료</span>
+                  <div class="step-title">금융 사기 안심 체크 → 간편결제 비밀번호 입력</div>
+                  <p class="step-desc">답은 항상 <strong>‘예’ 2개, ‘아니오’ 2개</strong>입니다. 완료하면 MT5에 반영돼요!</p>
+                </div>
+              </li>
+            </ul>
+          </details>
+
+          <div class="faq-pop">
+            <div class="faq-head">
+              <span class="hot-badge">꼭 확인하세요</span>
+              <h3 class="faq-title">자주 묻는 질문 (Q&amp;A)</h3>
+            </div>
+            <div class="faq-body">
+              <div class="qa-row">
+                <span class="q-pill">Q</span>
+                <div class="qa-txt">
+                  <p class="faq-q">돈을 보냈는데 MT5 잔액이 계속 0원이에요.</p>
+                  <p class="faq-a">거의 대부분 <strong>7~9단계(페이다 → MT5 전송)</strong>를 아직 안 누르셔서 그래요! 페이다에 잔액이 남아 있으면 내 MT5 계좌로 전송해 주시면 됩니다.</p>
+                </div>
+              </div>
+              <div class="qa-row">
+                <span class="q-pill">Q</span>
+                <div class="qa-txt">
+                  <p class="faq-q">왜 한 번에 안 보내고 페이다를 거치나요?</p>
+                  <p class="faq-a">원화를 안전한 결제창(페이다)에서 달러로 바꾼 뒤 내 MT5 계좌로 옮기는 중간 지갑 역할을 하기 때문이에요. 처음 한 번만 해 보시면 금방 익숙해지세요.</p>
+                </div>
+              </div>
+              <div class="qa-row">
+                <span class="q-pill">Q</span>
+                <div class="qa-txt">
+                  <p class="faq-q">계산기 금액과 결제창 금액이 몇천 원 달라요.</p>
+                  <p class="faq-a">실시간 환율이 시시각각 바뀌어서 생기는 자연스러운 차이예요. 결제창에 표시되는 최종 금액 기준으로 진행하시면 됩니다.</p>
+                </div>
+              </div>
+              <div class="qa-row">
+                <span class="q-pill alert">Q</span>
+                <div class="qa-txt">
+                  <p class="faq-q">ATM이나 오픈뱅킹으로 보내도 되나요?</p>
+                  <p class="faq-a">아니요! 페이다 공식 공지상 <strong>ATM·오픈뱅킹 입금은 자동 처리되지 않아요.</strong> 꼭 본인 명의 인터넷·모바일 뱅킹으로 이체해 주세요.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 출금 -->
+        <div data-pay-pane="withdraw" style="display:none;">
+          <div class="action-stack">
+            <a class="btn-link primary" href="https://comt5.culturecapitalllc.com/login" target="_blank" rel="noopener">
+              <span>① 클라이언트 오피스 로그인하기</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a class="btn-link secondary" href="https://pf.kakao.com/_wximkX" target="_blank" rel="noopener">
+              <span>첫 출금이 걱정되시면 · 카톡 채널 1:1 안내</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="deck-box">
+            <div class="deck-head">
+              <h3 class="deck-title">실제 화면 카드로 따라 하기 (출금 5장)</h3>
+              <span class="deck-count" id="wDeckCount">1 / 5</span>
+            </div>
+            <div class="deck-img-wrap" id="wDeckImgWrap" role="button" tabindex="0" aria-label="출금 사진 크게 보기">
+              <img class="deck-img" id="wDeckImg" src="payda/w1.jpg" alt="출금 1단계" />
+            </div>
+            <p class="deck-cap" id="wDeckCap"></p>
+            <p class="deck-sub" id="wDeckSub"></p>
+            <div class="deck-nav">
+              <button type="button" class="deck-btn" id="wDeckPrev" disabled>← 이전 화면</button>
+              <button type="button" class="deck-btn next" id="wDeckNext">다음 화면 →</button>
+            </div>
+            <div class="deck-dots" id="wDeckDots"></div>
+          </div>
+
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <span class="step-tag">출금 1~2단계</span>
+                <div class="step-title">클라이언트 오피스 로그인 → ‘인출’ 클릭</div>
+                <p class="step-desc">초록색 입금 버튼 바로 옆에 있는 <strong>‘인출’</strong> 버튼을 누릅니다.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <span class="step-tag">출금 3단계</span>
+                <div class="step-title">PAYDA_W(페이다) 선택</div>
+                <p class="step-desc">인출 목록 중 <strong>PAYDA_W(페이다)</strong> 항목을 누릅니다.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <span class="step-tag">출금 4단계</span>
+                <div class="step-title">달러 금액 입력 → WITHDRAW</div>
+                <p class="step-desc"><strong>최대 2시간</strong> 소요될 수 있고, 잔고에 비례해 크레딧은 30%로 조정됩니다.</p>
+                <p class="step-tip">포지션 미보유 상태에서 진행해야 원활하게 처리됩니다.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <span class="step-tag">출금 5~6단계</span>
+                <div class="step-title">페이다 앱 실행 → 잔액 확인 → ‘전송’</div>
+                <p class="step-desc">페이다 안에 금액이 들어온 걸 확인한 뒤 <strong>‘전송’</strong>을 누릅니다.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <span class="step-tag">출금 7~8단계 · 완료</span>
+                <div class="step-title">‘내 계좌’ → 수수료 500원 제외 입력 → ‘다음’</div>
+                <p class="step-desc">본인 명의 계좌 선택 후 <strong>수수료 500원을 뺀 금액</strong>을 입력해 ‘다음’을 누르면 완료됩니다.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 기초 정보 (초보용 용어 사전 · 0.01계약 손익 계산기) -->
+    <section class="panel" id="panel-info" role="tabpanel">
+      <div class="card-block">
+        <h2 class="block-title">0.01계약 손익 계산기</h2>
+        <p class="block-sub">가격이 움직였을 때 대략 얼마 손익인지 미리 가늠해 보세요.</p>
+        <div class="calc-box">
+          <div class="calc-row">
+            <label class="calc-lbl" for="plSym">종목 선택</label>
+            <select class="calc-select" id="plSym">
+              <option value="nas" data-mult="20" data-unit="pt" data-note="나스닥 100 선물 기준 1pt = $20 (CFD 1계약=1인 계좌는 아래 값을 1로 바꿔 주세요)">나스닥 100 (선물 기준 · 1pt=$20)</option>
+              <option value="nas_cfd" data-mult="1" data-unit="pt" data-note="나스닥 100 CFD(Contract Size 1) 기준 1pt = $1">나스닥 100 (CFD 1:1 · 1pt=$1)</option>
+              <option value="gold" data-mult="100" data-unit="$" data-note="금(XAUUSD) 100온스 표준 계약 기준 $1 변동 = $100">금 · XAUUSD ($1 변동=$100)</option>
+              <option value="sp500" data-mult="50" data-unit="pt" data-note="S&amp;P 500 선물 기준 1pt = $50 (CFD 1계약=1인 계좌는 1로 변경)">S&amp;P 500 (선물 기준 · 1pt=$50)</option>
+              <option value="oil" data-mult="1000" data-unit="$" data-note="WTI 원유 선물 1,000배럴 기준 $1 변동 = $1,000 (현물 CFD 1배럴은 1로 변경)">WTI 원유 (선물 기준 · $1 변동=$1,000)</option>
+            </select>
+          </div>
+          <div class="calc-grid2">
+            <div class="calc-row">
+              <label class="calc-lbl" for="plLot">계약 수 (Lot)</label>
+              <input type="number" inputmode="decimal" class="calc-input" id="plLot" value="0.01" min="0.01" step="0.01" />
+            </div>
+            <div class="calc-row">
+              <label class="calc-lbl" for="plMult">1pt 가치 ($ / 1계약)</label>
+              <input type="number" inputmode="decimal" class="calc-input" id="plMult" value="20" min="0.01" step="0.01" />
+            </div>
+          </div>
+          <div class="calc-row">
+            <label class="calc-lbl" for="plMove">예상 변동폭 (<span id="plUnitLbl">pt</span>)</label>
+            <input type="number" inputmode="decimal" class="calc-input" id="plMove" value="50" min="0" step="1" />
+          </div>
+          <div class="calc-out" aria-live="polite">
+            <div class="calc-out-main" id="plOutUsd">예상 손익 약 ±$10.00</div>
+            <div class="calc-out-sub" id="plOutKrw">원화 약 ±13,320원 (참고 환율 1,332원 기준)</div>
+          </div>
+          <p class="calc-note" id="plNote">※ 나스닥 100 선물 기준 1pt = $20 (CFD 1계약=1인 계좌는 아래 값을 1로 바꿔 주세요). 실제 계좌별 계약 크기는 MT5 종목 우클릭 → <strong>사양</strong>에서 꼭 확인하세요. 수수료·스프레드는 제외된 단순 계산입니다.</p>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <h2 class="block-title">초보용 용어 사전</h2>
+        <p class="block-sub">MT5 화면과 시황에서 자주 보이는 핵심 단어만 쉽게 정리했어요.</p>
+        <div class="term-list">
+          <div class="term-item">
+            <p class="term-q"><span>계약 (Lot)</span><span class="t-en">랏 · 거래 수량</span></p>
+            <p class="term-a">한 번에 사고파는 <strong>거래 크기</strong>예요. <strong>0.01계약</strong>은 1계약의 1/100 크기로, 처음 연습할 때 부담을 줄이기 좋습니다.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>스프레드</span><span class="t-en">Spread</span></p>
+            <p class="term-a"><strong>살 때 가격(매도호가)과 팔 때 가격(매수호가)의 차이</strong>예요. 들어가자마자 살짝 마이너스로 보이는 이유입니다.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>증거금</span><span class="t-en">Margin</span></p>
+            <p class="term-a">포지션을 열기 위해 계좌에 묶어 두는 <strong>보증금</strong>이에요. 남은 여유 금액(예치금 비율)이 낮아지면 강제 청산 위험이 커집니다.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>손절 · 익절</span><span class="t-en">SL · TP</span></p>
+            <p class="term-a"><strong>SL(Stop Loss)</strong>은 손실이 커지기 전에 자동으로 닫는 가격, <strong>TP(Take Profit)</strong>는 목표 수익에서 자동 종료하는 가격이에요.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>매수 · 매도</span><span class="t-en">Buy · Sell</span></p>
+            <p class="term-a">오를 것 같으면 <strong>매수(롱·Buy)</strong>, 내릴 것 같으면 <strong>매도(숏·Sell)</strong>로 시작해요. 양방향으로 진입할 수 있습니다.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>레버리지</span><span class="t-en">Leverage</span></p>
+            <p class="term-a">적은 돈으로 큰 금액을 움직이는 배율이에요. <strong>수익도 커지지만 손실도 똑같이 커지기</strong> 때문에 계약 수 조절이 가장 중요합니다.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>스왑</span><span class="t-en">Swap</span></p>
+            <p class="term-a">포지션을 다음 날로 넘길 때(오버나이트) 붙는 <strong>이자·보유 비용</strong>이에요. 단타로 당일 정리하면 거의 발생하지 않습니다.</p>
+          </div>
+          <div class="term-item">
+            <p class="term-q"><span>슬리피지</span><span class="t-en">Slippage</span></p>
+            <p class="term-a">지표 발표처럼 가격이 급변할 때 <strong>주문한 가격과 실제 체결된 가격의 차이</strong>예요. 발표 직후엔 주의하는 게 좋습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="support">
+      <h2 class="support-title">조금이라도 헷갈리면 바로 물어보세요</h2>
+      <p class="support-desc">화면 사진만 찍어 보내 주셔도 어느 버튼을 누르시면 되는지 쉽게 짚어 드려요.</p>
+      <div class="contact-grid">
+        <a class="c-btn kakao" href="https://open.kakao.com/o/sJNsilYi" target="_blank" rel="noopener">
+          <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#191919" d="M12 3.5C6.8 3.5 2.5 6.8 2.5 10.9c0 2.6 1.7 4.9 4.3 6.2-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.3.2-.1 2.6-1.8 3.6-2.5.6.1 1.3.1 2 .1 5.2 0 9.5-3.3 9.5-7.4S17.2 3.5 12 3.5z"/>
+          </svg>
+          <span>오픈채팅</span>
+        </a>
+        <a class="c-btn naver" href="https://talk.naver.com/profile/wt17z3h" target="_blank" rel="noopener">
+          <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FFFFFF" d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.3 1.3 4.3 3.4 5.7-.2.8-.8 2.4-.9 2.7-.1.4.2.5.5.3.3-.2 2.4-1.6 3.2-2.1.9.2 1.8.3 2.8.3 5 0 9-3.2 9-7.2S17 3.5 12 3.5zm-2.6 8.6H7.9V9.1h1.5v3zm3.6 0h-1.3l-1.2-1.8v1.8H9.2V9.1h1.3l1.2 1.8V9.1H13v3zm3.2 0h-2.3V9.1h1.5v1.8h.8v1.2z"/>
+          </svg>
+          <span>네이버 톡톡</span>
+        </a>
+        <a class="c-btn form-full" href="https://tally.so/r/VpV0al" target="_blank" rel="noopener">
+          <span>상담 신청 폼 작성하기 →</span>
+        </a>
+      </div>
+      <p class="disc">해외선물 거래는 원금 손실 가능성이 있습니다. 본 라운지는 시황 참고 및 플랫폼 이용 편의를 위한 자료이며 투자 권유가 아닙니다.</p>
+    </footer>
+  </div>
+
+  <!-- Zoom Modal -->
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="사진 확대">
+    <img class="zoom-img" id="zoomImg" src="" alt="확대 사진" />
+    <button type="button" class="zoom-close" id="zoomClose">닫기</button>
+  </div>
+
+<script>
+(function () {
+  var DEFAULT_NEWS = {
+    shortDate: "12.30(수)",
+    updatedAt: "2026.12.30 08:00 KST 기준",
+    stance: "고금리·AI 규제 경계",
+    headline: "구글 AI 코드 유출 · SOX -1.94%\nS&P500 데드크로스 · 10년물 5.06%",
+    summary: "연휴 중 구글 '제미나이 4' 코드 일부 탈취 소식에 AI 보안·규제 우려가 번졌고, 미 10년물 금리가 9거래일 연속 올라 5.064%(장중 5.105%)를 찍었습니다. 오늘 국내 증시 폐장일이며 31일 새벽 4시 FOMC 의사록이 최대 분기점입니다.",
+    keywords: ["#AI보안이슈", "#SOX급락", "#데드크로스", "#10년물5.06%", "#FOMC의사록"],
+    metrics: [
+      { name: "나스닥100 선물", val: "27,991.25", chg: "-0.69%", dir: "down" },
+      { name: "나스닥 종합", val: "24,936.33", chg: "-0.61%", dir: "down" },
+      { name: "다우존스", val: "50,455.94", chg: "-0.05%", dir: "down" },
+      { name: "S&P 500", val: "7,393.40", chg: "-0.34%", dir: "down" },
+      { name: "반도체(SOX)", val: "9,634.80", chg: "-1.94%", dir: "down" },
+      { name: "금 선물", val: "$3,564.20", chg: "-1.10%", dir: "down" },
+      { name: "WTI 유가", val: "$78.93", chg: "-1.20%", dir: "down" },
+      { name: "미 10년물 금리", val: "5.064%", chg: "+2.8bp", dir: "amber" },
+      { name: "달러인덱스(DXY)", val: "106.79", chg: "+0.37%", dir: "amber" },
+      { name: "VIX 공포지수", val: "15.55", chg: "+0.78%", dir: "amber" }
+    ],
+    items: [
+      { tag: "AI 보안", tone: "down", title: "구글 제미나이 코드 유출 · 알파벳 -1.59%", desc: "직원 자격증명 취약점으로 '제미나이 4' 코드 일부 탈취(고객·학습 데이터 침해 없음). AI 보안·규제 경계에 MS -0.4%, 오라클 -1~2% 하락." },
+      { tag: "반도체", tone: "down", title: "SOX -1.94% · 마이크론 -4.54% 급락", desc: "미 수출통제 강화(S.6088 자동 발효) 우려와 고금리 부담이 겹치며 SK하이닉스 ADR -3.42%, 인텔 -1.61%, 브로드컴 -1.52%, 엔비디아 -1.23% 약세." },
+      { tag: "금리·차트", tone: "amber", title: "S&P500 데드크로스 · 10년물 장중 5.105%", desc: "440억 달러 7년물 입찰 부진에 10년물이 9거래일 연속 상승(마감 5.064%). S&P500은 50·200일선 데드크로스 형성." },
+      { tag: "원자재·환율", tone: "amber", title: "유가 4거래일째 하락 vs 달러 강세", desc: "WTI $78.93(-1.2%, 브렌트 $89.37), 금 선물 $3,564.20(-1.1%). DXY 106.79 강세 속에 BTC는 $47.9k선 약세." },
+      { tag: "핵심 일정", tone: "neutral", title: "오늘 국내 폐장 · 31일 04:00 FOMC 의사록", desc: "31일 국내 휴장 후 1/4 오전 10시 개장. 31일 새벽 4시 12월 FOMC 의사록 공개 및 삼성·SK 중국 공장 장비 반입 허가 만료." }
+    ],
+    playbook: [
+      { k: "상방 촉매", v: "WTI $80 하회 지속 + 의사록의 2027년 긴축 속도 완화 신호" },
+      { k: "하방 리스크", v: "10년물 5.10% 재돌파 + 데드크로스 매물 + S.6088·中 희토류 보복" },
+      { k: "선물 체크", v: "NQ 28,000pt 회복·장중 고점(28,212pt) 돌파 및 하단 27,578pt 지지" }
+    ]
+  };
+
+  var DEFAULT_CALENDAR = {
+    period: "2026.12.28(월) ~ 2027.01.01(금)",
+    days: [
+      {
+        label: "12월 28일 (월)",
+        today: false,
+        events: [
+          { time: "08:50", country: "JP", imp: "low", title: "BOJ 12월 회의 주요 의견 · 일본 11월 산업생산", detail: "소매판매 동시 발표" },
+          { time: "22:30", country: "US", imp: "mid", title: "11월 상품 무역수지 속보치", detail: "예상 -1,457억 달러 (이전 -1,497억 달러)" }
+        ]
+      },
+      {
+        label: "12월 29일 (화)",
+        today: false,
+        events: [
+          { time: "01:30", country: "US", imp: "mid", title: "미 2년물 국채 입찰 (690억 달러)", detail: "03:00 미 5년물 입찰 (700억 달러)" },
+          { time: "장중", country: "KR", imp: "low", title: "국내 증시 배당락일", detail: "12/31 배당기준일 법인" },
+          { time: "23:00", country: "US", imp: "mid", title: "10월 케이스-실러 20대 도시 주택가격지수", detail: "예상 +2.4% (이전 +2.6%)" }
+        ]
+      },
+      {
+        label: "12월 30일 (수)",
+        today: true,
+        events: [
+          { time: "03:00", country: "US", imp: "high", title: "미 7년물 국채 입찰 (440억 달러)", detail: "입찰 부진으로 10년물 금리 상승 자극" },
+          { time: "08:00", country: "KR", imp: "mid", title: "한국 11월 산업활동동향", detail: "전산업생산 +0.6% · 소매판매 -1.8%" },
+          { time: "장중", country: "KR", imp: "mid", title: "2026년 국내 증시 마지막 거래일 (폐장일)", detail: "31일 휴장 · 1월 4일 오전 10시 개장" },
+          { time: "18:00", country: "EU", imp: "low", title: "유로존 11월 M3 통화공급량", detail: "이전 +3.6%" },
+          { time: "23:45", country: "US", imp: "mid", title: "미국 12월 시카고 PMI", detail: "예상 56.1 (이전 57.4)" }
+        ]
+      },
+      {
+        label: "12월 31일 (목)",
+        today: false,
+        events: [
+          { time: "00:30", country: "US", imp: "mid", title: "미국 EIA 주간 원유재고", detail: "이전 +82.8만 배럴 · API +850만 배럴 발표" },
+          { time: "04:00", country: "US", imp: "high", title: "연준 12월 FOMC 의사록 공개", detail: "이번 주 최대 이벤트 · 1월 +25bp 인상 힌트 확인" },
+          { time: "08:00", country: "KR", imp: "mid", title: "한국 12월 소비자물가지수(CPI)", detail: "이전 전년비 +2.7%" },
+          { time: "10:30", country: "CN", imp: "high", title: "중국 12월 공식 제조업 · 비제조업 PMI", detail: "예상 49.3~49.4 (이전 49.4)" },
+          { time: "종일", country: "KR/JP", imp: "high", title: "한국·일본 휴장 · 삼성/SK 중국 장비 허가 만료", detail: "홍콩 13:00 단축 마감" },
+          { time: "22:30", country: "US", imp: "mid", title: "미국 주간 신규 실업수당 청구건수", detail: "예상 18.9만 건 (이전 18.1만 건)" }
+        ]
+      },
+      {
+        label: "1월 1일 (금)",
+        today: false,
+        events: [
+          { time: "04:00", country: "US", imp: "low", title: "미국 채권 조기 폐장 · 주식 정상 폐장(06:00)", detail: "새해 전야 단축" },
+          { time: "09:00", country: "KR", imp: "mid", title: "한국 12월 수출입 잠정치 · 무역수지", detail: "반도체 수출 증가세 체크" },
+          { time: "종일", country: "ALL", imp: "high", title: "신정 휴장 · S.6088 대중 반도체법 자동 발효", detail: "한·미·일·중·유럽 주요 증시 휴장" }
+        ]
+      }
+    ]
+  };
+
+  var DEFAULT_KOREA = {
+    shortDate: "12.30(수)",
+    date: "2026년 12월 30일(수) 폐장일 마감",
+    updatedAt: "2026.12.30 16:35 기준",
+    headline: "코스피 5,177(-1.16%) 2026년 마감,\n코스닥은 +2.27% 강세",
+    summary: "올해 마지막 거래일인 30일 코스피는 반도체 대형주 약세와 외국인(-2,461억)·기관(-9,194억) 동반 매도로 5,177.80(-1.16%)에 마감했습니다(연간 +22.9%). 반면 코스닥은 기관(+2,134억)·외국인(+801억) 쌍끌이 매수와 이차전지·바이오·AI보안 순환매로 779.11(+2.27%, 연간 -15.8%)로 마쳤습니다. 31일 휴장 후 1월 4일 오전 10시 개장합니다.",
+    indices: [
+      { name: "코스피", val: "5,177.80", chg: "-1.16%", dir: "down" },
+      { name: "코스닥", val: "779.11", chg: "+2.27%", dir: "up" },
+      { name: "개인(코스피)", val: "+1조 1,406억", chg: "외인 -2,461억·기관 -9,194억", dir: "up" },
+      { name: "원/달러", val: "1,333.0원", chg: "+2.7원 (15:30)", dir: "amber" }
+    ],
+    upperLimit: [
+      { name: "강원에너지", market: "코스닥 · 10,490원", chg: "+29.99%", tag: "이차전지", reason: "자회사 강원이솔루션 흡수합병으로 이차전지 소재 사업 직접 영위 부각. 외국인 46.9만 주 순매수." },
+      { name: "제논", market: "코스닥 · 50,100원", chg: "+29.79%", tag: "AI에이전트", reason: "신규 상장(24일) 이후 4거래일 연속 급등(공모가 8,000원 대비 500% 이상). 개인용 AI 에이전트 베타 서비스 개시." },
+      { name: "뷰노", market: "코스닥 · 10,380원", chg: "+29.91%", tag: "의료AI", reason: "의료 AI 기술의 건강보험 정식 등재·수가 체계 기대감 부각." },
+      { name: "바이넥스", market: "코스닥 · 11,490원", chg: "+29.98%", tag: "확인 중", reason: "바이오 업종 전반 강세 속 상한가 마감(개별 신규 공시는 확인 중)." },
+      { name: "소마젠", market: "코스닥 · 8,740원", chg: "+29.87%", tag: "확인 중", reason: "52주 신고가 경신, 유전체·바이오 섹터 동반 강세(개별 신규 공시는 확인 중)." },
+      { name: "바이오톡스텍", market: "코스닥 · 6,000원", chg: "+29.87%", tag: "확인 중", reason: "52주 신고가 경신(개별 신규 공시는 확인 중)." }
+    ],
+    leaders: [
+      { name: "삼성전자", market: "코스피 · 176,100원", chg: "-2.76%", tag: "반도체", reason: "간밤 미국 기술주 약세와 2027년 메모리 가격 상승 폭 둔화 전망 부담." },
+      { name: "SK하이닉스", market: "코스피 · 1,124,000원", chg: "-2.85%", tag: "반도체", reason: "D램 계약가 둔화 전망 및 외국인·기관 매도 우위." },
+      { name: "삼성바이오로직스", market: "코스피 · 1,591,000원", chg: "+8.45%", tag: "바이오", reason: "임금 평균 6.2% 인상 임단협 타결 및 제약·바이오 순환매 유입." },
+      { name: "에코프로비엠", market: "코스닥 · 114,800원", chg: "+9.96%", tag: "이차전지", reason: "중국 태양광 생산조절 방침 및 전고체 소재 협업 기대(에코프로 +7.34%, 에코프로머티 +18.42%)." },
+      { name: "삼천당제약", market: "코스닥 · 261,000원", chg: "+12.02%", tag: "바이오", reason: "코스닥 바이오 대형주 강세 주도." },
+      { name: "인터엑스", market: "코스닥 · 18,200원", chg: "+21.74%", tag: "피지컬AI", reason: "CES 2027 피지컬 AI 공개 예고 및 산업 AI 데이터 전처리 플랫폼 1차 공개." }
+    ]
+  };
+
+  // 웹 버전 데이터: 같은 폴더의 data.json 을 fetch 해서 읽고, 없거나 실패하면
+  // HTML 에 들어 있는 DEFAULT_NEWS / DEFAULT_KOREA / DEFAULT_CALENDAR 로 그대로 보여 줍니다.
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Render Market News (+ up to 7-day weekly history)
+  function newsList(news, rawHist) {
+    var latest = (news && typeof news === "object") ? news : DEFAULT_NEWS;
+    var hist = Array.isArray(rawHist) ? rawHist.slice(0, 7) : [];
+    return [latest].concat(hist.filter(function (x) { return x && x.shortDate !== latest.shortDate; })).slice(0, 7);
+  }
+  function applyNews(news, rawHist) {
+    var all = newsList(news, rawHist);
+    renderNews(all[0]);
+    renderHistStrip("newsHistStrip", all, renderNews);
+  }
+
+  function renderNews(newsData) {
+    document.getElementById("heroDate").textContent = newsData.shortDate || "12.30(수)";
+    document.getElementById("newsStance").textContent = newsData.stance || "";
+    document.getElementById("newsUpdated").textContent = newsData.updatedAt || "";
+    document.getElementById("newsHeadline").textContent = newsData.headline || "";
+    document.getElementById("newsSummary").textContent = newsData.summary || "";
+    document.getElementById("newsKeywords").innerHTML = (newsData.keywords || []).map(function (k) {
+      return '<span class="kw-chip">' + escapeHtml(k) + "</span>";
+    }).join("");
+    var allMetrics = newsData.metrics || [];
+    var coreMetrics = allMetrics.slice(0, 4);
+    var subMetrics = allMetrics.slice(4);
+    document.getElementById("metricsGrid").innerHTML = coreMetrics.map(function (m) {
+      var dir = m.dir || "neutral";
+      var arrow = dir === "up" ? "▲ " : (dir === "down" ? "▼ " : (dir === "amber" ? "● " : "▬ "));
+      return '<div class="metric-card ' + escapeHtml(dir) + '">' +
+        '<div class="metric-name">' + escapeHtml(m.name) + '</div>' +
+        '<div class="metric-val">' + escapeHtml(m.val) + '</div>' +
+        '<span class="metric-chg ' + escapeHtml(dir) + '">' + arrow + escapeHtml(m.chg) + '</span>' +
+      '</div>';
+    }).join("");
+    var tickerBoard = document.getElementById("tickerBoard");
+    var tickerLabel = document.getElementById("tickerLabel");
+    if (subMetrics.length) {
+      tickerLabel.style.display = "flex";
+      tickerBoard.style.display = "block";
+      tickerBoard.innerHTML = subMetrics.map(function (m) {
+        var dir = m.dir || "neutral";
+        var arrow = dir === "up" ? "▲ " : (dir === "down" ? "▼ " : (dir === "amber" ? "● " : "▬ "));
+        return '<div class="ticker-row">' +
+          '<span class="ticker-name">' + escapeHtml(m.name) + '</span>' +
+          '<span class="ticker-val">' + escapeHtml(m.val) + '</span>' +
+          '<span class="ticker-chg ' + escapeHtml(dir) + '">' + arrow + escapeHtml(m.chg) + '</span>' +
+        '</div>';
+      }).join("");
+    } else {
+      tickerLabel.style.display = "none";
+      tickerBoard.style.display = "none";
+    }
+    var nItems = newsData.items || [];
+    document.getElementById("newsCount").textContent = nItems.length + "건";
+    document.getElementById("newsList").innerHTML = nItems.map(function (it) {
+      return '<article class="news-card">' +
+        '<div class="news-top"><span class="news-tag ' + escapeHtml(it.tone || "neutral") + '">' + escapeHtml(it.tag) + '</span></div>' +
+        '<h3 class="news-title">' + escapeHtml(it.title) + '</h3>' +
+        '<p class="news-desc">' + escapeHtml(it.desc) + '</p>' +
+      '</article>';
+    }).join("");
+    document.getElementById("playbookBox").innerHTML = (newsData.playbook || []).map(function (p) {
+      var kCls = "playbook-k";
+      if (String(p.k).indexOf("상방") !== -1) kCls += " is-up";
+      else if (String(p.k).indexOf("하방") !== -1) kCls += " is-down";
+      return '<div class="playbook-row">' +
+        '<span class="' + kCls + '">' + escapeHtml(p.k) + '</span>' +
+        '<span class="playbook-v">' + escapeHtml(p.v) + '</span>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderHistStrip(stripId, list, onPick) {
+    var el = document.getElementById(stripId);
+    if (!el) return;
+    if (list.length <= 1) { el.style.display = "none"; return; }
+    el.style.display = "flex";
+    el.innerHTML = "";
+    list.forEach(function (item, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hist-chip" + (idx === 0 ? " active" : "");
+      btn.textContent = (idx === 0 ? "최신 · " : "") + (item.shortDate || item.date || ("D-" + idx));
+      btn.addEventListener("click", function () {
+        Array.prototype.slice.call(el.children).forEach(function (c, ci) {
+          c.classList.toggle("active", ci === idx);
+        });
+        onPick(item);
+      });
+      el.appendChild(btn);
+    });
+  }
+  applyNews(DEFAULT_NEWS, []);
+
+  // Render Korea Closing Brief (+ up to 7-day weekly history)
+  function koreaList(korea, rawHist) {
+    var latest = (korea && typeof korea === "object") ? korea : DEFAULT_KOREA;
+    var hist = Array.isArray(rawHist) ? rawHist.slice(0, 7) : [];
+    return [latest].concat(hist.filter(function (x) { return x && x.date !== latest.date; })).slice(0, 7);
+  }
+  function applyKorea(korea, rawHist) {
+    var all = koreaList(korea, rawHist);
+    renderKorea(all[0]);
+    renderHistStrip("koreaHistStrip", all, renderKorea);
+  }
+
+  function renderKorea(kr) {
+    document.getElementById("krDateBadge").textContent = kr.date || "국내 정규장 마감";
+    document.getElementById("krUpdated").textContent = kr.updatedAt || "";
+    document.getElementById("krHeadline").textContent = kr.headline || "";
+    document.getElementById("krSummary").textContent = kr.summary || "";
+    document.getElementById("krIndicesGrid").innerHTML = (kr.indices || []).map(function (m) {
+      var dir = m.dir || "neutral";
+      var arrow = dir === "up" ? "▲ " : (dir === "down" ? "▼ " : (dir === "amber" ? "● " : "▬ "));
+      return '<div class="metric-card ' + escapeHtml(dir) + '">' +
+        '<div class="metric-name">' + escapeHtml(m.name) + '</div>' +
+        '<div class="metric-val">' + escapeHtml(m.val) + '</div>' +
+        '<span class="metric-chg ' + escapeHtml(dir) + '">' + arrow + escapeHtml(m.chg) + '</span>' +
+      '</div>';
+    }).join("");
+    var uList = kr.upperLimit || [];
+    document.getElementById("krUpperCount").textContent = uList.length + "종목";
+    document.getElementById("krUpperList").innerHTML = uList.map(function (s) {
+      return '<article class="kr-stock-card">' +
+        '<div class="kr-stock-top">' +
+          '<div><span class="kr-stock-name">' + escapeHtml(s.name) + '</span><span class="kr-stock-meta">' + escapeHtml(s.market || "") + (s.tag ? " · " + escapeHtml(s.tag) : "") + '</span></div>' +
+          '<span class="kr-chg limit">' + escapeHtml(s.chg || "상한가") + '</span>' +
+        '</div>' +
+        '<p class="kr-reason">' + escapeHtml(s.reason || "") + '</p>' +
+      '</article>';
+    }).join("");
+    var lList = kr.leaders || [];
+    document.getElementById("krLeaderCount").textContent = lList.length + "종목";
+    document.getElementById("krLeaderList").innerHTML = lList.map(function (s) {
+      var isDown = String(s.chg || "").indexOf("-") === 0;
+      return '<article class="kr-stock-card">' +
+        '<div class="kr-stock-top">' +
+          '<div><span class="kr-stock-name">' + escapeHtml(s.name) + '</span><span class="kr-stock-meta">' + escapeHtml(s.market || "") + (s.tag ? " · " + escapeHtml(s.tag) : "") + '</span></div>' +
+          '<span class="kr-chg ' + (isDown ? "down" : "up") + '">' + (isDown ? "▼ " : "▲ ") + escapeHtml(s.chg || "") + '</span>' +
+        '</div>' +
+        '<p class="kr-reason">' + escapeHtml(s.reason || "") + '</p>' +
+      '</article>';
+    }).join("");
+  }
+  applyKorea(DEFAULT_KOREA, []);
+
+  // Render Calendar
+  var calData = DEFAULT_CALENDAR;
+  var calFilter = "all";
+  function applyCalendar(cal) {
+    calData = (cal && typeof cal === "object") ? cal : DEFAULT_CALENDAR;
+    document.getElementById("calPeriod").textContent = calData.period || "";
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    var html = "";
+    (calData.days || []).forEach(function (d) {
+      var evs = (d.events || []).filter(function (e) {
+        return calFilter === "all" || e.imp === "high";
+      });
+      if (!evs.length) return;
+      html += '<div class="cal-day' + (d.today ? " today" : "") + '">' +
+        '<div class="cal-day-head">' +
+          '<span class="cal-day-title">' + escapeHtml(d.label) + '</span>' +
+          (d.today ? '<span class="today-badge">TODAY</span>' : '') +
+        '</div>';
+      evs.forEach(function (e) {
+        var impTxt = e.imp === "high" ? "★★★ 핵심" : (e.imp === "mid" ? "★★ 중요" : "★ 참고");
+        html += '<div class="cal-item' + (e.imp === "high" ? " high" : "") + '">' +
+          '<div class="cal-time">' + escapeHtml(e.time) + '</div>' +
+          '<div class="cal-body">' +
+            '<div class="cal-badges">' +
+              '<span class="c-country">' + escapeHtml(e.country) + '</span>' +
+              '<span class="c-imp ' + escapeHtml(e.imp) + '">' + impTxt + '</span>' +
+            '</div>' +
+            '<p class="cal-name">' + escapeHtml(e.title) + '</p>' +
+            (e.detail ? '<p class="cal-detail">' + escapeHtml(e.detail) + '</p>' : '') +
+          '</div>' +
+        '</div>';
+      });
+      html += '</div>';
+    });
+    document.getElementById("calendarDays").innerHTML = html || '<div class="note-box">해당 조건의 일정이 없습니다.</div>';
+  }
+  applyCalendar(DEFAULT_CALENDAR);
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-cal-filter]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      calFilter = btn.getAttribute("data-cal-filter");
+      Array.prototype.slice.call(document.querySelectorAll("[data-cal-filter]")).forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      renderCalendar();
+    });
+  });
+
+  // Top tabs
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels = {
+    news: document.getElementById("panel-news"),
+    korea: document.getElementById("panel-korea"),
+    calendar: document.getElementById("panel-calendar"),
+    guide: document.getElementById("panel-guide"),
+    info: document.getElementById("panel-info")
+  };
+  function setTab(name) {
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function (k) {
+      panels[k].classList.toggle("active", k === name);
+    });
+    try { sessionStorage.setItem("hub_tab", name); } catch (e) {}
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-go-guide]")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      setTab("guide");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  try {
+    var savedTab = sessionStorage.getItem("hub_tab");
+    if (savedTab && panels[savedTab]) setTab(savedTab);
+  } catch (e) {}
+
+  // Guide sub-toggle (setup vs payda)
+  var guideBtns = Array.prototype.slice.call(document.querySelectorAll("[data-guide]"));
+  var guideSetup = document.getElementById("guide-setup");
+  var guidePayda = document.getElementById("guide-payda");
+  guideBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-guide");
+      guideBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+      guideSetup.style.display = t === "setup" ? "block" : "none";
+      guidePayda.style.display = t === "payda" ? "block" : "none";
+    });
+  });
+
+  // Mobile / PC toggle
+  var devBtns = Array.prototype.slice.call(document.querySelectorAll("[data-device]"));
+  var devPanes = Array.prototype.slice.call(document.querySelectorAll("[data-device-pane]"));
+  devBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-device");
+      devBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+      devPanes.forEach(function (p) {
+        p.style.display = p.getAttribute("data-device-pane") === t ? "block" : "none";
+      });
+    });
+  });
+
+  // Deposit / Withdraw toggle
+  var payBtns = Array.prototype.slice.call(document.querySelectorAll("[data-pay]"));
+  var payPanes = Array.prototype.slice.call(document.querySelectorAll("[data-pay-pane]"));
+  payBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-pay");
+      payBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+      payPanes.forEach(function (p) {
+        p.style.display = p.getAttribute("data-pay-pane") === t ? "block" : "none";
+      });
+    });
+  });
+
+  // Bidirectional KRW <-> USD calculator
+  var rateInput = document.getElementById("rateInput");
+  var krwInput = document.getElementById("krwInput");
+  var usdInput = document.getElementById("usdInput");
+  var copyUsdBtn = document.getElementById("copyUsdBtn");
+  var lastEdited = "krw";
+
+  function getRate() {
+    var r = parseFloat(rateInput.value);
+    return (isFinite(r) && r > 0) ? r : 1332;
+  }
+  function parseNum(str) {
+    var n = parseFloat(String(str || "").replace(/[^\d.]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+  function fmtKrw(n) { return n > 0 ? Math.round(n).toLocaleString("ko-KR") : ""; }
+  function fmtUsd(n) {
+    if (n <= 0) return "";
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function recalcFromKrw() { lastEdited = "krw"; usdInput.value = fmtUsd(parseNum(krwInput.value) / getRate()); }
+  function recalcFromUsd() { lastEdited = "usd"; krwInput.value = fmtKrw(parseNum(usdInput.value) * getRate()); }
+
+  krwInput.addEventListener("input", function () {
+    var clean = krwInput.value.replace(/[^\d]/g, "");
+    krwInput.value = clean ? Number(clean).toLocaleString("ko-KR") : "";
+    recalcFromKrw();
+  });
+  usdInput.addEventListener("input", recalcFromUsd);
+  rateInput.addEventListener("input", function () {
+    if (lastEdited === "usd") recalcFromUsd();
+    else recalcFromKrw();
+  });
+  Array.prototype.slice.call(document.querySelectorAll(".preset-btn")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-krw");
+      var u = btn.getAttribute("data-usd");
+      if (k) { krwInput.value = Number(k).toLocaleString("ko-KR"); recalcFromKrw(); }
+      else if (u) { usdInput.value = Number(u).toLocaleString("en-US"); recalcFromUsd(); }
+    });
+  });
+  copyUsdBtn.addEventListener("click", function () {
+    usdInput.focus();
+    usdInput.select();
+    if (usdInput.setSelectionRange) {
+      try { usdInput.setSelectionRange(0, usdInput.value.length); } catch (e) {}
+    }
+    var orig = copyUsdBtn.textContent;
+    copyUsdBtn.textContent = "선택됨 · 길게 눌러 복사";
+    setTimeout(function () { copyUsdBtn.textContent = orig; }, 1600);
+  });
+
+  // Deposit card deck (10)
+  var deckData = [
+    { src: "payda/step1.png", label: "1", cap: "1. 클라이언트 오피스 로그인 후 [입금] 클릭", sub: "로그인 화면에서 초록색 입금 버튼을 눌러 넘어갑니다." },
+    { src: "payda/step2.png", label: "2", cap: "2. 첫 번째 PG사 로고 클릭", sub: "맨 왼쪽 첫 번째 결제 수단(페이다)을 선택하세요." },
+    { src: "payda/step3.png", label: "3", cap: "3. 원하는 금액을 달러($)로 적고 [DEPOSIT]", sub: "$300 이상은 추가 크레딧이 지급됩니다." },
+    { src: "payda/step4.png", label: "4", cap: "4. [PAY NOW] 버튼으로 이동", sub: "자동으로 PG사 화면으로 넘어갑니다. 로그인 후 간편결제 비밀번호를 입력하세요." },
+    { src: "payda/step5.png", label: "5", cap: "5. PG사 로그인 후 [충전] 버튼 클릭", sub: "정상 로그인 화면에서 맨 왼쪽 충전 버튼을 눌러 주세요." },
+    { src: "payda/step6.png", label: "6", cap: "6. 원화 입력 + [mt5] 작성 후 [충전하기]", sub: "환율 변동 대비 몇 천 원 여유 있게 입력하는 걸 추천해요." },
+    { src: "payda/notice.png", label: "!", warn: true, cap: "잠깐! 신규(입금 3회 미만) 회원 필수 안내", sub: "보이스피싱·타인명의 확인을 위해 3회까지는 담당자 승인이 필요합니다." },
+    { src: "payda/step7.png", label: "7", cap: "7. 입금 확인 후 [전송] 버튼 클릭", sub: "화면엔 최대 200만원까지만 표시되며, ‘은행전송가능 금액’이 총 잔액입니다." },
+    { src: "payda/step8.png", label: "8", cap: "8. 자동 변환 금액 절대 수정 금지! → [주소확인] → [다음]", sub: "mt5 옆 주소확인을 눌러 초록색 웃는 얼굴이 되면 다음을 클릭하세요." },
+    { src: "payda/step9.png", label: "9", cap: "9. 금융 사기 안심 체크 → 간편결제 비밀번호 입력", sub: "답은 항상 ‘예’ 2개, ‘아니오’ 2개입니다. 완료하면 MT5에 반영돼요!" }
+  ];
+  var deckIdx = 0;
+  var zoomModal = document.getElementById("zoomModal");
+  var zoomImg = document.getElementById("zoomImg");
+
+  function setupDeck(cfg) {
+    var idx = 0;
+    var img = document.getElementById(cfg.img);
+    var cap = document.getElementById(cfg.cap);
+    var sub = document.getElementById(cfg.sub);
+    var cnt = document.getElementById(cfg.cnt);
+    var prev = document.getElementById(cfg.prev);
+    var next = document.getElementById(cfg.next);
+    var dots = document.getElementById(cfg.dots);
+    var wrap = document.getElementById(cfg.wrap);
+
+    function render() {
+      var d = cfg.data[idx];
+      img.src = d.src;
+      img.alt = d.cap;
+      cap.textContent = d.cap;
+      sub.textContent = d.sub;
+      cnt.textContent = (idx + 1) + " / " + cfg.data.length;
+      prev.disabled = idx === 0;
+      next.disabled = idx === cfg.data.length - 1;
+      Array.prototype.slice.call(dots.children).forEach(function (btn, i) {
+        btn.classList.toggle("active", i === idx);
+      });
+    }
+    cfg.data.forEach(function (d, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "deck-dot" + (d.warn ? " warn" : "");
+      btn.textContent = d.label;
+      btn.addEventListener("click", function () { idx = i; render(); });
+      dots.appendChild(btn);
+    });
+    prev.addEventListener("click", function () { if (idx > 0) { idx--; render(); } });
+    next.addEventListener("click", function () { if (idx < cfg.data.length - 1) { idx++; render(); } });
+    wrap.addEventListener("click", function () {
+      zoomImg.src = cfg.data[idx].src;
+      zoomModal.classList.add("open");
+    });
+    render();
+  }
+
+  setupDeck({
+    data: deckData,
+    img: "deckImg", cap: "deckCap", sub: "deckSub", cnt: "deckCount",
+    prev: "deckPrev", next: "deckNext", dots: "deckDots", wrap: "deckImgWrap"
+  });
+
+  var wDeckData = [
+    { label: "1", src: "payda/w1.jpg", cap: "1~2단계 · 클라이언트 오피스 → ‘인출’ 클릭", sub: "로그인 후 입금 버튼 옆 빨간 동그라미 ‘인출’을 누르세요." },
+    { label: "2", src: "payda/w2.jpg", cap: "3단계 · PAYDA_W(페이다) 선택", sub: "인출 수단 목록에서 파란색 PAYDA_W 박스를 누르세요." },
+    { label: "3", src: "payda/w3.jpg", cap: "4단계 · 달러 금액 입력 → WITHDRAW", sub: "포지션 미보유 상태에서 진행하세요. 최대 2시간 소요 · 잔고 비례 크레딧 30% 조정." },
+    { label: "4", src: "payda/w4.jpg", cap: "5~6단계 · 페이다 앱 실행 → ‘전송’ 클릭", sub: "잔액이 들어온 걸 확인한 뒤 ‘전송’ 버튼을 누르세요." },
+    { label: "5", src: "payda/w5.jpg", cap: "7~8단계 · ‘내 계좌’ → 수수료 500원 제외 입력 → ‘다음’", sub: "본인 명의 계좌 확인 후 500원을 뺀 금액을 입력하고 ‘다음’을 누르면 완료!" }
+  ];
+  setupDeck({
+    data: wDeckData,
+    img: "wDeckImg", cap: "wDeckCap", sub: "wDeckSub", cnt: "wDeckCount",
+    prev: "wDeckPrev", next: "wDeckNext", dots: "wDeckDots", wrap: "wDeckImgWrap"
+  });
+
+  document.getElementById("zoomClose").addEventListener("click", function () { zoomModal.classList.remove("open"); });
+  zoomModal.addEventListener("click", function (e) { if (e.target === zoomModal) zoomModal.classList.remove("open"); });
+
+  // Top status strip: KST market hours + reference USD/KRW rate
+  var liveFxRate = 1332;
+  function updateMarketStrip() {
+    var el = document.getElementById("tsMarket");
+    if (!el) return;
+    var now = new Date();
+    var kstMs = now.getTime() + (now.getTimezoneOffset() + 540) * 60000;
+    var kst = new Date(kstMs);
+    var day = kst.getDay(); // 0=Sun, 6=Sat
+    var min = kst.getHours() * 60 + kst.getMinutes();
+    var label = "주말 휴장";
+    var cls = "ts-v off";
+    if (day === 0 || (day === 6 && min >= 420)) {
+      label = "주말 휴장";
+      cls = "ts-v off";
+    } else if (day >= 1 && day <= 5 && min >= 540 && min < 930) {
+      label = "● 국내 장중";
+      cls = "ts-v on";
+    } else if (min >= 1410 || min < 360) {
+      label = "● 뉴욕 장중";
+      cls = "ts-v hot";
+    } else {
+      label = "장 외 · 선물";
+      cls = "ts-v";
+    }
+    el.textContent = label;
+    el.className = cls;
+  }
+  function setFxStrip(rate, isLive) {
+    liveFxRate = rate;
+    var el = document.getElementById("tsFx");
+    if (el) {
+      el.textContent = Math.round(rate).toLocaleString("ko-KR") + "원" + (isLive ? "" : " (참고)");
+    }
+    calcPl();
+  }
+  function fetchTopFx() {
+    if (typeof fetch !== "function") return;
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var krw = d && d.rates && d.rates.KRW;
+        if (krw && krw > 500 && krw < 3000) {
+          setFxStrip(krw, true);
+        }
+      })
+      .catch(function () {});
+  }
+
+  // 0.01 lot P&L calculator
+  var plSym = document.getElementById("plSym");
+  var plLot = document.getElementById("plLot");
+  var plMult = document.getElementById("plMult");
+  var plMove = document.getElementById("plMove");
+  var plUnitLbl = document.getElementById("plUnitLbl");
+  var plOutUsd = document.getElementById("plOutUsd");
+  var plOutKrw = document.getElementById("plOutKrw");
+  var plNote = document.getElementById("plNote");
+  function calcPl() {
+    if (!plOutUsd) return;
+    var lot = parseFloat(plLot.value) || 0;
+    var mult = parseFloat(plMult.value) || 0;
+    var move = parseFloat(plMove.value) || 0;
+    var usd = lot * mult * move;
+    var fx = getRate() || liveFxRate || 1332;
+    if (liveFxRate > 500) fx = liveFxRate;
+    var krw = Math.round(usd * fx);
+    plOutUsd.textContent = "예상 손익 약 ±$" + usd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    plOutKrw.textContent = "원화 약 ±" + krw.toLocaleString("ko-KR") + "원 (참고 환율 " + Math.round(fx).toLocaleString("ko-KR") + "원 기준)";
+  }
+  if (plSym) {
+    plSym.addEventListener("change", function () {
+      var opt = plSym.options[plSym.selectedIndex];
+      plMult.value = opt.getAttribute("data-mult") || "20";
+      plUnitLbl.textContent = opt.getAttribute("data-unit") || "pt";
+      plNote.innerHTML = "※ " + (opt.getAttribute("data-note") || "") + ". 실제 계좌별 계약 크기는 MT5 종목 우클릭 → <strong>사양</strong>에서 꼭 확인하세요. 수수료·스프레드는 제외된 단순 계산입니다.";
+      calcPl();
+    });
+    plLot.addEventListener("input", calcPl);
+    plMult.addEventListener("input", calcPl);
+    plMove.addEventListener("input", calcPl);
+  }
+
+  recalcFromKrw();
+  updateMarketStrip();
+  setFxStrip(liveFxRate, false);
+  fetchTopFx();
+  setInterval(updateMarketStrip, 60000);
+  setInterval(fetchTopFx, 180000);
+
+  // --- 웹 데이터 갱신: ccl/data.json (없거나 실패하면 위 기본값 유지) ---
+  (function loadWebData() {
+    if (typeof fetch !== "function") return;
+    var url = "data.json?ts=" + Date.now();
+    fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== "object") return;
+        try { document.documentElement.setAttribute("data-exported-at", String(data.exportedAt || "")); } catch (e) {}
+        if (data.news && typeof data.news === "object") applyNews(data.news, data.newsHistory);
+        if (data.korea && typeof data.korea === "object") applyKorea(data.korea, data.koreaHistory);
+        if (data.calendar && typeof data.calendar === "object") applyCalendar(data.calendar);
+      })
+      .catch(function () { /* 기본값 유지 */ });
+  })();
+})();
+</script>
+</body>
+</html>
