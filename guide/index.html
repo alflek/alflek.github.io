@@ -1012,6 +1012,80 @@
     .calc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-title { font-size: 25px; }
   }
+
+  /* Collapsible verbose steps so warning box stands out immediately */
+  .summary-fold {
+    margin-top: 18px;
+    border-radius: var(--radius);
+    background: #FFFFFF;
+    border: 1.5px solid #CED8CA;
+    overflow: hidden;
+  }
+  .summary-fold summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #173C35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #EEF2EB;
+  }
+  .summary-fold summary::-webkit-details-marker { display: none; }
+  .summary-fold summary::after {
+    content: "펼치기 ▾";
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2F6253;
+    flex-shrink: 0;
+  }
+  .summary-fold[open] summary::after { content: "접기 ▴"; }
+  .summary-fold .step-list { padding: 12px; }
+
+  /* Ultra-scannable caution card */
+  .caution-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+  }
+  .caution-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #C8D6C5;
+  }
+  .caution-row.hot {
+    background: #FFF7F4;
+    border-color: #E7B8A8;
+  }
+  .caution-ico {
+    font-size: 18px;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .caution-txt { min-width: 0; }
+  .caution-hd {
+    margin: 0;
+    font-size: 14.2px;
+    font-weight: 800;
+    color: #173C35;
+    line-height: 1.35;
+  }
+  .caution-row.hot .caution-hd { color: #9A3412; }
+  .caution-sub {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #2F4940;
+    line-height: 1.45;
+  }
+
 </style>
 </head>
 <body>
@@ -1318,8 +1392,9 @@
           </a>
         </div>
 
-        <div class="list-label">입금 상세 안내</div>
-        <ul class="step-list">
+        <details class="summary-fold">
+          <summary>📄 글로 순서 요약 보기 (입금 1~9단계)</summary>
+          <ul class="step-list">
           <li class="step-item" data-key="d1">
             <div class="check">✓</div>
             <div class="step-body">
@@ -1363,30 +1438,50 @@
               <p class="step-desc">안심 체크 리스트는 순서만 바뀌며 답은 항상 <strong>‘예’ 2개, ‘아니오’ 2개</strong>입니다. 비밀번호를 누르면 MT5 전송 완료!</p>
             </div>
           </li>
-        </ul>
+          </ul>
+        </details>
 
         <div class="faq-box">
           <div class="faq-head">
-            <span class="faq-badge">꼭 확인하세요</span>
-            <h3 class="faq-title">가장 많이 헷갈리시는 질문</h3>
+            <span class="faq-badge">필수 주의</span>
+            <h3 class="faq-title">입금 전 꼭 확인하세요</h3>
           </div>
-          <div class="faq-body">
-          <div class="faq-item">
-            <p class="faq-q">Q. 돈을 보냈는데 MT5 잔액이 계속 0원이에요.</p>
-            <p class="faq-a">거의 대부분 <strong>7~9단계(페이다 → MT5 전송)</strong>를 아직 안 누르셔서 그래요! 페이다에 잔액이 남아 있으면 내 MT5 계좌로 전송해 주시면 됩니다.</p>
-          </div>
-          <div class="faq-item">
-            <p class="faq-q">Q. 왜 한 번에 안 보내고 페이다를 거치나요?</p>
-            <p class="faq-a">원화를 안전한 결제창(페이다)에서 달러로 바꾼 뒤 내 MT5 계좌로 옮기는 중간 지갑 역할을 하기 때문이에요. 처음 한 번만 해 보시면 금방 익숙해지세요.</p>
-          </div>
-          <div class="faq-item">
-            <p class="faq-q">Q. 계산기 금액과 결제창 금액이 몇천 원 달라요.</p>
-            <p class="faq-a">실시간 환율이 시시각각 바뀌어서 생기는 자연스러운 차이예요. 결제창에 표시되는 최종 금액 기준으로 진행하시면 됩니다.</p>
-          </div>
-          <div class="faq-item">
-            <p class="faq-q">Q. ATM이나 오픈뱅킹으로 보내도 되나요?</p>
-            <p class="faq-a">아니요! 페이다 공식 공지상 <strong>ATM·오픈뱅킹 입금은 자동 처리되지 않아요.</strong> 꼭 본인 명의 인터넷·모바일 뱅킹으로 이체해 주세요.</p>
-          </div>
+          <div class="caution-grid">
+            <div class="caution-row hot">
+              <span class="caution-ico">🚫</span>
+              <div class="caution-txt">
+                <p class="caution-hd">ATM · 오픈뱅킹 입금 금지</p>
+                <p class="caution-sub">자동 처리가 안 돼요. 꼭 본인 명의 인터넷·모바일 뱅킹으로 보내세요.</p>
+              </div>
+            </div>
+            <div class="caution-row hot">
+              <span class="caution-ico">⚠️</span>
+              <div class="caution-txt">
+                <p class="caution-hd">전송 원화 금액 절대 수정 금지</p>
+                <p class="caution-sub">7~8단계 자동 변환된 원화 금액 그대로 보내고 ‘주소확인’을 누르세요.</p>
+              </div>
+            </div>
+            <div class="caution-row">
+              <span class="caution-ico">⏳</span>
+              <div class="caution-txt">
+                <p class="caution-hd">신규 3회 미만은 담당자 승인 필요</p>
+                <p class="caution-sub">보이스피싱·타인명의 확인을 위해 첫 3회까지 담당자에게 연락해 주세요.</p>
+              </div>
+            </div>
+            <div class="caution-row">
+              <span class="caution-ico">🔄</span>
+              <div class="caution-txt">
+                <p class="caution-hd">보냈는데 MT5 잔액이 0원이라면?</p>
+                <p class="caution-sub">대부분 <strong>7~9단계(페이다 → MT5 전송)</strong>를 아직 안 누르신 거예요!</p>
+              </div>
+            </div>
+            <div class="caution-row">
+              <span class="caution-ico">💱</span>
+              <div class="caution-txt">
+                <p class="caution-hd">계산기와 결제창이 몇천 원 달라요</p>
+                <p class="caution-sub">실시간 환율 변동 때문이라 <strong>결제창에 뜬 최종 금액</strong>이 기준이에요.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
