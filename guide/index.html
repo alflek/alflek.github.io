@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>컬쳐캐피탈 시작 가이드</title>
+<style>
+  :root {
+    --bg: #14161A;
+    --surface: #1D2026;
+    --surface-2: #262A32;
+    --surface-3: #2F343E;
+    --line: rgba(232, 228, 222, 0.14);
+    --line-strong: rgba(201, 148, 96, 0.50);
+    --bronze: #C99460;
+    --bronze-dark: #A67343;
+    --bronze-soft: rgba(201, 148, 96, 0.14);
+    --ivory: #F2EFE9;
+    --text-2: #CCC6BC;
+    --muted: #A39C92;
+    --radius: 16px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 22px 18px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 4px 0 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+    background: var(--bg);
+  }
+  .hero-txt { min-width: 0; }
+  .hero-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+  }
+  .hero-sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  /* Progress box */
+  .progress-box {
+    margin: 18px 0 18px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+  .progress-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .progress-stat {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--bronze);
+    white-space: nowrap;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(242, 239, 233, 0.11);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--bronze-dark), #DDB082);
+    transition: width 0.28s ease;
+  }
+  .progress-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .reset-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Big, high-readability main menu tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 22px;
+  }
+  .tab-btn {
+    min-height: 54px;
+    padding: 12px 8px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text-2);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .tab-btn .t-step {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .tab-btn .t-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .tab-btn.active {
+    background: var(--surface-2);
+    border-color: var(--bronze);
+    color: var(--ivory);
+    box-shadow: 0 0 0 1px rgba(201, 148, 96, 0.25);
+  }
+  .tab-btn.active .t-step {
+    color: var(--bronze);
+  }
+  .tab-btn:active { transform: scale(0.98); }
+
+  /* Sub-toggle (Mobile/PC, Deposit/Withdraw) */
+  .sub-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin: 16px 0 18px;
+  }
+  .sub-btn {
+    min-height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .sub-btn.active {
+    background: var(--bronze);
+    color: #14161A;
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-head {
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+  }
+  .section-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--bronze);
+    margin-bottom: 5px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ivory);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .section-desc {
+    margin: 7px 0 0;
+    font-size: 14.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Action link buttons */
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0 20px;
+  }
+  .btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 54px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform 0.14s ease;
+  }
+  .btn-link:active { transform: scale(0.985); }
+  .btn-link.primary {
+    background: var(--bronze);
+    color: #14161A;
+  }
+  .btn-link.secondary {
+    background: var(--surface-2);
+    color: var(--ivory);
+    border: 1.5px solid var(--line-strong);
+  }
+  .btn-link.ghost {
+    background: var(--surface);
+    color: var(--ivory);
+    border: 1px solid var(--line);
+  }
+  .btn-arrow {
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  /* Big 3-step visual flow (Payda) */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+  .flow-card {
+    padding: 14px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    text-align: center;
+  }
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--bronze);
+    color: #14161A;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .flow-name {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ivory);
+    line-height: 1.3;
+  }
+  .flow-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--text-2);
+    line-height: 1.3;
+  }
+
+  /* Exchange rate converter card */
+  .calc-card {
+    margin: 18px 0 20px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1.5px solid var(--line-strong);
+    overflow: hidden;
+  }
+  .calc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .calc-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ivory);
+  }
+  .rate-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .rate-input {
+    width: 78px;
+    min-height: 34px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--bronze);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: right;
+  }
+  .calc-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .field-box {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .field-input {
+    display: block;
+    width: 100%;
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 2px 0;
+    outline: none;
+  }
+  .field-unit {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bronze);
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .preset-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .preset-btn:active {
+    background: var(--bronze);
+    color: #14161A;
+    border-color: var(--bronze);
+  }
+  .calc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .calc-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    flex: 1;
+    min-width: 180px;
+  }
+  .copy-usd-btn {
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--bronze);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Group divider label */
+  .list-label {
+    margin: 22px 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--bronze);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .list-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Step info cards — crisp, static, no checkboxes */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .check {
+    display: none;
+  }
+  .step-item.done .check {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: #14161A;
+  }
+  .step-body { min-width: 0; flex: 1; }
+  .step-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--bronze);
+    background: var(--bronze-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ivory);
+    line-height: 1.38;
+  }
+  .step-item.done .step-title {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: rgba(201, 148, 96, 0.6);
+  }
+  .step-desc {
+    margin: 7px 0 0;
+    font-size: 14.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .step-desc strong { color: var(--ivory); }
+  .step-item.done .step-desc { color: var(--muted); }
+  .step-tip {
+    margin: 9px 0 0;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: rgba(242, 239, 233, 0.05);
+    font-size: 13.5px;
+    color: #E3BC93;
+    line-height: 1.5;
+  }
+
+  .store-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+  .store-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 10px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ivory);
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .store-btn .s-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bronze);
+    margin-bottom: 2px;
+  }
+  .store-btn .s-name {
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .store-btn:active { background: var(--surface-2); }
+
+  .util-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 14px 0 0;
+  }
+  .util-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .util-btn:active { background: var(--surface-2); }
+  .util-btn.accent {
+    border-color: rgba(201, 148, 96, 0.55);
+    color: var(--bronze-light);
+  }
+  .util-hint {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Visual Payda card deck */
+  .deck-box {
+    margin: 14px 0 20px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1.5px solid var(--line-strong);
+  }
+  .deck-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .deck-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ivory);
+  }
+  .deck-count {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--bronze);
+    background: var(--bronze-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .deck-img-wrap {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #F2F2F2;
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .deck-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    margin: 0 auto;
+    background: #F2F2F2;
+  }
+  .deck-cap {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.45;
+  }
+  .deck-sub {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .deck-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .deck-btn {
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .deck-btn.next {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: #14161A;
+  }
+  .deck-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .deck-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .deck-dot {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .deck-dot.active {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: #14161A;
+  }
+  .deck-dot.warn {
+    border-color: rgba(227, 188, 147, 0.55);
+    color: #E3BC93;
+  }
+  .deck-dot.warn.active {
+    color: #14161A;
+  }
+
+  /* Lightbox modal for zoom */
+  .zoom-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10, 11, 14, 0.94);
+    padding: 20px 14px calc(24px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .zoom-modal.open { display: flex; }
+  .zoom-img {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 12px;
+    background: #F2F2F2;
+    object-fit: contain;
+  }
+  .zoom-close {
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* FAQ box */
+  .faq-box {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+  .faq-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--bronze);
+  }
+  .faq-item {
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 2px; }
+  .faq-q {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ivory);
+  }
+  .faq-a {
+    margin: 5px 0 0;
+    font-size: 13.8px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Notice box */
+  .note-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 13.8px;
+    color: var(--text-2);
+    line-height: 1.58;
+  }
+  .note-box strong { color: var(--ivory); }
+
+  /* Reset bar */
+  .confirm-bar {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--ivory);
+  }
+  .confirm-bar.open { display: flex; }
+  .confirm-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .mini-btn {
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ivory);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn.danger {
+    background: var(--bronze);
+    border-color: var(--bronze);
+    color: #14161A;
+  }
+
+  /* Support footer */
+  .support {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .support-title {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ivory);
+  }
+  .support-desc {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .c-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .c-btn.accent {
+    background: var(--surface-2);
+    border-color: var(--bronze);
+    color: var(--bronze);
+  }
+  .c-btn:active { background: var(--surface-3); }
+
+  .disc {
+    margin: 20px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  @media (min-width: 680px) {
+    .wrap { padding: 32px 26px calc(48px + env(safe-area-inset-bottom)); }
+    .calc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero-title { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img class="hero-logo" src="logo.png" alt="컬쳐캐피탈 로고" />
+      <div class="hero-txt">
+        <h1 class="hero-title">컬쳐캐피탈 이용 가이드</h1>
+        <p class="hero-sub">필요한 메뉴를 눌러 바로 확인하세요</p>
+      </div>
+    </header>
+
+    <div class="util-bar" aria-label="편의 기능">
+      <button type="button" class="util-btn accent" id="popGuideBtn">옆에 작은 창으로 띄우기</button>
+      <a class="util-btn" href="culture-capital-payda-guide.pdf" download>따라하기 PDF 저장</a>
+    </div>
+    <p class="util-hint">각 버튼을 누르면 새 창으로 열려요 · 가이드 창은 그대로 남습니다.</p>
+
+    <nav class="tabs" role="tablist" aria-label="가이드 메뉴" style="margin-top:14px;">
+      <button type="button" class="tab-btn active" role="tab" data-tab="signup" aria-selected="true">
+        <span class="t-name">회원가입</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="mt5" aria-selected="false">
+        <span class="t-name">MT5 설치</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="payda" aria-selected="false">
+        <span class="t-name">페이다 입출금</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 회원가입 -->
+    <section class="panel active" id="panel-signup" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title">컬쳐캐피탈 계정 가입</h2>
+        <p class="section-desc">아래 전용 링크로 가입하셔야 혜택과 1:1 안내를 함께 받으실 수 있어요.</p>
+      </div>
+
+      <div class="action-stack">
+        <a class="btn-link primary" href="https://comt5.culturecapitalllc.com/register/ib-client/0ed955a3-56d4-463d-b559-80b11dfbe102?branchUuid=d1555c50-a0a3-45b8-86bc-b8a5468fc7aa" target="_blank" rel="noopener">
+          <span>컬쳐캐피탈 회원가입 열기</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a class="btn-link ghost" href="https://comt5.culturecapitalllc.com/login" target="_blank" rel="noopener">
+          <span>이미 가입했다면 · 로그인 페이지 열기</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="list-label">가입 안내</div>
+      <ul class="step-list">
+        <li class="step-item" data-key="s1">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">1단계</span>
+            <div class="step-title">위 전용 가입 버튼 누르기</div>
+            <p class="step-desc">검색으로 들어가지 말고, 꼭 위에 있는 <strong>컬쳐캐피탈 회원가입 열기</strong> 버튼으로 접속해 주세요.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="s2">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">2단계</span>
+            <div class="step-title">기본 정보 입력 및 이메일 인증</div>
+            <p class="step-desc">본인 이름·이메일·비밀번호를 입력하고, 메일함으로 온 <strong>인증 메일</strong>을 눌러 확인합니다.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="s3">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">3단계</span>
+            <div class="step-title">본인 인증 및 거래 계좌 개설</div>
+            <p class="step-desc">로그인한 화면(클라이언트 오피스)에서 안내하는 대로 본인 인증과 거래 계좌 개설을 마칩니다.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="s4">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">4단계</span>
+            <div class="step-title">MT5 계좌번호·비밀번호 따로 적어 두기</div>
+            <p class="step-desc">가입 완료 메일이나 오피스 화면에 뜨는 <strong>MT5 로그인 숫자·비밀번호</strong>는 바로 다음 단계(STEP 2)에 필요하니 꼭 저장해 두세요.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="note-box">
+        <strong>중간에 막히셨나요?</strong> 현재 화면을 캡처해 맨 아래 <strong>카카오톡 채널</strong>로 보내 주시면 보고 바로 알려 드릴게요.
+      </div>
+    </section>
+
+    <!-- TAB 2: MT5 설치·로그인 -->
+    <section class="panel" id="panel-mt5" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title">MT5 설치 및 로그인</h2>
+        <p class="section-desc">컬쳐캐피탈 공식 홈페이지에서 받으시면 복잡한 서버 주소를 직접 입력하지 않아도 <strong>자동으로 설정</strong>돼요.</p>
+      </div>
+
+      <div class="action-stack">
+        <a class="btn-link primary" href="https://www.culturecapitalllc.com" target="_blank" rel="noopener">
+          <span>공식 홈페이지 열기 (우측 상단 MT5 다운로드)</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="sub-toggle" role="group" aria-label="기기 선택">
+        <button type="button" class="sub-btn active" data-device="mobile">휴대폰 (아이폰 · 갤럭시)</button>
+        <button type="button" class="sub-btn" data-device="pc">컴퓨터 (윈도우 · 맥)</button>
+      </div>
+
+      <ul class="step-list device-pane" data-device-pane="mobile">
+        <li class="step-item" data-key="m1">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">휴대폰 1단계</span>
+            <div class="step-title">공식 홈페이지 우측 상단에서 MT5 설치</div>
+            <p class="step-desc"><strong>culturecapitalllc.com</strong> 화면 오른쪽 위의 <strong>메타트레이더5 다운로드</strong>를 눌러 앱을 설치합니다.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="m2">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">휴대폰 2단계</span>
+            <div class="step-title">기존 계좌에 로그인하기</div>
+            <p class="step-desc">앱을 열면 브로커가 자동 등록되어 있어요. 목록이 보이면 <strong>Culture Capital</strong>을 선택합니다.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="m3">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">휴대폰 3단계</span>
+            <div class="step-title">계좌번호·비밀번호 입력 후 가격 확인</div>
+            <p class="step-desc">STEP 1에서 받아 둔 번호·비밀번호를 넣으세요. <strong>시세</strong> 화면의 숫자가 계속 움직이면 성공이에요!</p>
+          </div>
+        </li>
+      </ul>
+
+      <ul class="step-list device-pane" data-device-pane="pc" style="display:none">
+        <li class="step-item" data-key="p1">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">PC 1단계</span>
+            <div class="step-title">공식 홈페이지 우측 상단에서 PC용 설치</div>
+            <p class="step-desc">내려받은 설치 파일을 실행해 끝까지 설치하면 컬쳐캐피탈 서버가 <strong>자동으로 연결</strong>됩니다.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="p2">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">PC 2단계</span>
+            <div class="step-title">상단 메뉴 → 파일 → 거래 계정 로그인</div>
+            <p class="step-desc">화면 맨 왼쪽 위 <strong>파일</strong>을 누르고, 발급받은 MT5 계좌번호와 비밀번호를 입력합니다.</p>
+          </div>
+        </li>
+        <li class="step-item" data-key="p3">
+          <div class="check">✓</div>
+          <div class="step-body">
+            <span class="step-tag">PC 3단계</span>
+            <div class="step-title">오른쪽 맨 아래 초록불·숫자 확인</div>
+            <p class="step-desc">화면 오른쪽 맨 아래에 <strong>연결 속도 숫자</strong>가 뜨면 정상 로그인 완료예요.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="note-box">
+        <strong>서버가 자동으로 안 잡힐 때:</strong> 앱스토어에서 직접 받지 말고, 위 <strong>공식 홈페이지 우측 상단</strong> 링크로 다시 열어 확인해 주세요.
+      </div>
+    </section>
+
+    <!-- TAB 3: 페이다 입·출금 (초상세 + 자동 환율 계산기) -->
+    <section class="panel" id="panel-payda" role="tabpanel">
+      <div class="section-head">
+        <h2 class="section-title">페이다(Payda) 입·출금 안내</h2>
+        <p class="section-desc">돈은 바로 MT5로 들어가지 않고, <strong>페이다라는 결제 지갑을 한 번 거쳐서</strong> 이동합니다. 아래 순서대로만 누르시면 절대 헷갈리지 않아요.</p>
+      </div>
+
+      <div class="flow-grid" aria-label="입금 3단계 한눈에 보기">
+        <div class="flow-card">
+          <span class="flow-num">1</span>
+          <span class="flow-name">오피스 신청</span>
+          <span class="flow-sub">원하는 금액 접수</span>
+        </div>
+        <div class="flow-card">
+          <span class="flow-num">2</span>
+          <span class="flow-name">페이다 충전</span>
+          <span class="flow-sub">원화로 입금 결제</span>
+        </div>
+        <div class="flow-card">
+          <span class="flow-num">3</span>
+          <span class="flow-name">MT5로 전송</span>
+          <span class="flow-sub">잔액 확인 후 완료</span>
+        </div>
+      </div>
+
+      <div class="store-grid" aria-label="페이다 앱 바로 설치" style="margin-bottom:8px;">
+        <a class="store-btn" href="https://apps.apple.com/kr/app/payda/id6504845920" target="_blank" rel="noopener">
+          <span class="s-sub">아이폰 · iPad</span>
+          <span class="s-name">App Store 설치</span>
+        </a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.nssys.payda" target="_blank" rel="noopener">
+          <span class="s-sub">갤럭시 · Android</span>
+          <span class="s-name">Google Play 설치</span>
+        </a>
+      </div>
+      <div class="action-stack" style="margin:0 0 18px;">
+        <a class="btn-link ghost" href="https://m.pay-da.co.kr/Main/login" target="_blank" rel="noopener">
+          <span>PC · 모바일 웹에서 페이다 바로 열기</span>
+          <span class="btn-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- 환율 자동 계산기 -->
+      <div class="calc-card" aria-label="달러 원화 자동 환율 계산기">
+        <div class="calc-head">
+          <h3 class="calc-title">달러 ↔ 원화 자동 계산기</h3>
+          <label class="rate-edit">
+            <span>1달러 =</span>
+            <input type="number" inputmode="decimal" class="rate-input" id="rateInput" value="1332" min="500" max="3000" step="1" aria-label="적용 환율" />
+            <span>원</span>
+          </label>
+        </div>
+
+        <div class="calc-fields">
+          <div class="field-box">
+            <div class="field-label">
+              <span>원화 (입금할 돈)</span>
+              <span>숫자 입력</span>
+            </div>
+            <div class="field-row">
+              <input type="text" inputmode="numeric" class="field-input" id="krwInput" value="1,000,000" aria-label="원화 금액" />
+              <span class="field-unit">원</span>
+            </div>
+          </div>
+          <div class="field-box">
+            <div class="field-label">
+              <span>달러 (신청할 금액)</span>
+              <span>자동 계산</span>
+            </div>
+            <div class="field-row">
+              <input type="text" inputmode="decimal" class="field-input" id="usdInput" value="750.75" aria-label="달러 금액" />
+              <span class="field-unit">USD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preset-row" aria-label="자주 쓰는 금액">
+          <button type="button" class="preset-btn" data-krw="500000">50만원</button>
+          <button type="button" class="preset-btn" data-krw="1000000">100만원</button>
+          <button type="button" class="preset-btn" data-krw="3000000">300만원</button>
+          <button type="button" class="preset-btn" data-usd="100">$100</button>
+          <button type="button" class="preset-btn" data-usd="500">$500</button>
+          <button type="button" class="preset-btn" data-usd="1000">$1,000</button>
+        </div>
+
+        <div class="calc-foot">
+          <p class="calc-note">※ 기본값 <strong>1,332원</strong>(2026.12.30 기준 참고 환율)이며, 실제 결제창 환율과 조금 다를 수 있어요. 위 환율 숫자를 눌러 직접 고쳐 계산하실 수도 있어요.</p>
+          <button type="button" class="copy-usd-btn" id="copyUsdBtn">달러 숫자 전체 선택</button>
+        </div>
+      </div>
+
+      <div class="sub-toggle" role="group" aria-label="입출금 선택">
+        <button type="button" class="sub-btn active" data-pay="deposit">입금 → MT5 전송</button>
+        <button type="button" class="sub-btn" data-pay="withdraw">출금하기</button>
+      </div>
+
+      <!-- 입금 상세 -->
+      <div class="pay-pane" data-pay-pane="deposit">
+        <div class="deck-box" aria-label="실제 화면 카드로 따라 하기">
+          <div class="deck-head">
+            <h3 class="deck-title">실제 화면 카드로 따라 하기</h3>
+            <span class="deck-count" id="deckCount">1 / 10</span>
+          </div>
+          <div class="deck-img-wrap" id="deckImgWrap" role="button" tabindex="0" aria-label="사진 크게 보기">
+            <img class="deck-img" id="deckImg" src="payda/step1.png" alt="페이다 입금 1단계" />
+          </div>
+          <p class="deck-cap" id="deckCap">1. 클라이언트 오피스 로그인 후 [입금] 버튼 클릭</p>
+          <p class="deck-sub" id="deckSub">사진을 누르면 크게 확대해서 보실 수 있어요.</p>
+          <div class="deck-nav">
+            <button type="button" class="deck-btn" id="deckPrev" disabled>← 이전 화면</button>
+            <button type="button" class="deck-btn next" id="deckNext">다음 화면 →</button>
+          </div>
+          <div class="deck-dots" id="deckDots" aria-label="단계 바로가기"></div>
+        </div>
+
+        <div class="action-stack">
+          <a class="btn-link primary" href="https://comt5.culturecapitalllc.com/login" target="_blank" rel="noopener">
+            <span>① 클라이언트 오피스 로그인하기</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a class="btn-link ghost" href="https://m.blog.naver.com/cclmr_/224480407580" target="_blank" rel="noopener">
+            <span>원본 네이버 블로그 글 보기</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="list-label">입금 상세 안내</div>
+        <ul class="step-list">
+          <li class="step-item" data-key="d1">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">입금 1~3단계</span>
+              <div class="step-title">오피스 로그인 → [입금] → 첫 번째 PG사 → 달러 입력</div>
+              <p class="step-desc">위 계산기로 계산한 달러 금액을 넣고 <strong>DEPOSIT</strong> 버튼을 누릅니다.</p>
+              <p class="step-tip">$300 이상 입금 시 추가 크레딧이 지급됩니다.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="d2">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">입금 4~5단계</span>
+              <div class="step-title">[PAY NOW] → PG사 로그인 → [충전] 클릭</div>
+              <p class="step-desc">자동으로 페이다 화면으로 넘어갑니다. 간편결제 비밀번호 입력 후 공지를 확인하고 <strong>충전</strong>을 눌러 주세요.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="d3">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">입금 6단계 · 신규 주의</span>
+              <div class="step-title">원화 금액 입력 + 간편계좌에 [mt5] 작성 → [충전하기]</div>
+              <p class="step-desc">환율이 계속 바뀌므로 계산된 금액보다 <strong>몇 천 원 더 여유 있게</strong> 넣는 걸 추천해요.</p>
+              <p class="step-tip">※ 신규(입금 3회 미만) 회원은 3회까지 담당자 승인(보이스피싱·타인명의 확인)이 필요하니 꼭 연락해 주세요!</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="d4">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">입금 7~8단계 · 중요!</span>
+              <div class="step-title">[전송] 클릭 → 금액 수정 금지! → [주소확인] → [다음]</div>
+              <p class="step-desc">자동 변환된 원화 금액은 <strong>절대 수정하지 마세요.</strong> <strong>mt5</strong> 옆 <strong>주소확인</strong>을 눌러 웃는 얼굴로 바뀌면 다음을 누릅니다.</p>
+              <p class="step-tip">화면 상단엔 최대 200만원까지만 표시되며, ‘은행전송가능 금액’이 총 계좌 잔액입니다.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="d5">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">입금 9단계 · 완료</span>
+              <div class="step-title">금융 사기 안심 체크 → 간편결제 비밀번호 입력</div>
+              <p class="step-desc">안심 체크 리스트는 순서만 바뀌며 답은 항상 <strong>‘예’ 2개, ‘아니오’ 2개</strong>입니다. 비밀번호를 누르면 MT5 전송 완료!</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="faq-box">
+          <h3 class="faq-title">어르신들이 가장 많이 헷갈리시는 3가지</h3>
+          <div class="faq-item">
+            <p class="faq-q">Q. 돈을 보냈는데 MT5 잔액이 계속 0원이에요.</p>
+            <p class="faq-a">거의 대부분 <strong>4단계(페이다 → MT5 전송)</strong>를 아직 안 누르셔서 그래요! 페이다에 잔액이 남아 있으면 내 MT5 계좌로 전송해 주시면 됩니다.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">Q. 왜 한 번에 안 보내고 페이다를 거치나요?</p>
+            <p class="faq-a">원화를 안전한 결제창(페이다)에서 달러로 바꾼 뒤 내 MT5 계좌로 옮기는 중간 지갑 역할을 하기 때문이에요. 처음 한 번만 해 보시면 금방 익숙해지세요.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">Q. 계산기 금액과 결제창 금액이 몇천 원 달라요.</p>
+            <p class="faq-a">실시간 환율이 시시각각 바뀌어서 생기는 자연스러운 차이예요. 결제창에 표시되는 최종 금액 기준으로 진행하시면 됩니다.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">Q. ATM이나 오픈뱅킹으로 보내도 되나요?</p>
+            <p class="faq-a">아니요! 페이다 공식 공지상 <strong>ATM·오픈뱅킹 입금은 자동 처리되지 않아요.</strong> 꼭 본인 명의 인터넷·모바일 뱅킹으로 이체해 주세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 출금 상세 -->
+      <div class="pay-pane" data-pay-pane="withdraw" style="display:none">
+        <div class="action-stack">
+          <a class="btn-link primary" href="https://comt5.culturecapitalllc.com/login" target="_blank" rel="noopener">
+            <span>① 클라이언트 오피스 로그인하기</span>
+            <span class="btn-arrow">→</span>
+          </a>
+          <a class="btn-link secondary" href="https://pf.kakao.com/_wximkX" target="_blank" rel="noopener">
+            <span>첫 출금이 걱정되시면 · 카톡 채널 1:1 안내</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="list-label">출금 상세 안내</div>
+        <ul class="step-list">
+          <li class="step-item" data-key="w1">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">출금 1단계 · 확인</span>
+              <div class="step-title">거래 중인 포지션이 있는지 확인</div>
+              <p class="step-desc">열려 있는 거래가 있으면 출금 뒤 증거금이 부족해지지 않도록 <strong>출금 가능 금액</strong>을 먼저 확인합니다.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="w2">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">출금 2단계 · 신청</span>
+              <div class="step-title">클라이언트 오피스에서 출금 신청</div>
+              <p class="step-desc">로그인 후 출금 메뉴에서 <strong>페이다 경로</strong>와 출금할 달러 금액을 입력합니다. (위 계산기로 원화 얼마인지 미리 보실 수 있어요.)</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="w3">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">출금 3단계 · 본인 계좌 확인</span>
+              <div class="step-title">예금주·계좌번호 한 번 더 확인</div>
+              <p class="step-desc">오타가 나면 처리가 지연되니 <strong>본인 명의 은행·계좌번호</strong>가 맞는지 천천히 한 번 더 보고 접수합니다.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="w4">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">출금 4단계 · 입금 확인</span>
+              <div class="step-title">내 은행 통장 입금 확인</div>
+              <p class="step-desc">출금 신청 후 통장에 정상 입금됐는지 확인합니다. 지연되거나 화면이 낯설면 바로 담당자에게 말씀 주세요.</p>
+              <p class="step-tip">출금 화면 캡처 자료도 주시는 대로 이 탭 안에 사진과 함께 보강해 드릴 예정이에요.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="support">
+      <h2 class="support-title">조금이라도 헷갈리면 바로 물어보세요</h2>
+      <p class="support-desc">화면 사진만 찍어 보내 주셔도 어느 버튼을 누르시면 되는지 쉽게 짚어 드려요.</p>
+      <div class="contact-grid">
+        <a class="c-btn accent" href="https://pf.kakao.com/_wximkX" target="_blank" rel="noopener">카카오톡 채널</a>
+        <a class="c-btn" href="https://open.kakao.com/o/sJNsilYi" target="_blank" rel="noopener">오픈채팅</a>
+        <a class="c-btn" href="https://talk.naver.com/profile/wt17z3h" target="_blank" rel="noopener">네이버 톡톡</a>
+        <a class="c-btn" href="https://tally.so/r/VpV0al" target="_blank" rel="noopener">상담 신청 폼</a>
+      </div>
+      <p class="disc">해외선물 거래는 원금 손실 가능성이 있습니다. 본 안내서는 계정 개설·플랫폼 이용 편의를 위한 참고 자료이며 투자 권유가 아닙니다.</p>
+    </footer>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="가이드 사진 확대">
+    <img class="zoom-img" id="zoomImg" src="" alt="확대 사진" />
+    <button type="button" class="zoom-close" id="zoomClose">닫기</button>
+  </div>
+
+<script>
+(function () {
+  var PREFIX = "cc_guide_";
+  var items = Array.prototype.slice.call(document.querySelectorAll(".step-item[data-key]"));
+  var keys = items.map(function (el) { return el.getAttribute("data-key"); });
+  var total = keys.length;
+
+  function readState(key) {
+    try { return localStorage.getItem(PREFIX + key) === "1"; } catch (e) { return false; }
+  }
+  function writeState(key, val) {
+    try {
+      if (val) localStorage.setItem(PREFIX + key, "1");
+      else localStorage.removeItem(PREFIX + key);
+    } catch (e) {}
+  }
+
+  function refreshUI() {}
+
+  // Top tabs
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var panels = {
+    signup: document.getElementById("panel-signup"),
+    mt5: document.getElementById("panel-mt5"),
+    payda: document.getElementById("panel-payda")
+  };
+  function setTab(name) {
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function (k) {
+      panels[k].classList.toggle("active", k === name);
+    });
+    try { sessionStorage.setItem("cc_guide_tab", name); } catch (e) {}
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); });
+  });
+  try {
+    var savedTab = sessionStorage.getItem("cc_guide_tab");
+    if (savedTab && panels[savedTab]) setTab(savedTab);
+  } catch (e) {}
+
+  // Mobile / PC toggle
+  var devBtns = Array.prototype.slice.call(document.querySelectorAll("[data-device]"));
+  var devPanes = Array.prototype.slice.call(document.querySelectorAll("[data-device-pane]"));
+  devBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var target = b.getAttribute("data-device");
+      devBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+      devPanes.forEach(function (p) {
+        p.style.display = p.getAttribute("data-device-pane") === target ? "flex" : "none";
+      });
+    });
+  });
+
+  // Deposit / Withdraw toggle
+  var payBtns = Array.prototype.slice.call(document.querySelectorAll("[data-pay]"));
+  var payPanes = Array.prototype.slice.call(document.querySelectorAll("[data-pay-pane]"));
+  payBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var target = b.getAttribute("data-pay");
+      payBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+      payPanes.forEach(function (p) {
+        p.style.display = p.getAttribute("data-pay-pane") === target ? "block" : "none";
+      });
+    });
+  });
+
+  // Bidirectional KRW <-> USD calculator
+  var rateInput = document.getElementById("rateInput");
+  var krwInput = document.getElementById("krwInput");
+  var usdInput = document.getElementById("usdInput");
+  var copyUsdBtn = document.getElementById("copyUsdBtn");
+  var lastEdited = "krw";
+
+  function getRate() {
+    var r = parseFloat(rateInput.value);
+    return (isFinite(r) && r > 0) ? r : 1332;
+  }
+  function parseNum(str) {
+    var n = parseFloat(String(str || "").replace(/[^\d.]/g, ""));
+    return isFinite(n) ? n : 0;
+  }
+  function fmtKrw(n) {
+    return n > 0 ? Math.round(n).toLocaleString("ko-KR") : "";
+  }
+  function fmtUsd(n) {
+    if (n <= 0) return "";
+    return (Math.round(n * 100) / 100).toLocaleString("en-US", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function recalcFromKrw() {
+    lastEdited = "krw";
+    var krw = parseNum(krwInput.value);
+    usdInput.value = fmtUsd(krw / getRate());
+  }
+  function recalcFromUsd() {
+    lastEdited = "usd";
+    var usd = parseNum(usdInput.value);
+    krwInput.value = fmtKrw(usd * getRate());
+  }
+
+  krwInput.addEventListener("input", function () {
+    var clean = krwInput.value.replace(/[^\d]/g, "");
+    krwInput.value = clean ? Number(clean).toLocaleString("ko-KR") : "";
+    recalcFromKrw();
+  });
+  usdInput.addEventListener("input", function () {
+    recalcFromUsd();
+  });
+  rateInput.addEventListener("input", function () {
+    if (lastEdited === "usd") recalcFromUsd();
+    else recalcFromKrw();
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll(".preset-btn")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-krw");
+      var u = btn.getAttribute("data-usd");
+      if (k) {
+        krwInput.value = Number(k).toLocaleString("ko-KR");
+        recalcFromKrw();
+      } else if (u) {
+        usdInput.value = Number(u).toLocaleString("en-US");
+        recalcFromUsd();
+      }
+    });
+  });
+
+  copyUsdBtn.addEventListener("click", function () {
+    usdInput.focus();
+    usdInput.select();
+    if (usdInput.setSelectionRange) {
+      try { usdInput.setSelectionRange(0, usdInput.value.length); } catch (e) {}
+    }
+    var orig = copyUsdBtn.textContent;
+    copyUsdBtn.textContent = "선택됨 · 길게 눌러 복사";
+    setTimeout(function () { copyUsdBtn.textContent = orig; }, 1600);
+  });
+
+  // Reset bar removed (reference-only guide)
+
+  // Payda real screenshot card deck
+  var deckData = [
+    { src: "payda/step1.png", label: "1", cap: "1. 클라이언트 오피스 로그인 후 [입금] 클릭", sub: "로그인 화면에서 초록색 입금 버튼을 눌러 넘어갑니다." },
+    { src: "payda/step2.png", label: "2", cap: "2. 첫 번째 PG사 로고 클릭", sub: "맨 왼쪽 첫 번째 결제 수단(페이다)을 선택하세요." },
+    { src: "payda/step3.png", label: "3", cap: "3. 원하는 금액을 달러($)로 적고 [DEPOSIT]", sub: "$300 이상은 추가 크레딧이 지급됩니다." },
+    { src: "payda/step4.png", label: "4", cap: "4. [PAY NOW] 버튼으로 이동", sub: "자동으로 PG사 화면으로 넘어갑니다. 로그인 후 간편결제 비밀번호를 입력하세요." },
+    { src: "payda/step5.png", label: "5", cap: "5. PG사 로그인 후 [충전] 버튼 클릭", sub: "정상 로그인 화면에서 맨 왼쪽 충전 버튼을 눌러 주세요." },
+    { src: "payda/step6.png", label: "6", cap: "6. 원화 입력 + [mt5] 작성 후 [충전하기]", sub: "환율 변동 대비 몇 천 원 여유 있게 입력하는 걸 추천해요." },
+    { src: "payda/notice.png", label: "!", warn: true, cap: "잠깐! 신규(입금 3회 미만) 회원 필수 안내", sub: "보이스피싱·타인명의 확인을 위해 3회까지는 담당자 승인이 필요합니다." },
+    { src: "payda/step7.png", label: "7", cap: "7. 입금 확인 후 [전송] 버튼 클릭", sub: "화면엔 최대 200만원까지만 표시되며, ‘은행전송가능 금액’이 총 잔액입니다." },
+    { src: "payda/step8.png", label: "8", cap: "8. 자동 변환 금액 절대 수정 금지! → [주소확인] → [다음]", sub: "mt5 옆 주소확인을 눌러 초록색 웃는 얼굴이 되면 다음을 클릭하세요." },
+    { src: "payda/step9.png", label: "9", cap: "9. 금융 사기 안심 체크 → 간편결제 비밀번호 입력", sub: "답은 항상 ‘예’ 2개, ‘아니오’ 2개입니다. 완료하면 MT5에 반영돼요!" }
+  ];
+  var deckIdx = 0;
+  var deckImg = document.getElementById("deckImg");
+  var deckCap = document.getElementById("deckCap");
+  var deckSub = document.getElementById("deckSub");
+  var deckCount = document.getElementById("deckCount");
+  var deckPrev = document.getElementById("deckPrev");
+  var deckNext = document.getElementById("deckNext");
+  var deckDots = document.getElementById("deckDots");
+  var zoomModal = document.getElementById("zoomModal");
+  var zoomImg = document.getElementById("zoomImg");
+
+  function renderDeck() {
+    var d = deckData[deckIdx];
+    deckImg.src = d.src;
+    deckImg.alt = d.cap;
+    deckCap.textContent = d.cap;
+    deckSub.textContent = d.sub;
+    deckCount.textContent = (deckIdx + 1) + " / " + deckData.length;
+    deckPrev.disabled = deckIdx === 0;
+    deckNext.disabled = deckIdx === deckData.length - 1;
+    Array.prototype.slice.call(deckDots.children).forEach(function (btn, i) {
+      btn.classList.toggle("active", i === deckIdx);
+    });
+  }
+
+  deckData.forEach(function (d, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "deck-dot" + (d.warn ? " warn" : "");
+    btn.textContent = d.label;
+    btn.addEventListener("click", function () { deckIdx = i; renderDeck(); });
+    deckDots.appendChild(btn);
+  });
+  deckPrev.addEventListener("click", function () { if (deckIdx > 0) { deckIdx--; renderDeck(); } });
+  deckNext.addEventListener("click", function () { if (deckIdx < deckData.length - 1) { deckIdx++; renderDeck(); } });
+
+  // Tap image to zoom
+  document.getElementById("deckImgWrap").addEventListener("click", function () {
+    zoomImg.src = deckData[deckIdx].src;
+    zoomModal.classList.add("open");
+  });
+  document.getElementById("zoomClose").addEventListener("click", function () {
+    zoomModal.classList.remove("open");
+  });
+  zoomModal.addEventListener("click", function (e) {
+    if (e.target === zoomModal) zoomModal.classList.remove("open");
+  });
+
+  var popBtn = document.getElementById("popGuideBtn");
+  if (popBtn) {
+    popBtn.addEventListener("click", function () {
+      var w = window.open(
+        location.href,
+        "cultureGuideMini",
+        "width=440,height=820,left=40,top=40,resizable=yes,scrollbars=yes"
+      );
+      if (!w) {
+        popBtn.textContent = "팝업 차단 해제 후 다시 클릭";
+      }
+    });
+  }
+
+  renderDeck();
+  recalcFromKrw();
+  refreshUI();
+})();
+</script>
+</body>
+</html>
