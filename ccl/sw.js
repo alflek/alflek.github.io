@@ -14,6 +14,7 @@ var CACHE = CACHE_PREFIX + VERSION;
 var SCOPE_URL = new URL(self.registration.scope);
 var SCOPE_PATH = SCOPE_URL.pathname; // "/ccl/"
 var DATA_URL = new URL("data.json", SCOPE_URL).href;
+var SHELL_URL = new URL("./", SCOPE_URL).href;
 
 var SHELL = [
   "./",
@@ -82,22 +83,23 @@ function dataNetworkFirst(event) {
   });
 }
 
-/* Navigation (the app shell HTML): network-first so new builds/data defaults show up at once. */
+/* Navigation (the app shell HTML): network-first, revalidating with the server,
+ * so new builds show up right away. Falls back to the cached shell when offline. */
 function navigationNetworkFirst(event) {
   var req = event.request;
   return caches.open(CACHE).then(function (cache) {
-    return fetch(req)
+    return fetch(req, { cache: "no-cache" })
       .then(function (res) {
-        if (res && res.ok) cache.put(req, res.clone()).catch(function () {});
+        if (res && res.ok) {
+          // store under the canonical shell URL (not the navigation Request itself)
+          cache.put(SHELL_URL, res.clone()).catch(function () {});
+        }
         return res;
       })
       .catch(function () {
-        return cache.match(req, { ignoreSearch: true }).then(function (cached) {
+        return cache.match(SHELL_URL, { ignoreSearch: true }).then(function (cached) {
           if (cached) return cached;
-          return cache.match("./index.html").then(function (c2) {
-            if (c2) return c2;
-            return cache.match("./");
-          });
+          return cache.match("./index.html");
         }).then(function (cached) {
           return cached || new Response("Offline", {
             status: 503,
