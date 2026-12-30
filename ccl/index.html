@@ -4,6 +4,33 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>CCL Market Desk</title>
+<!-- ccl-pwa-head -->
+<meta name="description" content="매일 아침 시황 · 국내 마감 · 경제 일정 · 이용 가이드 — CCL Market Desk" />
+<meta name="theme-color" content="#0F172A" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="CCL Market Desk" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="application-name" content="CCL Market Desk" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CCL Market Desk" />
+<meta property="og:title" content="CCL Market Desk — 오늘의 시황 한눈에" />
+<meta property="og:description" content="매일 아침 시황 · 국내 마감 · 경제 일정 · 이용 가이드" />
+<meta property="og:url" content="https://alflek.github.io/ccl/" />
+<meta property="og:image" content="https://alflek.github.io/ccl/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CCL Market Desk — 매일 아침 시황 · 국내 마감 · 경제 일정 · 이용 가이드" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CCL Market Desk — 오늘의 시황 한눈에" />
+<meta name="twitter:description" content="매일 아침 시황 · 국내 마감 · 경제 일정 · 이용 가이드" />
+<meta name="twitter:image" content="https://alflek.github.io/ccl/og.png" />
+<!-- /ccl-pwa-head -->
 <style>
   :root {
     --bg: #F4F6F9;
@@ -2825,6 +2852,21 @@
       .catch(function () { /* 기본값 유지 */ });
   })();
 })();
+</script>
+<script id="ccl-sw-register">
+  // PWA: 홈 화면에 '앱'으로 설치할 수 있게 서비스 워커 등록 (GitHub Pages /ccl/ 전용)
+  (function registerCclServiceWorker() {
+    try {
+      if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+      var h = location.hostname;
+      if (location.protocol !== "https:" && h !== "localhost" && h !== "127.0.0.1") return;
+      window.addEventListener("load", function () {
+        try {
+          navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+        } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>
