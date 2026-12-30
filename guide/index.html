@@ -6,18 +6,19 @@
 <title>컬쳐캐피탈 시작 가이드</title>
 <style>
   :root {
-    --bg: #14161A;
-    --surface: #1D2026;
-    --surface-2: #262A32;
-    --surface-3: #2F343E;
-    --line: rgba(232, 228, 222, 0.14);
-    --line-strong: rgba(201, 148, 96, 0.50);
-    --bronze: #C99460;
-    --bronze-dark: #A67343;
-    --bronze-soft: rgba(201, 148, 96, 0.14);
-    --ivory: #F2EFE9;
-    --text-2: #CCC6BC;
-    --muted: #A39C92;
+    --bg: #F6F2EB;
+    --surface: #FFFFFF;
+    --surface-2: #EFE8DD;
+    --surface-3: #E5DCD0;
+    --line: #DFD5C7;
+    --line-strong: rgba(176, 119, 66, 0.50);
+    --bronze: #B07742;
+    --bronze-dark: #8E5B2D;
+    --bronze-light: #8E5B2D;
+    --bronze-soft: rgba(176, 119, 66, 0.12);
+    --ivory: #17191D;
+    --text-2: #464038;
+    --muted: #756C61;
     --radius: 16px;
     --radius-sm: 12px;
   }
@@ -202,7 +203,7 @@
   }
   .sub-btn.active {
     background: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
   }
 
   /* Panels */
@@ -265,7 +266,7 @@
   .btn-link:active { transform: scale(0.985); }
   .btn-link.primary {
     background: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
   }
   .btn-link.secondary {
     background: var(--surface-2);
@@ -304,7 +305,7 @@
     height: 26px;
     border-radius: 999px;
     background: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
     font-size: 13px;
     font-weight: 800;
     margin-bottom: 6px;
@@ -439,7 +440,7 @@
   }
   .preset-btn:active {
     background: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
     border-color: var(--bronze);
   }
   .calc-foot {
@@ -513,7 +514,7 @@
   .step-item.done .check {
     background: var(--bronze);
     border-color: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
   }
   .step-body { min-width: 0; flex: 1; }
   .step-tag {
@@ -551,7 +552,7 @@
     border-radius: 9px;
     background: rgba(242, 239, 233, 0.05);
     font-size: 13.5px;
-    color: #E3BC93;
+    color: #8E5B2D;
     line-height: 1.5;
   }
 
@@ -703,7 +704,7 @@
   .deck-btn.next {
     background: var(--bronze);
     border-color: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
   }
   .deck-btn:disabled {
     opacity: 0.4;
@@ -732,14 +733,14 @@
   .deck-dot.active {
     background: var(--bronze);
     border-color: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
   }
   .deck-dot.warn {
     border-color: rgba(227, 188, 147, 0.55);
-    color: #E3BC93;
+    color: #8E5B2D;
   }
   .deck-dot.warn.active {
-    color: #14161A;
+    color: #FFFFFF;
   }
 
   /* Lightbox modal for zoom */
@@ -767,9 +768,9 @@
     min-height: 44px;
     padding: 0 22px;
     border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-2);
-    color: var(--ivory);
+    border: 1px solid rgba(255,255,255,0.3);
+    background: #FFFFFF;
+    color: #17191D;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -808,13 +809,12 @@
     line-height: 1.55;
   }
 
-  /* Notice box — warm ivory highlight to separate bottom of each tab */
   .note-box {
-    margin-top: 24px;
+    margin-top: 26px;
     padding: 16px 18px;
     border-radius: var(--radius);
-    background: #F4EFE7;
-    border: 1.5px solid #DECBB2;
+    background: #EFE7DA;
+    border: 1.5px solid #D5C4AE;
     font-size: 14px;
     color: #3A332B;
     line-height: 1.6;
@@ -852,16 +852,16 @@
   .mini-btn.danger {
     background: var(--bronze);
     border-color: var(--bronze);
-    color: #14161A;
+    color: #FFFFFF;
   }
 
-  /* Support footer — crisp warm ivory card for unmistakable separation */
+  /* Support footer — distinct warm sand card at bottom */
   .support {
-    margin-top: 34px;
+    margin-top: 36px;
     padding: 22px 18px 20px;
     border-radius: var(--radius);
-    background: #F4EFE7;
-    border: 1.5px solid #DECBB2;
+    background: #EAE2D5;
+    border: 1.5px solid #CFC0AB;
   }
   .support-title {
     margin: 0 0 6px;
