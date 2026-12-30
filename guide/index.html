@@ -777,37 +777,68 @@
     cursor: pointer;
   }
 
-  /* FAQ box */
+  /* FAQ box — prominent trust checkpoint card */
   .faq-box {
-    margin-top: 20px;
-    padding: 16px 18px;
+    margin-top: 26px;
+    padding: 0;
     border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
+    background: #FFFBF5;
+    border: 2px solid var(--bronze);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(23, 25, 29, 0.08);
+  }
+  .faq-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #17191D;
+  }
+  .faq-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bronze);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
   }
   .faq-title {
-    margin: 0 0 12px;
+    margin: 0;
     font-size: 16px;
     font-weight: 800;
-    color: var(--bronze);
+    color: #FFFFFF;
+  }
+  .faq-body {
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
   .faq-item {
-    padding: 11px 0;
-    border-top: 1px solid var(--line);
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E5D6C3;
   }
-  .faq-item:first-of-type { border-top: none; padding-top: 2px; }
+  .faq-item:first-of-type { border-top: 1px solid #E5D6C3; padding-top: 13px; }
   .faq-q {
     margin: 0;
     font-size: 14.5px;
-    font-weight: 700;
-    color: var(--ivory);
+    font-weight: 800;
+    color: #17191D;
+    line-height: 1.45;
   }
   .faq-a {
-    margin: 5px 0 0;
+    margin: 6px 0 0;
     font-size: 13.8px;
-    color: var(--text-2);
-    line-height: 1.55;
+    color: #464038;
+    line-height: 1.58;
   }
+  .faq-a strong { color: #8E5B2D; }
 
   .note-box {
     margin-top: 26px;
@@ -1293,10 +1324,14 @@
         </ul>
 
         <div class="faq-box">
-          <h3 class="faq-title">가장 많이 헷갈리시는 질문</h3>
+          <div class="faq-head">
+            <span class="faq-badge">꼭 확인하세요</span>
+            <h3 class="faq-title">가장 많이 헷갈리시는 질문</h3>
+          </div>
+          <div class="faq-body">
           <div class="faq-item">
             <p class="faq-q">Q. 돈을 보냈는데 MT5 잔액이 계속 0원이에요.</p>
-            <p class="faq-a">거의 대부분 <strong>4단계(페이다 → MT5 전송)</strong>를 아직 안 누르셔서 그래요! 페이다에 잔액이 남아 있으면 내 MT5 계좌로 전송해 주시면 됩니다.</p>
+            <p class="faq-a">거의 대부분 <strong>7~9단계(페이다 → MT5 전송)</strong>를 아직 안 누르셔서 그래요! 페이다에 잔액이 남아 있으면 내 MT5 계좌로 전송해 주시면 됩니다.</p>
           </div>
           <div class="faq-item">
             <p class="faq-q">Q. 왜 한 번에 안 보내고 페이다를 거치나요?</p>
@@ -1309,6 +1344,7 @@
           <div class="faq-item">
             <p class="faq-q">Q. ATM이나 오픈뱅킹으로 보내도 되나요?</p>
             <p class="faq-a">아니요! 페이다 공식 공지상 <strong>ATM·오픈뱅킹 입금은 자동 처리되지 않아요.</strong> 꼭 본인 명의 인터넷·모바일 뱅킹으로 이체해 주세요.</p>
+          </div>
           </div>
         </div>
       </div>
