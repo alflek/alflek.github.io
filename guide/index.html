@@ -1086,6 +1086,45 @@
     line-height: 1.45;
   }
 
+
+  /* Prominent Q&A card styling */
+  .faq-pop {
+    margin-top: 22px;
+    border: 2.5px solid #173C35;
+    box-shadow: 0 10px 26px rgba(23, 60, 53, 0.14);
+    background: #FFFFFF;
+  }
+  .hot-badge {
+    background: #D97706 !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+  .qa-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px;
+    background: #F5F2E8;
+    border: 1.5px solid #B7C8B5;
+  }
+  .qa-txt { min-width: 0; }
+  .q-pill {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #173C35;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-pill.alert { background: #B45309; }
+
 </style>
 </head>
 <body>
@@ -1441,45 +1480,38 @@
           </ul>
         </details>
 
-        <div class="faq-box">
+        <div class="faq-box faq-pop">
           <div class="faq-head">
-            <span class="faq-badge">필수 주의</span>
-            <h3 class="faq-title">입금 전 꼭 확인하세요</h3>
+            <span class="faq-badge hot-badge">꼭 확인하세요</span>
+            <h3 class="faq-title">자주 묻는 질문 (Q&amp;A)</h3>
           </div>
-          <div class="caution-grid">
-            <div class="caution-row hot">
-              <span class="caution-ico">🚫</span>
-              <div class="caution-txt">
-                <p class="caution-hd">ATM · 오픈뱅킹 입금 금지</p>
-                <p class="caution-sub">자동 처리가 안 돼요. 꼭 본인 명의 인터넷·모바일 뱅킹으로 보내세요.</p>
+          <div class="faq-body">
+            <div class="faq-item qa-row">
+              <span class="q-pill">Q</span>
+              <div class="qa-txt">
+                <p class="faq-q">돈을 보냈는데 MT5 잔액이 계속 0원이에요.</p>
+                <p class="faq-a">거의 대부분 <strong>7~9단계(페이다 → MT5 전송)</strong>를 아직 안 누르셔서 그래요! 페이다에 잔액이 남아 있으면 내 MT5 계좌로 전송해 주시면 됩니다.</p>
               </div>
             </div>
-            <div class="caution-row hot">
-              <span class="caution-ico">⚠️</span>
-              <div class="caution-txt">
-                <p class="caution-hd">전송 원화 금액 절대 수정 금지</p>
-                <p class="caution-sub">7~8단계 자동 변환된 원화 금액 그대로 보내고 ‘주소확인’을 누르세요.</p>
+            <div class="faq-item qa-row">
+              <span class="q-pill">Q</span>
+              <div class="qa-txt">
+                <p class="faq-q">왜 한 번에 안 보내고 페이다를 거치나요?</p>
+                <p class="faq-a">원화를 안전한 결제창(페이다)에서 달러로 바꾼 뒤 내 MT5 계좌로 옮기는 중간 지갑 역할을 하기 때문이에요. 처음 한 번만 해 보시면 금방 익숙해지세요.</p>
               </div>
             </div>
-            <div class="caution-row">
-              <span class="caution-ico">⏳</span>
-              <div class="caution-txt">
-                <p class="caution-hd">신규 3회 미만은 담당자 승인 필요</p>
-                <p class="caution-sub">보이스피싱·타인명의 확인을 위해 첫 3회까지 담당자에게 연락해 주세요.</p>
+            <div class="faq-item qa-row">
+              <span class="q-pill">Q</span>
+              <div class="qa-txt">
+                <p class="faq-q">계산기 금액과 결제창 금액이 몇천 원 달라요.</p>
+                <p class="faq-a">실시간 환율이 시시각각 바뀌어서 생기는 자연스러운 차이예요. 결제창에 표시되는 최종 금액 기준으로 진행하시면 됩니다.</p>
               </div>
             </div>
-            <div class="caution-row">
-              <span class="caution-ico">🔄</span>
-              <div class="caution-txt">
-                <p class="caution-hd">보냈는데 MT5 잔액이 0원이라면?</p>
-                <p class="caution-sub">대부분 <strong>7~9단계(페이다 → MT5 전송)</strong>를 아직 안 누르신 거예요!</p>
-              </div>
-            </div>
-            <div class="caution-row">
-              <span class="caution-ico">💱</span>
-              <div class="caution-txt">
-                <p class="caution-hd">계산기와 결제창이 몇천 원 달라요</p>
-                <p class="caution-sub">실시간 환율 변동 때문이라 <strong>결제창에 뜬 최종 금액</strong>이 기준이에요.</p>
+            <div class="faq-item qa-row">
+              <span class="q-pill alert">Q</span>
+              <div class="qa-txt">
+                <p class="faq-q">ATM이나 오픈뱅킹으로 보내도 되나요?</p>
+                <p class="faq-a">아니요! 페이다 공식 공지상 <strong>ATM·오픈뱅킹 입금은 자동 처리되지 않아요.</strong> 꼭 본인 명의 인터넷·모바일 뱅킹으로 이체해 주세요.</p>
               </div>
             </div>
           </div>
