@@ -1415,7 +1415,7 @@
       var target = b.getAttribute("data-device");
       devBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
       devPanes.forEach(function (p) {
-        p.style.display = p.getAttribute("data-device-pane") === target ? "flex" : "none";
+        p.style.display = p.getAttribute("data-device-pane") === target ? "block" : "none";
       });
     });
   });
