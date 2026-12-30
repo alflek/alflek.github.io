@@ -1126,6 +1126,12 @@
   }
   .q-pill.alert { background: #B45309; }
 
+
+  @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    #popGuideBtn { display: none !important; }
+    .util-bar { grid-template-columns: 1fr !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1140,7 +1146,7 @@
 
     <div class="util-bar" aria-label="편의 기능">
       <button type="button" class="util-btn accent" id="popGuideBtn">옆에 작은 창으로 띄우기</button>
-      <a class="util-btn" href="culture-capital-payda-guide.pdf" download>따라하기 PDF 저장</a>
+      <a class="util-btn" href="../guide/culture-capital-payda-guide.pdf" download>따라하기 PDF 저장</a>
     </div>
     <p class="util-hint">각 버튼을 누르면 새 창으로 열려요 · 가이드 창은 그대로 남습니다.</p>
 
