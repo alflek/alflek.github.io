@@ -992,7 +992,7 @@
           <div class="step-body">
             <span class="step-tag">4단계</span>
             <div class="step-title">MT5 계좌번호·비밀번호 따로 적어 두기</div>
-            <p class="step-desc">가입 완료 메일이나 오피스 화면에 뜨는 <strong>MT5 로그인 숫자·비밀번호</strong>는 바로 다음 단계(STEP 2)에 필요하니 꼭 저장해 두세요.</p>
+            <p class="step-desc">가입 완료 메일이나 오피스 화면에 뜨는 <strong>MT5 로그인 숫자·비밀번호</strong>는 <strong>MT5 설치</strong> 탭 로그인에 필요하니 꼭 저장해 두세요.</p>
           </div>
         </li>
       </ul>
@@ -1006,14 +1006,7 @@
     <section class="panel" id="panel-mt5" role="tabpanel">
       <div class="section-head">
         <h2 class="section-title">MT5 설치 및 로그인</h2>
-        <p class="section-desc">컬쳐캐피탈 공식 홈페이지에서 받으시면 복잡한 서버 주소를 직접 입력하지 않아도 <strong>자동으로 설정</strong>돼요.</p>
-      </div>
-
-      <div class="action-stack">
-        <a class="btn-link primary" href="https://www.culturecapitalllc.com" target="_blank" rel="noopener">
-          <span>공식 홈페이지 열기 (우측 상단 MT5 다운로드)</span>
-          <span class="btn-arrow">→</span>
-        </a>
+        <p class="section-desc">휴대폰은 아래 스토어에서 <strong>MetaTrader 5</strong> 앱을 받으시고, 컴퓨터(PC)는 컬쳐캐피탈 공식 홈페이지에서 받으시면 서버가 <strong>자동으로 설정</strong>돼요.</p>
       </div>
 
       <div class="sub-toggle" role="group" aria-label="기기 선택">
@@ -1021,34 +1014,53 @@
         <button type="button" class="sub-btn" data-device="pc">컴퓨터 (윈도우 · 맥)</button>
       </div>
 
-      <ul class="step-list device-pane" data-device-pane="mobile">
-        <li class="step-item" data-key="m1">
-          <div class="check">✓</div>
-          <div class="step-body">
-            <span class="step-tag">휴대폰 1단계</span>
-            <div class="step-title">공식 홈페이지 우측 상단에서 MT5 설치</div>
-            <p class="step-desc"><strong>culturecapitalllc.com</strong> 화면 오른쪽 위의 <strong>메타트레이더5 다운로드</strong>를 눌러 앱을 설치합니다.</p>
-          </div>
-        </li>
-        <li class="step-item" data-key="m2">
-          <div class="check">✓</div>
-          <div class="step-body">
-            <span class="step-tag">휴대폰 2단계</span>
-            <div class="step-title">기존 계좌에 로그인하기</div>
-            <p class="step-desc">앱을 열면 브로커가 자동 등록되어 있어요. 목록이 보이면 <strong>Culture Capital</strong>을 선택합니다.</p>
-          </div>
-        </li>
-        <li class="step-item" data-key="m3">
-          <div class="check">✓</div>
-          <div class="step-body">
-            <span class="step-tag">휴대폰 3단계</span>
-            <div class="step-title">계좌번호·비밀번호 입력 후 가격 확인</div>
-            <p class="step-desc">STEP 1에서 받아 둔 번호·비밀번호를 넣으세요. <strong>시세</strong> 화면의 숫자가 계속 움직이면 성공이에요!</p>
-          </div>
-        </li>
-      </ul>
+      <div class="device-pane" data-device-pane="mobile">
+        <div class="store-grid" aria-label="MetaTrader 5 앱 바로 설치">
+          <a class="store-btn" href="https://apps.apple.com/kr/app/metatrader-5/id413251709" target="_blank" rel="noopener">
+            <span class="s-sub">아이폰 · iPad</span>
+            <span class="s-name">App Store · MetaTrader 5</span>
+          </a>
+          <a class="store-btn" href="https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5" target="_blank" rel="noopener">
+            <span class="s-sub">갤럭시 · Android</span>
+            <span class="s-name">Google Play · MetaTrader 5</span>
+          </a>
+        </div>
+        <ul class="step-list">
+          <li class="step-item" data-key="m1">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">휴대폰 1단계</span>
+              <div class="step-title">스토어에서 영문 <strong>MetaTrader 5</strong> 앱 설치</div>
+              <p class="step-desc">위 <strong>App Store</strong> 또는 <strong>Google Play</strong> 버튼을 누르시면 공식 MetaTrader 5 앱 설치 화면으로 바로 이동합니다.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="m2">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">휴대폰 2단계</span>
+              <div class="step-title">기존 계좌에 로그인하기</div>
+              <p class="step-desc">앱을 열고 브로커 검색창에 <strong>Culture Capital</strong>을 입력해 선택한 뒤, 기존 계좌 로그인을 진행합니다.</p>
+            </div>
+          </li>
+          <li class="step-item" data-key="m3">
+            <div class="check">✓</div>
+            <div class="step-body">
+              <span class="step-tag">휴대폰 3단계</span>
+              <div class="step-title">계좌번호·비밀번호 입력 후 가격 확인</div>
+              <p class="step-desc">가입 때 받아 둔 로그인 번호·비밀번호를 넣으세요. <strong>시세</strong> 화면의 숫자가 계속 움직이면 성공이에요!</p>
+            </div>
+          </li>
+        </ul>
+      </div>
 
-      <ul class="step-list device-pane" data-device-pane="pc" style="display:none">
+      <div class="device-pane" data-device-pane="pc" style="display:none">
+        <div class="action-stack" style="margin:0 0 14px;">
+          <a class="btn-link primary" href="https://www.culturecapitalllc.com" target="_blank" rel="noopener">
+            <span>공식 홈페이지 열기 (우측 상단 PC용 MT5 다운로드)</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+        <ul class="step-list">
         <li class="step-item" data-key="p1">
           <div class="check">✓</div>
           <div class="step-body">
@@ -1074,9 +1086,10 @@
           </div>
         </li>
       </ul>
+      </div>
 
       <div class="note-box">
-        <strong>서버가 자동으로 안 잡힐 때:</strong> 앱스토어에서 직접 받지 말고, 위 <strong>공식 홈페이지 우측 상단</strong> 링크로 다시 열어 확인해 주세요.
+        <strong>브로커가 목록에 안 보일 때:</strong> 모바일은 검색창에 영문 <strong>Culture Capital</strong>을 정확히 입력해 보시고, PC는 위 <strong>공식 홈페이지 우측 상단</strong> 설치 파일로 받으시면 자동 연결돼요.
       </div>
     </section>
 
