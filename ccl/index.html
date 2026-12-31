@@ -1650,6 +1650,105 @@
   }
   .cib-tip { color: #334155; }
 </style>
+<script id="ccl-push-sdk" src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<style id="ccl-push-css">
+  /* CCL Web Push (OneSignal v16) — web build only, injected by patch_push.py */
+  .ccl-push-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 9px 9px 12px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 14px;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+  }
+  .cpb-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: #93C5FD;
+  }
+  .cpb-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    color: #E2E8F0;
+  }
+  .cpb-text strong { color: #FFFFFF; font-weight: 800; }
+  .cpb-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(147, 197, 253, 0.55);
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+  }
+  .cpb-btn:active { background: #1D4ED8; }
+  .ccl-push-bar[data-state="on"] .cpb-btn {
+    background: rgba(15, 23, 42, 0.35);
+    border-color: rgba(110, 231, 183, 0.6);
+    color: #A7F3D0;
+    box-shadow: none;
+  }
+  .cpb-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .cpb-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 2147483000;
+    width: max-content;
+    max-width: min(92vw, 420px);
+    margin: 0;
+    padding: 11px 16px;
+    border-radius: 14px;
+    background: #0F172A;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+    pointer-events: none;
+    animation: cpb-toast-in 0.18s ease-out;
+  }
+  .cpb-toast[hidden] { display: none !important; }
+  @keyframes cpb-toast-in {
+    from { opacity: 0; transform: translate(-50%, 8px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1661,6 +1760,20 @@
       </div>
       <span class="hero-date" id="heroDate">12.30(수)</span>
     </header>
+
+    <!-- ccl-push-bar -->
+    <div class="ccl-push-bar" id="cclPushBar" role="region" aria-label="시황 알림" data-state="off">
+      <span class="cpb-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5Z"></path>
+          <path d="M10.3 19.5a2 2 0 0 0 3.4 0"></path>
+        </svg>
+      </span>
+      <p class="cpb-text">새 시황 올라오면 <strong>알림</strong>으로</p>
+      <button type="button" class="cpb-btn" id="cclPushBtn" aria-pressed="false">알림 받기</button>
+    </div>
+    <p class="cpb-toast" id="cclPushToast" role="status" aria-live="polite" hidden></p>
+    <!-- /ccl-push-bar -->
 
     <!-- ccl-install-bar -->
     <div class="ccl-install-bar" id="cclInstallBar" role="region" aria-label="앱 설치 안내" hidden>
@@ -3154,6 +3267,138 @@
       } else if (isIOS) {
         show("ios");
       }
+    } catch (e) {}
+  })();
+</script>
+<script id="ccl-push-js">
+  // 웹 버전 전용: OneSignal Web Push(v16) 한국어 알림 버튼 (미니앱 원본에는 없음)
+  (function initCclPush() {
+    try {
+      var bar = document.getElementById("cclPushBar");
+      var btn = document.getElementById("cclPushBtn");
+      var toastEl = document.getElementById("cclPushToast");
+      if (!bar || !btn) return;
+
+      var ua = "";
+      try { ua = navigator.userAgent || ""; } catch (e) {}
+      var isKakao = /kakaotalk/i.test(ua);
+      var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+        (/MacIntel/i.test(navigator.platform || "") && (navigator.maxTouchPoints || 0) > 1);
+
+      function isStandalone() {
+        try {
+          if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+          if (navigator.standalone === true) return true;
+        } catch (e) {}
+        return false;
+      }
+
+      var supported = false;
+      try {
+        supported = "serviceWorker" in navigator && "Notification" in window && "PushManager" in window;
+      } catch (e) {}
+
+      var toastTimer = null;
+      function toast(msg) {
+        if (!toastEl) return;
+        try {
+          toastEl.textContent = msg;
+          toastEl.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3600);
+        } catch (e) {}
+      }
+
+      var os = null;
+      var ready = false;
+      var subscribed = false;
+
+      function setOn(on) {
+        subscribed = !!on;
+        try {
+          bar.setAttribute("data-state", subscribed ? "on" : "off");
+          btn.textContent = subscribed ? "알림 ON" : "알림 받기";
+          btn.setAttribute("aria-pressed", subscribed ? "true" : "false");
+        } catch (e) {}
+      }
+      setOn(false);
+
+      function sync() {
+        try {
+          if (!os || !os.Notifications || !os.User) return;
+          var perm = os.Notifications.permission === true;
+          var ps = os.User.PushSubscription;
+          var opted = !!(ps && ps.optedIn === true);
+          setOn(perm && opted);
+        } catch (e) {}
+      }
+
+      // OneSignal v16: init은 OneSignalDeferred 큐로 전달 (SDK 로드 실패해도 페이지엔 영향 없음)
+      try {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        window.OneSignalDeferred.push(function (OneSignal) {
+          os = OneSignal;
+          try {
+            var p = OneSignal.init({
+              appId: "bc2840b6-7ad6-4903-ae4c-b77d48068966",
+              safari_web_id: "web.onesignal.auto.40e188d7-5f7a-4af3-8ac5-05427adc97a7",
+              serviceWorkerPath: "ccl/push/onesignal/OneSignalSDKWorker.js",
+              serviceWorkerParam: { scope: "/ccl/push/onesignal/" },
+              notifyButton: { enable: false }
+            });
+            Promise.resolve(p).then(function () {
+              ready = true;
+              sync();
+              try { OneSignal.Notifications.addEventListener("change", sync); } catch (e) {}
+              try { OneSignal.Notifications.addEventListener("permissionChange", sync); } catch (e) {}
+              try { OneSignal.User.PushSubscription.addEventListener("change", sync); } catch (e) {}
+            }, function () {});
+          } catch (e) {}
+        });
+      } catch (e) {}
+
+      btn.addEventListener("click", function () {
+        if (isKakao) {
+          toast("카톡 안에서는 알림을 켤 수 없어요. 우측 하단 ⋮ → '다른 브라우저로 열기' 후 알림을 켜 주세요.");
+          return;
+        }
+        if (isIOS && !isStandalone()) {
+          toast("아이폰은 '홈 화면에 추가' 후 앱으로 열어야 푸시 알림을 받을 수 있어요.");
+          return;
+        }
+        if (!supported) {
+          toast("이 브라우저에서는 푸시 알림을 지원하지 않아요.");
+          return;
+        }
+        if (subscribed) {
+          toast("이미 알림을 받고 있어요. 새 시황이 올라오면 알려드릴게요.");
+          return;
+        }
+        if (!ready || !os) {
+          toast("알림 서비스를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.");
+          return;
+        }
+        try {
+          if (Notification.permission === "denied") {
+            toast("브라우저에서 알림이 차단돼 있어요. 주소창 옆 설정 → 알림 → 허용으로 바꿔 주세요.");
+            return;
+          }
+        } catch (e) {}
+        try {
+          Promise.resolve(os.Notifications.requestPermission()).then(function (granted) {
+            if (granted) {
+              toast("알림을 켰어요. 새 시황이 올라오면 알려드릴게요.");
+            } else {
+              toast("알림 권한이 허용되지 않았어요. 브라우저 설정에서 알림을 허용해 주세요.");
+            }
+            setTimeout(sync, 700);
+          }, function () {
+            toast("알림 권한 요청에 실패했어요. 잠시 후 다시 시도해 주세요.");
+          });
+        } catch (e) {
+          toast("알림 권한 요청에 실패했어요. 잠시 후 다시 시도해 주세요.");
+        }
+      });
     } catch (e) {}
   })();
 </script>
