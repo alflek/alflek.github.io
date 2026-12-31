@@ -118,43 +118,74 @@
     white-space: nowrap;
   }
 
-  /* Top 4 Tabs */
+  /* Top Tabs v2 — 2×3 카드형 박스 탭 */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     margin-top: 14px;
-    padding: 4px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 15px;
+    padding: 6px;
+    background: #E8EEF7;
+    border: 1px solid #CBD5E1;
+    border-radius: 16px;
   }
   .tab-btn {
     appearance: none;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 11.8px;
-    font-weight: 800;
-    min-height: 44px;
-    padding: 8px 2px;
-    border-radius: 11px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background .15s, color .15s, box-shadow .15s;
+    -webkit-appearance: none;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 2px;
+    border: 1px solid #CBD5E1;
+    border-radius: 11px;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     text-align: center;
     white-space: nowrap;
-    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: background .15s, color .15s, box-shadow .15s, border-color .15s;
   }
+  .tab-btn:active { transform: translateY(1px); }
   .tab-btn.active {
-    background: var(--moss);
+    background: #1D4ED8;
+    border-color: #1D4ED8;
     color: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.26);
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
   }
+  .tab-btn[data-tab="notices"]:not(.active) {
+    background: #FFF7ED;
+    border-color: #FDBA74;
+    color: #9A3412;
+  }
+  .tab-btn .tab-dot {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #EF4444;
+    box-shadow: 0 0 0 2px #FFF7ED;
+    pointer-events: none;
+  }
+  .tab-btn.has-unread .tab-dot { display: block; }
+  .tab-btn.active .tab-dot { display: none; }
+  /* 상단 로고·제목 클릭 시 홈(투데이 시황) 이동 — 시각 안내 문구/테두리 없음 */
+  .hero-logo.hero-home,
+  .hero-txt.hero-home { cursor: pointer; }
+  .hero-logo.hero-home { transition: transform .12s; }
+  .hero-logo.hero-home:active { transform: scale(.94); }
+  .hero-txt.hero-home:active { opacity: .82; }
   /* Weekly history date strip */
   .hist-strip {
     display: flex;
@@ -2088,12 +2119,106 @@
     .ccl-nt-modal, .ccl-nt-backdrop { animation: none; }
   }
 </style>
+<style id="ccl-layout-v2-css">
+  /* ccl-layout-v2: 공지사항 탭 패널 (최신 3건) */
+  .nt-tab-head { margin-bottom: 10px; }
+  .nt-tab-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+  }
+  .nt-tab-sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .nt-tab-list { display: flex; flex-direction: column; gap: 10px; }
+  .nt-tab-list[hidden] { display: none !important; }
+  .nt-tab-empty {
+    margin: 0;
+    padding: 40px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748B;
+  }
+  .nt-tab-empty[hidden] { display: none !important; }
+  .nt-card {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 14px 15px 13px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: left;
+    font-family: inherit;
+    color: #0F172A;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  }
+  .nt-card:active { background: #F8FAFC; }
+  .nt-card.is-new { border-color: #BFDBFE; }
+  .nt-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .nt-card-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .nt-card-tag.is-notice { background: #DBEAFE; color: #1D4ED8; border-color: #BFDBFE; }
+  .nt-card-tag.is-event { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+  .nt-card-tag.is-info { background: #E2E8F0; color: #334155; border-color: #CBD5E1; }
+  .nt-card-date { font-size: 11.5px; font-weight: 700; color: #64748B; white-space: nowrap; }
+  .nt-card-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: #0F172A;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .nt-card.is-new .nt-card-title::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: #EF4444;
+    vertical-align: 2px;
+  }
+  .nt-card-prev {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #475569;
+    overflow-wrap: anywhere;
+  }
+  .nt-card-more { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; color: #1D4ED8; }
+</style>
+<!-- ccl-layout-v2 -->
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <img class="hero-logo" src="logo.png" alt="컬쳐캐피탈 로고" />
-      <div class="hero-txt">
+      <img class="hero-logo hero-home" id="cclHeroLogo" src="logo.png" alt="컬쳐캐피탈 로고" role="button" tabindex="0" aria-label="홈으로 이동 (투데이 시황)" />
+      <div class="hero-txt hero-home" id="cclHeroTxt" role="button" tabindex="0" aria-label="홈으로 이동 (투데이 시황)">
         <h1 class="hero-title">CCL Market Desk</h1>
         <p class="hero-sub">매일 아침 시황 · 경제 일정 · 이용 가이드</p>
       </div>
@@ -2133,8 +2258,9 @@
       <button type="button" class="tab-btn active" role="tab" data-tab="news" aria-selected="true">투데이 시황</button>
       <button type="button" class="tab-btn" role="tab" data-tab="korea" aria-selected="false">국내 마감</button>
       <button type="button" class="tab-btn" role="tab" data-tab="calendar" aria-selected="false">경제 캘린더</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="guide" aria-selected="false">이용가이드</button>
-      <button type="button" class="tab-btn" role="tab" data-tab="info" aria-selected="false">기초 정보</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="guide" aria-selected="false">컬쳐 가이드</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="info" aria-selected="false">손익계산기</button>
+      <button type="button" class="tab-btn" id="cclTabNoticesBtn" role="tab" data-tab="notices" aria-selected="false" aria-label="공지사항">공지사항<span class="tab-dot" id="cclTabNoticesDot" aria-hidden="true"></span></button>
     </nav>
 
     <div class="top-strip" id="topStrip" aria-label="시장 상태와 환율">
@@ -2757,6 +2883,16 @@
       </div>
     </section>
 
+    <!-- TAB 6: 공지사항 (최신 3개) -->
+    <section class="panel" id="panel-notices" role="tabpanel">
+      <div class="nt-tab-head">
+        <h2 class="nt-tab-title">공지사항</h2>
+        <p class="nt-tab-sub">이벤트와 새 소식을 최근 3건까지 모아 보여 드려요.</p>
+      </div>
+      <div class="nt-tab-list" id="cclNoticesTabList"></div>
+      <p class="nt-tab-empty" id="cclNoticesTabEmpty" hidden>아직 등록된 공지사항이 없어요.</p>
+    </section>
+
     <footer class="support">
       <h2 class="support-title">조금이라도 헷갈리면 바로 물어보세요</h2>
       <p class="support-desc">화면 사진만 찍어 보내 주셔도 어느 버튼을 누르시면 되는지 쉽게 짚어 드려요.</p>
@@ -3160,7 +3296,8 @@
     korea: document.getElementById("panel-korea"),
     calendar: document.getElementById("panel-calendar"),
     guide: document.getElementById("panel-guide"),
-    info: document.getElementById("panel-info")
+    info: document.getElementById("panel-info"),
+    notices: document.getElementById("panel-notices")
   };
   function setTab(name) {
     tabBtns.forEach(function (b) {
@@ -3171,6 +3308,7 @@
     Object.keys(panels).forEach(function (k) {
       panels[k].classList.toggle("active", k === name);
     });
+    try { if (typeof window.__cclTabChanged === "function") window.__cclTabChanged(name); } catch (e) {}
     try { sessionStorage.setItem("hub_tab", name); } catch (e) {}
   }
   tabBtns.forEach(function (b) {
@@ -3180,6 +3318,21 @@
     b.addEventListener("click", function () {
       setTab("guide");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  // 상단 로고·제목 클릭 → 홈(투데이 시황) + 맨 위로 부드럽게 (ccl-layout-v2)
+  function cclGoHome() {
+    setTab("news");
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+  }
+  Array.prototype.slice.call(document.querySelectorAll(".hero-home")).forEach(function (el) {
+    el.addEventListener("click", cclGoHome);
+    el.addEventListener("keydown", function (ev) {
+      var k = ev && ev.key;
+      if (k === "Enter" || k === " " || k === "Spacebar" || (ev && (ev.keyCode === 13 || ev.keyCode === 32))) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        cclGoHome();
+      }
     });
   });
   try {
@@ -3862,6 +4015,10 @@
       var backBtn = $("cclNoticeBackBtn");
       var detailCloseBtn = $("cclNoticeDetailCloseBtn");
       var hideTodayBtn = $("cclNoticeHideToday");
+      var tabListEl = $("cclNoticesTabList");
+      var tabEmptyEl = $("cclNoticesTabEmpty");
+      var noticesPanel = $("panel-notices");
+      var noticesTabBtn = $("cclTabNoticesBtn");
       var scrollEl = null;
       try { scrollEl = document.querySelector ? document.querySelector("#cclNoticeDetailView .ccl-nt-scroll") : null; } catch (e) {}
       if (!modal || !backdrop || !listView || !detailView || !listEl || !emptyEl) return;
@@ -3870,6 +4027,7 @@
       var HIDE_KEY = "ccl_notice_popup_hide";
       var EMPTY_MSG = "등록된 공지사항이 없어요.";
       var LOADING_MSG = "공지사항을 불러오는 중이에요…";
+      var TAB_EMPTY_MSG = "아직 등록된 공지사항이 없어요.";
 
       var notices = null;   // null = 아직 못 불러옴, [] = 없음/실패
       var loadFailed = false;
@@ -3985,20 +4143,21 @@
           loadFailed = false;
           notices = list;
           updateBadge();
+          renderTabList();
           return notices;
         }, function () {
           loadPromise = null;
           loadFailed = true;
           if (!notices) notices = [];
           updateBadge();
+          renderTabList();
           return notices;
         });
         return loadPromise;
       }
 
-      // ---- 🔔 안 읽은 공지 점 ----
-      function updateBadge() {
-        if (!bell) return;
+      // ---- 🔔 안 읽은 공지 점 (+ 공지사항 탭 빨간 점) ----
+      function unreadCount() {
         var unread = 0;
         if (notices && notices.length) {
           var seen = readSeen();
@@ -4006,12 +4165,23 @@
             if (seen.indexOf(String(notices[i].id)) < 0) unread++;
           }
         }
-        if (unread > 0) {
-          bell.className = "ccl-bell has-unread";
-          bell.setAttribute("aria-label", "공지사항 목록 (새 공지 " + unread + "건)");
-        } else {
-          bell.className = "ccl-bell";
-          bell.setAttribute("aria-label", "공지사항 목록");
+        return unread;
+      }
+      function updateBadge() {
+        var unread = unreadCount();
+        if (bell) {
+          if (unread > 0) {
+            bell.className = "ccl-bell has-unread";
+            bell.setAttribute("aria-label", "공지사항 목록 (새 공지 " + unread + "건)");
+          } else {
+            bell.className = "ccl-bell";
+            bell.setAttribute("aria-label", "공지사항 목록");
+          }
+        }
+        if (noticesTabBtn && noticesTabBtn.classList) {
+          if (unread > 0) noticesTabBtn.classList.add("has-unread");
+          else noticesTabBtn.classList.remove("has-unread");
+          noticesTabBtn.setAttribute("aria-label", unread > 0 ? ("공지사항 (새 공지 " + unread + "건)") : "공지사항");
         }
       }
 
@@ -4064,6 +4234,78 @@
             listEl.appendChild(row);
           })(arr[i]);
         }
+      }
+
+      // ---- 공지사항 탭 패널 (최신 3개만) — ccl-layout-v2 ----
+      function renderTabList() {
+        if (!tabListEl) return;
+        tabListEl.textContent = "";
+        if (notices === null) {
+          tabListEl.hidden = true;
+          if (tabEmptyEl) { tabEmptyEl.hidden = false; tabEmptyEl.textContent = LOADING_MSG; }
+          return;
+        }
+        var top = notices.slice(0, 3);
+        if (!top.length) {
+          tabListEl.hidden = true;
+          if (tabEmptyEl) { tabEmptyEl.hidden = false; tabEmptyEl.textContent = TAB_EMPTY_MSG; }
+          return;
+        }
+        if (tabEmptyEl) { tabEmptyEl.hidden = true; tabEmptyEl.textContent = TAB_EMPTY_MSG; }
+        tabListEl.hidden = false;
+        var seen = readSeen();
+        for (var i = 0; i < top.length; i++) {
+          (function (n) {
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "nt-card" + (seen.indexOf(String(n.id)) < 0 ? " is-new" : "");
+            card.setAttribute("data-notice-id", String(n.id));
+            var topRow = document.createElement("span");
+            topRow.className = "nt-card-top";
+            var tag = document.createElement("span");
+            tag.className = "nt-card-tag " + tagClass(n.tag);
+            tag.textContent = (n.tag && String(n.tag)) || "공지";
+            var date = document.createElement("span");
+            date.className = "nt-card-date";
+            date.textContent = n.date ? String(n.date) : "";
+            topRow.appendChild(tag);
+            topRow.appendChild(date);
+            var title = document.createElement("span");
+            title.className = "nt-card-title";
+            title.textContent = n.title ? String(n.title) : "";
+            var prev = document.createElement("span");
+            prev.className = "nt-card-prev";
+            prev.textContent = previewText(n.body);
+            var more = document.createElement("span");
+            more.className = "nt-card-more";
+            more.textContent = "자세히 보기 →";
+            card.appendChild(topRow);
+            card.appendChild(title);
+            card.appendChild(prev);
+            card.appendChild(more);
+            card.addEventListener("click", function () { openDetail(n.id, "list"); });
+            tabListEl.appendChild(card);
+          })(top[i]);
+        }
+      }
+      function markVisibleSeen() {
+        if (!notices || !notices.length) return;
+        var top = notices.slice(0, 3);
+        for (var i = 0; i < top.length; i++) markSeen(top[i].id);
+        updateBadge();
+      }
+      function isNoticesTabActive() {
+        try { return !!(noticesPanel && noticesPanel.classList && noticesPanel.classList.contains("active")); } catch (e) { return false; }
+      }
+      function showNoticesTab() {
+        renderTabList();
+        markVisibleSeen();
+        renderTabList();
+        ensureNotices(true).then(function () {
+          if (!isNoticesTabActive()) return;
+          markVisibleSeen();
+          renderTabList();
+        });
       }
 
       // ---- 상세 ----
@@ -4167,6 +4409,7 @@
 
       // ---- 이벤트 ----
       if (bell) bell.addEventListener("click", function () { openList(); });
+      try { window.__cclTabChanged = function (name) { if (name === "notices") showNoticesTab(); }; } catch (e) {}
       backdrop.addEventListener("click", closeModal);
       if (listClose) listClose.addEventListener("click", closeModal);
       if (detailClose) detailClose.addEventListener("click", closeModal);
@@ -4202,6 +4445,8 @@
         var wanted = getNoticeParam();
         ensureNotices().then(function (list) {
           updateBadge();
+          renderTabList();
+          if (isNoticesTabActive()) { markVisibleSeen(); renderTabList(); }
           if (wanted) {
             if (findNotice(wanted)) {
               deepLink = true;
