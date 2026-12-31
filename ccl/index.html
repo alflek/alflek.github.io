@@ -1749,6 +1749,345 @@
     to { opacity: 1; transform: translate(-50%, 0); }
   }
 </style>
+<style id="ccl-notice-css">
+  /* CCL 공지사항 팝업 · 목록(🔔) · ?notice={id} 딥링크 — 웹 빌드 전용, patch_notices.py 가 넣음 */
+  /* 알림 바 왼쪽 종 아이콘 자리 — 34x34 로 '알림 받기' 버튼과 같은 높이 (360px 1줄 유지) */
+  .ccl-bell {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border-radius: 11px;
+    border: 1px solid rgba(147, 197, 253, 0.42);
+    background: rgba(147, 197, 253, 0.12);
+    color: #DBEAFE;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .ccl-bell:active { background: rgba(37, 99, 235, 0.6); }
+  .ccl-bell svg { display: block; }
+  .ccl-bell.has-unread::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #F87171;
+    border: 2px solid #13224F;
+  }
+  html.ccl-nt-lock,
+  html.ccl-nt-lock body { overflow: hidden; }
+  .ccl-nt-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2147482000;
+    background: rgba(15, 23, 42, 0.58);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    animation: ccl-nt-fade .16s ease-out;
+  }
+  .ccl-nt-backdrop[hidden] { display: none !important; }
+  .ccl-nt-modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2147482100;
+    width: min(calc(100vw - 28px), 420px);
+    max-height: 86vh;
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+    overflow: hidden;
+    animation: ccl-nt-pop .2s cubic-bezier(.2, .9, .3, 1.04);
+  }
+  .ccl-nt-modal[hidden] { display: none !important; }
+  .ccl-nt-view {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .ccl-nt-view[hidden] { display: none !important; }
+  .ccl-nt-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 12px 14px 20px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #FFFFFF;
+  }
+  .ccl-nt-head-txt { flex: 1 1 auto; min-width: 0; }
+  .ccl-nt-eyebrow {
+    margin: 0 0 2px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    line-height: 1.3;
+    color: #93C5FD;
+  }
+  .ccl-nt-heading {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #FFFFFF;
+  }
+  .ccl-nt-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ccl-nt-x {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 0 2px;
+    border-radius: 999px;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ccl-nt-x:active { background: rgba(37, 99, 235, 0.6); }
+  .ccl-nt-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .ccl-nt-tag.is-notice { background: #DBEAFE; color: #1D4ED8; border-color: #BFDBFE; }
+  .ccl-nt-tag.is-event { background: #FEF3C7; color: #B45309; border-color: #FDE68A; }
+  .ccl-nt-tag.is-info { background: #E2E8F0; color: #334155; border-color: #CBD5E1; }
+  .ccl-nt-date {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #64748B;
+    white-space: nowrap;
+  }
+  .ccl-nt-head .ccl-nt-date { color: rgba(226, 232, 240, 0.85); }
+  .ccl-nt-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 4px 0;
+  }
+  .ccl-nt-list[hidden] { display: none !important; }
+  .ccl-nt-row {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 13px 20px 12px;
+    border: 0;
+    border-bottom: 1px solid #EEF2F7;
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+    font-family: inherit;
+    color: #0F172A;
+    cursor: pointer;
+  }
+  .ccl-nt-row:last-child { border-bottom: 0; }
+  .ccl-nt-row:active { background: #EFF6FF; }
+  .ccl-nt-row-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ccl-nt-row-title {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: #0F172A;
+    overflow-wrap: anywhere;
+  }
+  .ccl-nt-row.is-new .ccl-nt-row-title::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: #EF4444;
+    vertical-align: 2px;
+  }
+  .ccl-nt-row-prev {
+    display: block;
+    margin-top: 3px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ccl-nt-empty {
+    margin: 0;
+    padding: 46px 20px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #64748B;
+  }
+  .ccl-nt-empty[hidden] { display: none !important; }
+  .ccl-nt-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 18px 20px 16px;
+  }
+  .ccl-nt-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.38;
+    color: #0F172A;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .ccl-nt-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: cover;
+    margin: 0 0 14px;
+    border-radius: 12px;
+    background: #F1F5F9;
+  }
+  .ccl-nt-img[hidden] { display: none !important; }
+  .ccl-nt-body {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.72;
+    color: #334155;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .ccl-nt-actions {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+  }
+  .ccl-nt-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  }
+  .ccl-nt-cta:active { background: #1D4ED8; }
+  .ccl-nt-cta[hidden] { display: none !important; }
+  .ccl-nt-hide {
+    appearance: none;
+    -webkit-appearance: none;
+    align-self: center;
+    margin: 0;
+    padding: 6px 10px 2px;
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    color: #64748B;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .ccl-nt-hide[hidden] { display: none !important; }
+  .ccl-nt-foot { display: flex; gap: 8px; }
+  .ccl-nt-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 1 1 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid #0F172A;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ccl-nt-btn.ghost { background: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
+  .ccl-nt-btn:active { opacity: .86; }
+  @keyframes ccl-nt-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ccl-nt-pop {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(.98); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ccl-nt-modal, .ccl-nt-backdrop { animation: none; }
+  }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1763,12 +2102,7 @@
 
     <!-- ccl-push-bar -->
     <div class="ccl-push-bar" id="cclPushBar" role="region" aria-label="이벤트•공지사항 알림" data-state="off">
-      <span class="cpb-ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5Z"></path>
-          <path d="M10.3 19.5a2 2 0 0 0 3.4 0"></path>
-        </svg>
-      </span>
+      <button type="button" class="ccl-bell" id="cclBellBtn" aria-label="공지사항 목록" aria-haspopup="dialog" aria-controls="cclNoticeModal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5Z"></path><path d="M10.3 19.5a2 2 0 0 0 3.4 0"></path></svg></button>
       <p class="cpb-text">이벤트•공지사항 <strong>알림</strong> 받아보기</p>
       <button type="button" class="cpb-btn" id="cclPushBtn" aria-pressed="false">알림 받기</button>
     </div>
@@ -2446,6 +2780,47 @@
       <p class="disc">해외선물 거래는 원금 손실 가능성이 있습니다. 본 라운지는 시황 참고 및 플랫폼 이용 편의를 위한 자료이며 투자 권유가 아닙니다.</p>
     </footer>
   </div>
+
+  <!-- ccl-notices -->
+  <div class="ccl-nt-backdrop" id="cclNoticeBackdrop" hidden></div>
+  <div class="ccl-nt-modal" id="cclNoticeModal" role="dialog" aria-modal="true" aria-label="공지사항" hidden>
+    <div class="ccl-nt-view" id="cclNoticeListView" hidden>
+      <div class="ccl-nt-head">
+        <div class="ccl-nt-head-txt">
+          <p class="ccl-nt-eyebrow">CCL MARKET DESK · NOTICE</p>
+          <h2 class="ccl-nt-heading">공지사항</h2>
+        </div>
+        <button type="button" class="ccl-nt-x" id="cclNoticeListClose" aria-label="닫기">×</button>
+      </div>
+      <div class="ccl-nt-list" id="cclNoticeList" role="list"></div>
+      <p class="ccl-nt-empty" id="cclNoticeEmpty" hidden>등록된 공지사항이 없어요.</p>
+    </div>
+    <div class="ccl-nt-view" id="cclNoticeDetailView" hidden>
+      <div class="ccl-nt-head">
+        <div class="ccl-nt-head-txt">
+          <div class="ccl-nt-meta">
+            <span class="ccl-nt-tag is-info" id="cclNoticeDetailTag"></span>
+            <span class="ccl-nt-date" id="cclNoticeDetailDate"></span>
+          </div>
+        </div>
+        <button type="button" class="ccl-nt-x" id="cclNoticeDetailClose" aria-label="닫기">×</button>
+      </div>
+      <div class="ccl-nt-scroll">
+        <h2 class="ccl-nt-title" id="cclNoticeDetailTitle"></h2>
+        <img class="ccl-nt-img" id="cclNoticeDetailImg" alt="" hidden />
+        <p class="ccl-nt-body" id="cclNoticeDetailBody"></p>
+      </div>
+      <div class="ccl-nt-actions">
+        <a class="ccl-nt-cta" id="cclNoticeDetailLink" target="_blank" rel="noopener" hidden></a>
+        <button type="button" class="ccl-nt-hide" id="cclNoticeHideToday" hidden>오늘 하루 보지 않기</button>
+        <div class="ccl-nt-foot">
+          <button type="button" class="ccl-nt-btn ghost" id="cclNoticeBackBtn">목록 보기</button>
+          <button type="button" class="ccl-nt-btn" id="cclNoticeDetailCloseBtn">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /ccl-notices -->
 
   <!-- Zoom Modal -->
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="사진 확대">
@@ -3399,6 +3774,394 @@
           toast("알림 권한 요청에 실패했어요. 잠시 후 다시 시도해 주세요.");
         }
       });
+    } catch (e) {}
+  })();
+</script>
+<script id="ccl-notice-js">
+  // 웹 버전 전용: 공지사항 팝업 · 🔔 목록 · ?notice={id} 딥링크 (미니앱 원본에는 없음)
+  (function initCclNotices() {
+    try {
+      var $ = function (id) { return document.getElementById(id); };
+      var bell = $("cclBellBtn");
+      var backdrop = $("cclNoticeBackdrop");
+      var modal = $("cclNoticeModal");
+      var listView = $("cclNoticeListView");
+      var detailView = $("cclNoticeDetailView");
+      var listEl = $("cclNoticeList");
+      var emptyEl = $("cclNoticeEmpty");
+      var listClose = $("cclNoticeListClose");
+      var tagEl = $("cclNoticeDetailTag");
+      var dateEl = $("cclNoticeDetailDate");
+      var detailClose = $("cclNoticeDetailClose");
+      var titleEl = $("cclNoticeDetailTitle");
+      var imgEl = $("cclNoticeDetailImg");
+      var bodyEl = $("cclNoticeDetailBody");
+      var linkEl = $("cclNoticeDetailLink");
+      var backBtn = $("cclNoticeBackBtn");
+      var detailCloseBtn = $("cclNoticeDetailCloseBtn");
+      var hideTodayBtn = $("cclNoticeHideToday");
+      var scrollEl = null;
+      try { scrollEl = document.querySelector ? document.querySelector("#cclNoticeDetailView .ccl-nt-scroll") : null; } catch (e) {}
+      if (!modal || !backdrop || !listView || !detailView || !listEl || !emptyEl) return;
+
+      var SEEN_KEY = "ccl_seen_notices";
+      var HIDE_KEY = "ccl_notice_popup_hide";
+      var EMPTY_MSG = "등록된 공지사항이 없어요.";
+      var LOADING_MSG = "공지사항을 불러오는 중이에요…";
+
+      var notices = null;   // null = 아직 못 불러옴, [] = 없음/실패
+      var loadFailed = false;
+      var loadPromise = null;
+      var view = "";        // "" | "list" | "detail"
+      var detailId = "";
+      var detailMode = "";  // "" | "list" | "deeplink" | "popup"
+      var deepLink = false;
+
+      function storage() {
+        try { return (typeof window !== "undefined" && window.localStorage) || null; } catch (e) { return null; }
+      }
+
+      // ---- 본 공지 (ccl_seen_notices) ----
+      function readSeen() {
+        var st = storage();
+        if (!st) return [];
+        try {
+          var arr = JSON.parse(st.getItem(SEEN_KEY) || "[]");
+          if (!arr || Object.prototype.toString.call(arr) !== "[object Array]") return [];
+          var out = [];
+          for (var i = 0; i < arr.length; i++) out.push(String(arr[i]));
+          return out;
+        } catch (e) { return []; }
+      }
+      function markSeen(id) {
+        id = String(id);
+        var arr = readSeen();
+        if (arr.indexOf(id) >= 0) return;
+        arr.push(id);
+        if (arr.length > 300) arr = arr.slice(arr.length - 300);
+        var st = storage();
+        if (!st) return;
+        try { st.setItem(SEEN_KEY, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      // ---- 오늘 하루 보지 않기 (ccl_notice_popup_hide: { id: "YYYY-MM-DD" }) ----
+      function readHideMap() {
+        var st = storage();
+        if (!st) return {};
+        try {
+          var o = JSON.parse(st.getItem(HIDE_KEY) || "{}");
+          if (!o || typeof o !== "object" || Object.prototype.toString.call(o) === "[object Array]") return {};
+          return o;
+        } catch (e) { return {}; }
+      }
+      function todayKey() {
+        var d = new Date();
+        function p(n) { return (n < 10 ? "0" : "") + n; }
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }
+      function isHiddenToday(id) {
+        return readHideMap()[String(id)] === todayKey();
+      }
+      function hideToday(id) {
+        var m = readHideMap();
+        m[String(id)] = todayKey();
+        var st = storage();
+        if (!st) return;
+        try { st.setItem(HIDE_KEY, JSON.stringify(m)); } catch (e) {}
+      }
+
+      function tagClass(tag) {
+        var t = String(tag || "");
+        if (t.indexOf("이벤트") >= 0) return "is-event";
+        if (t.indexOf("공지") >= 0) return "is-notice";
+        return "is-info";
+      }
+      // 링크는 http(s) / mailto / 상대경로만 허용 (javascript: 등 차단)
+      function safeUrl(u) {
+        u = String(u || "").replace(/^\s+|\s+$/g, "");
+        if (!u) return "";
+        if (/^https?:\/\//i.test(u)) return u;
+        if (/^mailto:/i.test(u)) return u;
+        if (/^\/(?!\/)/.test(u) || /^\.\//.test(u)) return u;
+        return "";
+      }
+      function findNotice(id) {
+        if (!notices) return null;
+        id = String(id);
+        for (var i = 0; i < notices.length; i++) {
+          if (String(notices[i].id) === id) return notices[i];
+        }
+        return null;
+      }
+      function previewText(body) {
+        return String(body || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      }
+
+      // ---- notices.json 불러오기 ----
+      function fetchNotices() {
+        var url = "notices.json?_=" + (new Date().getTime());
+        return fetch(url, { cache: "no-store", credentials: "same-origin" })
+          .then(function (res) {
+            if (!res || !res.ok) throw new Error("notices " + (res ? res.status : "0"));
+            return res.json();
+          })
+          .then(function (data) {
+            var list = (data && Object.prototype.toString.call(data.notices) === "[object Array]") ? data.notices : [];
+            var out = [];
+            for (var i = 0; i < list.length; i++) {
+              var n = list[i];
+              if (n && n.id != null && String(n.id) !== "") out.push(n);
+            }
+            return out;
+          });
+      }
+      function ensureNotices(force) {
+        if (notices && !force && !(loadFailed && notices.length === 0)) return Promise.resolve(notices);
+        if (loadPromise) return loadPromise;
+        loadPromise = fetchNotices().then(function (list) {
+          loadPromise = null;
+          loadFailed = false;
+          notices = list;
+          updateBadge();
+          return notices;
+        }, function () {
+          loadPromise = null;
+          loadFailed = true;
+          if (!notices) notices = [];
+          updateBadge();
+          return notices;
+        });
+        return loadPromise;
+      }
+
+      // ---- 🔔 안 읽은 공지 점 ----
+      function updateBadge() {
+        if (!bell) return;
+        var unread = 0;
+        if (notices && notices.length) {
+          var seen = readSeen();
+          for (var i = 0; i < notices.length; i++) {
+            if (seen.indexOf(String(notices[i].id)) < 0) unread++;
+          }
+        }
+        if (unread > 0) {
+          bell.className = "ccl-bell has-unread";
+          bell.setAttribute("aria-label", "공지사항 목록 (새 공지 " + unread + "건)");
+        } else {
+          bell.className = "ccl-bell";
+          bell.setAttribute("aria-label", "공지사항 목록");
+        }
+      }
+
+      // ---- 목록 ----
+      function renderList() {
+        listEl.textContent = "";
+        if (notices === null) {
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+          emptyEl.textContent = LOADING_MSG;
+          return;
+        }
+        var arr = notices;
+        if (!arr.length) {
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+          emptyEl.textContent = EMPTY_MSG;
+          return;
+        }
+        emptyEl.hidden = true;
+        emptyEl.textContent = EMPTY_MSG;
+        listEl.hidden = false;
+        var seen = readSeen();
+        for (var i = 0; i < arr.length; i++) {
+          (function (n) {
+            var row = document.createElement("button");
+            row.type = "button";
+            row.className = "ccl-nt-row" + (seen.indexOf(String(n.id)) < 0 ? " is-new" : "");
+            row.setAttribute("data-notice-id", String(n.id));
+            var top = document.createElement("span");
+            top.className = "ccl-nt-row-top";
+            var tag = document.createElement("span");
+            tag.className = "ccl-nt-tag " + tagClass(n.tag);
+            tag.textContent = (n.tag && String(n.tag)) || "공지";
+            var date = document.createElement("span");
+            date.className = "ccl-nt-date";
+            date.textContent = n.date ? String(n.date) : "";
+            top.appendChild(tag);
+            top.appendChild(date);
+            var title = document.createElement("span");
+            title.className = "ccl-nt-row-title";
+            title.textContent = n.title ? String(n.title) : "";
+            var prev = document.createElement("span");
+            prev.className = "ccl-nt-row-prev";
+            prev.textContent = previewText(n.body);
+            row.appendChild(top);
+            row.appendChild(title);
+            row.appendChild(prev);
+            row.addEventListener("click", function () { openDetail(n.id, "list"); });
+            listEl.appendChild(row);
+          })(arr[i]);
+        }
+      }
+
+      // ---- 상세 ----
+      function openDetail(id, mode) {
+        var n = findNotice(id);
+        if (!n) return false;
+        detailId = String(n.id);
+        detailMode = mode || "list";
+        if (tagEl) {
+          tagEl.textContent = (n.tag && String(n.tag)) || "공지";
+          tagEl.className = "ccl-nt-tag " + tagClass(n.tag);
+        }
+        if (dateEl) dateEl.textContent = n.date ? String(n.date) : "";
+        if (titleEl) titleEl.textContent = n.title ? String(n.title) : "";
+        if (bodyEl) bodyEl.textContent = n.body ? String(n.body) : "";
+        if (imgEl) {
+          var img = safeUrl(n.imageUrl);
+          if (img) {
+            imgEl.src = img;
+            imgEl.alt = n.title ? String(n.title) : "공지 이미지";
+            imgEl.hidden = false;
+          } else {
+            imgEl.hidden = true;
+            if (imgEl.removeAttribute) imgEl.removeAttribute("src");
+          }
+        }
+        if (linkEl) {
+          var href = safeUrl(n.linkUrl);
+          var label = n.linkLabel ? String(n.linkLabel) : "";
+          if (href && label) {
+            linkEl.textContent = label;
+            linkEl.href = href;
+            linkEl.hidden = false;
+          } else {
+            linkEl.hidden = true;
+            if (linkEl.removeAttribute) linkEl.removeAttribute("href");
+          }
+        }
+        if (hideTodayBtn) hideTodayBtn.hidden = detailMode !== "popup";
+        showView("detail");
+        markSeen(n.id);
+        updateBadge();
+        return true;
+      }
+
+      function lockScroll(on) {
+        try {
+          var html = document.documentElement;
+          if (!html || !html.classList) return;
+          if (on) html.classList.add("ccl-nt-lock");
+          else html.classList.remove("ccl-nt-lock");
+        } catch (e) {}
+      }
+
+      function showView(v) {
+        view = v;
+        if (listView) listView.hidden = v !== "list";
+        if (detailView) detailView.hidden = v !== "detail";
+        backdrop.hidden = false;
+        modal.hidden = false;
+        lockScroll(true);
+        try { if (listEl) listEl.scrollTop = 0; } catch (e) {}
+        try { if (scrollEl) scrollEl.scrollTop = 0; } catch (e) {}
+      }
+
+      function stripNoticeParam() {
+        try {
+          var loc = window.location;
+          if (!loc || String(loc.href || "").indexOf("notice=") < 0) return;
+          if (!window.history || typeof window.history.replaceState !== "function") return;
+          if (typeof URL === "undefined") return;
+          var u = new URL(loc.href);
+          u.searchParams["delete"]("notice");
+          var q = u.searchParams.toString();
+          window.history.replaceState(null, "", u.pathname + (q ? "?" + q : "") + u.hash);
+        } catch (e) {}
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        backdrop.hidden = true;
+        view = "";
+        detailId = "";
+        detailMode = "";
+        lockScroll(false);
+        if (deepLink) { deepLink = false; stripNoticeParam(); }
+      }
+
+      function openList(skipRefresh) {
+        detailMode = "";
+        detailId = "";
+        if (deepLink) { deepLink = false; stripNoticeParam(); }
+        showView("list");
+        renderList();
+        if (skipRefresh) return;
+        ensureNotices(true).then(function () {
+          if (view === "list") renderList();
+          updateBadge();
+        });
+      }
+
+      // ---- 이벤트 ----
+      if (bell) bell.addEventListener("click", function () { openList(); });
+      backdrop.addEventListener("click", closeModal);
+      if (listClose) listClose.addEventListener("click", closeModal);
+      if (detailClose) detailClose.addEventListener("click", closeModal);
+      if (detailCloseBtn) detailCloseBtn.addEventListener("click", closeModal);
+      if (backBtn) backBtn.addEventListener("click", function () { openList(); });
+      if (hideTodayBtn) hideTodayBtn.addEventListener("click", function () {
+        if (detailId) hideToday(detailId);
+        closeModal();
+      });
+      if (imgEl) imgEl.addEventListener("error", function () { imgEl.hidden = true; });
+      document.addEventListener("keydown", function (ev) {
+        if (modal.hidden) return;
+        var k = ev && (ev.key || "");
+        if (k === "Escape" || k === "Esc" || (ev && ev.keyCode === 27)) closeModal();
+      });
+
+      // ---- 시작: ?notice={id} 딥링크 → 자동 팝업 ----
+      function getNoticeParam() {
+        var search = "";
+        try { search = String(window.location.search || ""); } catch (e) { search = ""; }
+        try {
+          if (typeof URLSearchParams !== "undefined") {
+            var v = new URLSearchParams(search).get("notice");
+            return v ? String(v) : "";
+          }
+        } catch (e) {}
+        var m = /[?&]notice=([^&#]*)/.exec(search);
+        if (!m) return "";
+        try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
+      }
+
+      function boot() {
+        var wanted = getNoticeParam();
+        ensureNotices().then(function (list) {
+          updateBadge();
+          if (wanted) {
+            if (findNotice(wanted)) {
+              deepLink = true;
+              openDetail(wanted, "deeplink");
+            } else {
+              openList(true);
+            }
+            return;
+          }
+          if (!list || !list.length) return;
+          for (var i = 0; i < list.length; i++) {
+            var n = list[i];
+            if (n.popup === true && !isHiddenToday(n.id)) {
+              openDetail(n.id, "popup");
+              break;
+            }
+          }
+        });
+      }
+
+      updateBadge();
+      boot();
     } catch (e) {}
   })();
 </script>

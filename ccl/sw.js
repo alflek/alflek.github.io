@@ -3,17 +3,20 @@
  *
  *  - data.json          : network-first (cache: "no-store") → update cache on success → cache fallback
  *                         (auto-refreshed at 08:00 / 16:30 KST, must never be pinned to old values)
+ *  - notices.json       : network-first (cache: "no-store") → cache fallback
+ *                         (new notices / events must show as soon as they are published)
  *  - navigation / HTML  : network-first → cache fallback
  *  - other static files : stale-while-revalidate
  */
 "use strict";
 
-var VERSION = "v7";
+var VERSION = "v8";
 var CACHE_PREFIX = "ccl-desk-";
 var CACHE = CACHE_PREFIX + VERSION;
 var SCOPE_URL = new URL(self.registration.scope);
 var SCOPE_PATH = SCOPE_URL.pathname; // "/ccl/"
 var DATA_URL = new URL("data.json", SCOPE_URL).href;
+var NOTICES_URL = new URL("notices.json", SCOPE_URL).href;
 var SHELL_URL = new URL("./", SCOPE_URL).href;
 
 var SHELL = [
@@ -26,7 +29,8 @@ var SHELL = [
   "./icons/icon-512-maskable.png",
   "./icons/apple-touch-icon.png",
   "./favicon.ico",
-  "./payda/notice.png"
+  "./payda/notice.png",
+  "./notices.json"
 ];
 
 self.addEventListener("install", function (event) {
@@ -77,6 +81,28 @@ function dataNetworkFirst(event) {
       })
       .catch(function () {
         return cache.match(DATA_URL).then(function (cached) {
+          return cached || offlineJson();
+        });
+      });
+  });
+}
+
+/* notices.json: 공지·이벤트 목록 — always network-first, never serve a stale list. */
+function noticesNetworkFirst(event) {
+  return caches.open(CACHE).then(function (cache) {
+    return fetch(event.request.url, { cache: "no-store", credentials: "same-origin" })
+      .then(function (res) {
+        if (res && res.ok) {
+          // store under a canonical key (without the ?_= cache-buster) so fallback always hits
+          cache.put(NOTICES_URL, res.clone()).catch(function () {});
+          return res;
+        }
+        return cache.match(NOTICES_URL).then(function (cached) {
+          return cached || res;
+        });
+      })
+      .catch(function () {
+        return cache.match(NOTICES_URL).then(function (cached) {
           return cached || offlineJson();
         });
       });
@@ -144,6 +170,10 @@ self.addEventListener("fetch", function (event) {
 
   if (url.pathname === SCOPE_PATH + "data.json") {
     event.respondWith(dataNetworkFirst(event));
+    return;
+  }
+  if (url.pathname === SCOPE_PATH + "notices.json") {
+    event.respondWith(noticesNetworkFirst(event));
     return;
   }
   if (req.mode === "navigate" ||
