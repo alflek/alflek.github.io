@@ -2747,28 +2747,53 @@
 
   // Top status strip: KST market hours + reference USD/KRW rate
   var liveFxRate = 1332;
+  // KRX 평일 휴장일 (2026 연말 · 2027년)
+  var KR_HOLIDAYS = {
+    "2026-12-31": "국내 휴장",
+    "2027-01-01": "신정 휴장",
+    "2027-02-08": "국내 휴장",
+    "2027-02-09": "국내 휴장",
+    "2027-03-01": "국내 휴장",
+    "2027-05-03": "국내 휴장",
+    "2027-05-05": "국내 휴장",
+    "2027-05-13": "국내 휴장",
+    "2027-07-19": "국내 휴장",
+    "2027-08-16": "국내 휴장",
+    "2027-09-14": "국내 휴장",
+    "2027-09-15": "국내 휴장",
+    "2027-09-16": "국내 휴장",
+    "2027-10-04": "국내 휴장",
+    "2027-10-11": "국내 휴장",
+    "2027-12-27": "국내 휴장",
+    "2027-12-31": "국내 휴장"
+  };
   function updateMarketStrip() {
     var el = document.getElementById("tsMarket");
     if (!el) return;
     var now = new Date();
     var kstMs = now.getTime() + (now.getTimezoneOffset() + 540) * 60000;
     var kst = new Date(kstMs);
+    var ymd = kst.getFullYear() + "-" + String(kst.getMonth() + 1).padStart(2, "0") + "-" + String(kst.getDate()).padStart(2, "0");
     var day = kst.getDay(); // 0=Sun, 6=Sat
     var min = kst.getHours() * 60 + kst.getMinutes();
-    var label = "주말 휴장";
-    var cls = "ts-v off";
+    var krOpen = ymd === "2027-01-04" ? 600 : 540;
+    var label = "장 외 · 선물";
+    var cls = "ts-v";
     if (day === 0 || (day === 6 && min >= 420)) {
       label = "주말 휴장";
       cls = "ts-v off";
-    } else if (day >= 1 && day <= 5 && min >= 540 && min < 930) {
-      label = "● 국내 장중";
-      cls = "ts-v on";
+    } else if (ymd === "2027-01-01") {
+      label = "신정 휴장";
+      cls = "ts-v off";
     } else if (min >= 1410 || min < 360) {
       label = "● 뉴욕 장중";
       cls = "ts-v hot";
-    } else {
-      label = "장 외 · 선물";
-      cls = "ts-v";
+    } else if (KR_HOLIDAYS[ymd] && min >= 540 && min < 930) {
+      label = KR_HOLIDAYS[ymd];
+      cls = "ts-v off";
+    } else if (day >= 1 && day <= 5 && min >= krOpen && min < 930) {
+      label = "● 국내 장중";
+      cls = "ts-v on";
     }
     el.textContent = label;
     el.className = cls;
