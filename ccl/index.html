@@ -1762,14 +1762,14 @@
     </header>
 
     <!-- ccl-push-bar -->
-    <div class="ccl-push-bar" id="cclPushBar" role="region" aria-label="시황 알림" data-state="off">
+    <div class="ccl-push-bar" id="cclPushBar" role="region" aria-label="이벤트•공지사항 알림" data-state="off">
       <span class="cpb-ico" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.2 7.5-2.2 7.5h16.4S18 14.5 18 8.5Z"></path>
           <path d="M10.3 19.5a2 2 0 0 0 3.4 0"></path>
         </svg>
       </span>
-      <p class="cpb-text">새 시황 올라오면 <strong>알림</strong>으로</p>
+      <p class="cpb-text">이벤트•공지사항 <strong>알림</strong> 받아보기</p>
       <button type="button" class="cpb-btn" id="cclPushBtn" aria-pressed="false">알림 받기</button>
     </div>
     <p class="cpb-toast" id="cclPushToast" role="status" aria-live="polite" hidden></p>
@@ -3371,7 +3371,7 @@
           return;
         }
         if (subscribed) {
-          toast("이미 알림을 받고 있어요. 새 시황이 올라오면 알려드릴게요.");
+          toast("이미 알림을 받고 있어요. 이벤트•공지사항이 올라오면 알려드릴게요.");
           return;
         }
         if (!ready || !os) {
@@ -3387,7 +3387,7 @@
         try {
           Promise.resolve(os.Notifications.requestPermission()).then(function (granted) {
             if (granted) {
-              toast("알림을 켰어요. 새 시황이 올라오면 알려드릴게요.");
+              toast("알림을 켰어요. 이벤트•공지사항이 올라오면 알려드릴게요.");
             } else {
               toast("알림 권한이 허용되지 않았어요. 브라우저 설정에서 알림을 허용해 주세요.");
             }
