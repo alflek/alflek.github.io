@@ -3086,8 +3086,10 @@
           textEl.textContent = "카톡에선 앱 설치가 안 돼요";
           linkBtn.textContent = "브라우저로 열기";
           try {
-            var here = location.origin + location.pathname;
-            linkBtn.setAttribute("href", "kakaotalk://web/openExternal?url=" + encodeURIComponent(here));
+            var base = String(document.baseURI || location.href || "").split("#")[0].split("?")[0];
+            if (base && base.charAt(base.length - 1) !== "/") base = base.replace(/[^\/]*$/, "");
+            if (!base) base = location.origin + location.pathname;
+            linkBtn.setAttribute("href", "kakaotalk://web/openExternal?url=" + encodeURIComponent(base));
           } catch (e) {}
           linkBtn.hidden = false;
           subEl.textContent = "안 열리면 우측 하단 ⋮ → '다른 브라우저로 열기'";
