@@ -1545,6 +1545,111 @@
   .calc-out-sub { margin: 4px 0 0; font-size: 12px; color: rgba(226,232,240,.85); }
   .calc-note { margin: 10px 0 0; font-size: 11.8px; color: var(--muted); line-height: 1.5; }
 </style>
+<style id="ccl-install-bar-css">
+  /* CCL install / open-in-browser bar (web build only, injected by patch_pwa.py) */
+  .ccl-install-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+    margin-top: 10px;
+    padding: 8px 8px 8px 12px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 14px;
+    color: #0F172A;
+  }
+  .ccl-install-bar[hidden],
+  .ccl-install-bar [hidden] { display: none !important; }
+  .cib-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: #1D4ED8;
+  }
+  .cib-text {
+    flex: 1 1 100px;
+    min-width: 0;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    color: #0F172A;
+  }
+  .cib-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 999px;
+    background: #1D4ED8;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
+  }
+  .cib-btn:active { background: #1E40AF; }
+  .cib-more {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #1D4ED8;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .cib-close {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #64748B;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .cib-close:active { background: #DBEAFE; }
+  .cib-sub,
+  .cib-tip {
+    flex: 1 1 100%;
+    margin: 0;
+    padding-left: 28px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: #475569;
+  }
+  .cib-tip { color: #334155; }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -1556,6 +1661,26 @@
       </div>
       <span class="hero-date" id="heroDate">12.30(수)</span>
     </header>
+
+    <!-- ccl-install-bar -->
+    <div class="ccl-install-bar" id="cclInstallBar" role="region" aria-label="앱 설치 안내" hidden>
+      <span class="cib-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect>
+          <path d="M12 7v5.5"></path>
+          <path d="M9.6 10.2 12 12.6l2.4-2.4"></path>
+          <path d="M10.5 18.2h3"></path>
+        </svg>
+      </span>
+      <p class="cib-text" id="cclInstallBarText"></p>
+      <button type="button" class="cib-btn" id="cclInstallBarBtn" hidden></button>
+      <a class="cib-btn" id="cclInstallBarLink" rel="noopener" hidden></a>
+      <button type="button" class="cib-more" id="cclInstallBarMore" aria-expanded="false" aria-label="설치 방법 자세히 보기" title="설치 방법 자세히 보기" hidden>?</button>
+      <button type="button" class="cib-close" id="cclInstallBarClose" aria-label="안내 닫기">×</button>
+      <p class="cib-sub" id="cclInstallBarSub" hidden></p>
+      <p class="cib-tip" id="cclInstallBarTip" hidden></p>
+    </div>
+    <!-- /ccl-install-bar -->
 
     <nav class="tabs" role="tablist" aria-label="주요 메뉴">
       <button type="button" class="tab-btn active" role="tab" data-tab="news" aria-selected="true">투데이 시황</button>
@@ -2892,6 +3017,141 @@
           navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
         } catch (e) {}
       });
+    } catch (e) {}
+  })();
+</script>
+<script id="ccl-install-bar-js">
+  // 웹 버전 전용: 홈 화면 앱 설치 / 카톡 인앱 → 외부 브라우저 안내 띠 (미니앱 원본에는 없음)
+  (function initCclInstallBar() {
+    try {
+      var bar = document.getElementById("cclInstallBar");
+      if (!bar) return;
+      var KEY = "cclInstallBarDismissed";
+      var textEl = document.getElementById("cclInstallBarText");
+      var subEl = document.getElementById("cclInstallBarSub");
+      var tipEl = document.getElementById("cclInstallBarTip");
+      var installBtn = document.getElementById("cclInstallBarBtn");
+      var linkBtn = document.getElementById("cclInstallBarLink");
+      var moreBtn = document.getElementById("cclInstallBarMore");
+      var closeBtn = document.getElementById("cclInstallBarClose");
+
+      function isStandalone() {
+        try {
+          if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+          if (navigator.standalone === true) return true;
+        } catch (e) {}
+        return false;
+      }
+      function wasDismissed() {
+        try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+      }
+      function rememberDismiss() {
+        try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      }
+      function hide() {
+        bar.hidden = true;
+        bar.setAttribute("hidden", "");
+      }
+
+      // 이미 앱(standalone)으로 열었거나 이번 세션에서 닫았으면 아무것도 하지 않음
+      if (isStandalone() || wasDismissed()) return;
+
+      var deferredPrompt = null;
+      var shown = "";
+
+      function show(variant) {
+        if (isStandalone() || wasDismissed()) return;
+        shown = variant;
+        textEl.textContent = "";
+        subEl.hidden = true;
+        subEl.textContent = "";
+        tipEl.hidden = true;
+        tipEl.textContent = "";
+        installBtn.hidden = true;
+        linkBtn.hidden = true;
+        linkBtn.removeAttribute("href");
+        moreBtn.hidden = true;
+        moreBtn.setAttribute("aria-expanded", "false");
+        bar.setAttribute("data-variant", variant);
+
+        if (variant === "install") {
+          textEl.textContent = "앱으로 설치하면 더 빨라요";
+          installBtn.textContent = "앱 설치하기";
+          installBtn.hidden = false;
+        } else if (variant === "ios") {
+          textEl.textContent = "공유(□↑) → '홈 화면에 추가'";
+          tipEl.textContent = "공유 버튼을 누른 뒤 '홈 화면에 추가'를 선택하면 홈 화면에 앱처럼 설치돼요. Safari는 하단 가운데, Chrome은 주소창 옆 공유 버튼이에요.";
+          moreBtn.hidden = false;
+        } else if (variant === "kakao") {
+          textEl.textContent = "카톡에선 앱 설치가 안 돼요";
+          linkBtn.textContent = "브라우저로 열기";
+          try {
+            var here = location.origin + location.pathname;
+            linkBtn.setAttribute("href", "kakaotalk://web/openExternal?url=" + encodeURIComponent(here));
+          } catch (e) {}
+          linkBtn.hidden = false;
+          subEl.textContent = "안 열리면 우측 하단 ⋮ → '다른 브라우저로 열기'";
+          subEl.hidden = false;
+        }
+        bar.hidden = false;
+      }
+
+      closeBtn.addEventListener("click", function () {
+        rememberDismiss();
+        hide();
+      });
+
+      moreBtn.addEventListener("click", function () {
+        var open = tipEl.hidden;
+        tipEl.hidden = !open;
+        moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      installBtn.addEventListener("click", function () {
+        if (!deferredPrompt) { hide(); return; }
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          p.prompt();
+          if (p.userChoice && typeof p.userChoice.then === "function") {
+            p.userChoice.then(function () {
+              rememberDismiss();
+              hide();
+            }, function () {
+              rememberDismiss();
+              hide();
+            });
+          } else {
+            rememberDismiss();
+            hide();
+          }
+        } catch (e) {
+          hide();
+        }
+      });
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        if (isStandalone() || wasDismissed() || shown) return;
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        deferredPrompt = e;
+        show("install");
+      });
+
+      window.addEventListener("appinstalled", function () {
+        rememberDismiss();
+        hide();
+      });
+
+      var ua = "";
+      try { ua = navigator.userAgent || ""; } catch (e) {}
+      var isKakao = /kakaotalk/i.test(ua);
+      var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      if (isKakao) {
+        show("kakao");
+      } else if (isIOS) {
+        show("ios");
+      }
     } catch (e) {}
   })();
 </script>
