@@ -10,7 +10,7 @@
  */
 "use strict";
 
-var VERSION = "v8";
+var VERSION = "v9";
 var CACHE_PREFIX = "ccl-desk-";
 var CACHE = CACHE_PREFIX + VERSION;
 var SCOPE_URL = new URL(self.registration.scope);
@@ -165,7 +165,7 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
-  if (url.origin !== SCOPE_URL.origin) return;          // external (e.g. FX rate API): untouched
+  if (url.origin !== SCOPE_URL.origin) return;          // external (e.g. FX rate APIs: api.manana.kr, open.er-api.com): untouched
   if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;   // only the /ccl/ sub-site
 
   if (url.pathname === SCOPE_PATH + "data.json") {

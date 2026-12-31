@@ -2476,7 +2476,7 @@
             <button type="button" class="preset-btn" data-usd="1000">$1,000</button>
           </div>
           <div class="calc-foot">
-            <p class="calc-note">※ 기본값 <strong>1,332원</strong>(2026.12.30 참고 환율). 위 환율 숫자를 눌러 직접 수정할 수 있어요.</p>
+            <p class="calc-note" id="fxCalcNote">※ 기본값 <strong>1,332원</strong>(2026.12.30 참고 환율). 위 환율 숫자를 눌러 직접 수정할 수 있어요.</p>
             <button type="button" class="copy-usd-btn" id="copyUsdBtn">달러 숫자 전체 선택</button>
           </div>
         </div>
@@ -3232,6 +3232,7 @@
   var usdInput = document.getElementById("usdInput");
   var copyUsdBtn = document.getElementById("copyUsdBtn");
   var lastEdited = "krw";
+  var rateUserEdited = false; // true once the user types in #rateInput (stops auto-sync)
 
   function getRate() {
     var r = parseFloat(rateInput.value);
@@ -3256,6 +3257,7 @@
   });
   usdInput.addEventListener("input", recalcFromUsd);
   rateInput.addEventListener("input", function () {
+    rateUserEdited = true;
     if (lastEdited === "usd") recalcFromUsd();
     else recalcFromKrw();
   });
@@ -3411,25 +3413,85 @@
     el.textContent = label;
     el.className = cls;
   }
-  function setFxStrip(rate, isLive) {
+  var FX_MANANA_URL = "https://api.manana.kr/exchange/rate/KRW/USD.json";
+  var FX_BACKUP_URL = "https://open.er-api.com/v6/latest/USD";
+  function fxValidRate(v) {
+    return typeof v === "number" && isFinite(v) && v > 500 && v < 3000;
+  }
+  function syncCalcRate(rounded, fxTime, fxSource) {
+    if (!rateInput || rateUserEdited) return;
+    rateInput.value = String(rounded);
+    if (lastEdited === "usd") recalcFromUsd();
+    else recalcFromKrw();
+    var note = document.getElementById("fxCalcNote");
+    if (note) {
+      var src = fxSource === "er-api" ? "open.er-api.com" : "api.manana.kr";
+      note.textContent = "";
+      note.appendChild(document.createTextNode("※ 실시간 참고 환율 "));
+      var strong = document.createElement("strong");
+      strong.textContent = rounded.toLocaleString("ko-KR") + "원";
+      note.appendChild(strong);
+      note.appendChild(document.createTextNode(" (" + src + (fxTime ? " · " + fxTime + " 기준" : " 기준") + "). 위 환율 숫자를 눌러 직접 수정할 수 있어요."));
+    }
+  }
+  function setFxStrip(rate, isLive, fxTime, fxSource) {
     liveFxRate = rate;
     var el = document.getElementById("tsFx");
+    var rounded = Math.round(rate);
     if (el) {
-      el.textContent = Math.round(rate).toLocaleString("ko-KR") + "원" + (isLive ? "" : " (참고)");
+      el.textContent = rounded.toLocaleString("ko-KR") + "원" + (isLive ? "" : " (참고)");
+      if (isLive) {
+        var src = fxSource === "er-api" ? "open.er-api.com" : "api.manana.kr";
+        el.title = "USD/KRW " + rounded.toLocaleString("ko-KR") + "원 · " + src + (fxTime ? " · " + fxTime + " 기준" : " 기준");
+      } else {
+        el.title = "USD/KRW 기준 환율";
+      }
     }
+    if (isLive) syncCalcRate(rounded, fxTime, fxSource);
     calcPl();
+  }
+  function fxFetchJson(url, ms) {
+    var opts = { cache: "no-store" };
+    var ctrl = null;
+    var timer = null;
+    if (typeof AbortController === "function") {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
+    }
+    return fetch(url, opts).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (timer) clearTimeout(timer);
+      return d;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function fetchBackupFx() {
+    return fxFetchJson(FX_BACKUP_URL, 6000).then(function (d) {
+      var krw = d && d.rates && Number(d.rates.KRW);
+      if (!fxValidRate(krw)) throw new Error("invalid er-api response");
+      setFxStrip(krw, true, "", "er-api");
+      return krw;
+    });
   }
   function fetchTopFx() {
     if (typeof fetch !== "function") return;
-    fetch("https://open.er-api.com/v6/latest/USD")
-      .then(function (r) { return r.json(); })
+    fxFetchJson(FX_MANANA_URL, 4000)
       .then(function (d) {
-        var krw = d && d.rates && d.rates.KRW;
-        if (krw && krw > 500 && krw < 3000) {
-          setFxStrip(krw, true);
-        }
+        var item = (Array.isArray(d) && d.length) ? d[0] : null;
+        var rate = item ? Number(item.rate) : NaN;
+        if (!fxValidRate(rate)) throw new Error("invalid manana response");
+        var m = /\s(\d{2}:\d{2})/.exec(String(item.date || ""));
+        setFxStrip(rate, true, m ? m[1] : "", "manana");
+        return rate;
       })
-      .catch(function () {});
+      .catch(function () {
+        return fetchBackupFx().catch(function () {});
+      });
   }
 
   // 0.01 lot P&L calculator
