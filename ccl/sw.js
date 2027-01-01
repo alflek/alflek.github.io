@@ -10,7 +10,7 @@
  */
 "use strict";
 
-var VERSION = "v11";
+var VERSION = "v12";
 var CACHE_PREFIX = "ccl-desk-";
 var CACHE = CACHE_PREFIX + VERSION;
 var SCOPE_URL = new URL(self.registration.scope);
